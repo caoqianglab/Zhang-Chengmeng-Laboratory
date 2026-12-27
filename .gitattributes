@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.csv -text
+*.xml -text
+*.prism -text
+*.svg -text
+*.png binary
+*.docx binary

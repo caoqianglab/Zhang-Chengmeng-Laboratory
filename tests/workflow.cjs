@@ -1,0 +1,56 @@
+const {chromium}=require('playwright'),fs=require('fs'),assert=require('node:assert/strict');
+(async()=>{
+const channel=process.env.CHANNEL||'msedge',b=await chromium.launch({channel,headless:true}),p=await b.newPage({viewport:{width:1360,height:900}})
+p.setDefaultTimeout(17000)
+const $=sel=>p.locator(sel),q=k=>$('[data-q="'+k+'"]'),go=async k=>{await p.evaluate(k=>P.go(k),k);await p.waitForFunction(k=>document.querySelector('#nav a.active')?.hash==='#'+k,k)}
+const errors=[],results={channel}
+p.on('pageerror',e=>errors.push(e.message));p.on('dialog',d=>d.accept())
+const save=async(button,file)=>{let [dl]=await Promise.all([p.waitForEvent('download'),button.click()]);await dl.saveAs('validation/'+file)}
+try{
+ await p.goto(process.argv[2]||'http://127.0.0.1:49342/')
+ await $('#heroStart').click();await $('#studyTitle').fill('Synthetic access study');await $('#studyQuestion').fill('How do participant-defined outcomes vary across service contexts?');await $('#projectForm button.primary').click()
+ await go('protocol')
+ const plan={benefit:'Check whether access and well-being measures use different denominators.',eligible:'144 synthetic observations in four service settings. No participant records.',measure:'Change in goal progress from baseline to week eight on a 0–10 scale.',denom:'Use complete pairs for change. Count each row once for access.',method:'Compare schedules within each route. Inspect missing follow-up scores.',release:'Keep this exercise separate from research findings.',why:'Synthetic exercise for checking the analysis workflow.'}
+ for(let [name,value] of Object.entries(plan))await $('#protoForm [name='+name+']').fill(value)
+ await $('#protoForm button.primary').click()
+ await p.waitForFunction(()=>P.state().protocol.versions.length===1)
+ await $('#protoForm [name=method]').fill('Updated training method')
+ assert((await $('#protoDiff').innerText()).includes('Updated training method'))
+ await go('library');await $('[data-tab=import]').click()
+ await p.getByText('Paste a bibliography',{exact:true}).click();await $('#lw-paste').fill('Title,Authors,Year,Journal,DOI,Abstract\n"Practice only, no human records",,2025,,,Study methods demonstration')
+ await $('[data-lib=paste]').click();await p.waitForFunction(()=>P.state().library.length===1)
+ await go('screen');await $('[data-decision=included]').click();await p.waitForFunction(()=>P.state().library[0].status==='included')
+ await go('data');await q('file').setInputFiles('examples/synthetic-paired.csv');await q('kind').selectOption('change')
+ for(let [k,v] of Object.entries({outcome:'wellbeing_week8',baseline:'wellbeing_initial',group:'context',second:'route',reference:'Weekday'}))await q(k).selectOption(v)
+ await q('run').click();await q('pin').click()
+ results.change=await p.evaluate(()=>P.state().quant.data.table)
+ await p.evaluate(()=>{document.querySelector('#toast').textContent='';window.scrollTo(0,0)});await p.screenshot({path:'validation/paired.png',fullPage:true})
+ await go('synthesis');await q('file').setInputFiles('examples/synthetic-effects.csv')
+ await q('label').fill('Shared outcome at follow-up');await $('#mount input[type=checkbox][required]').check();await q('run').click();await q('pin').click()
+ results.synthesis=await p.evaluate(()=>P.state().quant.synthesis.summary);assert(results.synthesis.includes('0.5'))
+ await p.evaluate(()=>{document.querySelector('#toast').textContent='';window.scrollTo(0,0)});await p.screenshot({path:'validation/forest.png',fullPage:true})
+ await go('tools');await $('[data-tool=power]').click();await $('[name=effect]').fill('0.5');await $('#mForm button.primary').click()
+ await $('#mPin').click();assert((await $('#mOut').innerText()).includes('64'))
+ await go('notebook');await $('[data-note]').first().click();await $('#nPlain').fill('Synthetic planning example. To study a half-standard-deviation difference with 80% power, the calculation gives 64 complete observations per group. This example assumes equal group sizes and no loss to follow-up.');await $('#nReady').check();await $('#dialog button.primary').click()
+ await go('assistant');await $('#aiVendor').selectOption('deepseek');await $('#aiKey').fill('unit_test_nonsecret');await $('[name=attach]').first().check();await $('#aiSend').click()
+ assert((await $('#aiStatus').innerText()).includes('permission'));assert(!(await $('#aiPreview').inputValue()).includes('unit_test_nonsecret'))
+ await go('reports');for(let box of await $('[name=sec]').all())await box.check()
+ await save($('#docx'),'practice.docx');await $('#public').click()
+ assert((await $('#pwPreview').innerText()).includes('Synthetic planning'));await save($('#docx'),'community.docx')
+ await $('#save').click();await $('#pass').fill('sample-only-123');await $('#repeat').fill('sample-only-123')
+ await save($('#saveNow'),'temporary.prism')
+ const enc=fs.readFileSync('validation/temporary.prism','utf8');assert(!enc.includes('wellbeing_initial')&&!enc.includes('Synthetic'))
+ await p.reload();await $('#projectFile').setInputFiles('validation/temporary.prism')
+ await $('#unlock').fill('error');await $('#dialog button.primary').click();await $('#dialog [role=alert]').getByText(/passphrase/).waitFor()
+ await $('#unlock').fill('sample-only-123');await $('#dialog button.primary').click()
+ await p.waitForFunction(()=>P.state().notes.length===3)
+ results.open=await p.evaluate(()=>[P.state().notes.length,P.state().library.length,P.state().quant.data.table.length])
+ assert(await p.evaluate(()=>P.state().protocol.versions.length===1))
+ assert.deepEqual(results.open.slice(0,2),[3,1])
+ assert(await p.evaluate(()=>!JSON.stringify(P.state()).includes('unit_test_nonsecret')))
+ await go('synthesis');await q('pin').waitFor()
+ results.project='Passphrase round trip, wrong-passphrase rejection, saved aggregations restored'
+ assert.deepEqual(errors,[]);results.errors=errors;fs.writeFileSync('validation/workflow-'+channel+'.json',JSON.stringify(results,null,2));console.log('PASS',channel,results.synthesis)
+} catch(err){console.log(errors,(await p.locator('body').innerText()).slice(-650));throw err}finally{await b.close()}
+})().catch(e=>{console.error(e);process.exit(1)})
+

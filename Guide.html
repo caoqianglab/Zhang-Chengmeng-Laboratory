@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A hands-on guide to checking published counts, running an analysis and sharing reviewed findings in Zhang Chengmeng’s Laboratory 1.2.1.">
+<title>Quick start · Zhang Chengmeng’s Laboratory 1.2.1</title>
+<style>
+:root{--navy:#142e4e;--ink:#234664;--blue:#155d93;--rose:#94365f;--sky:#d7efff;--pink:#ffdeec;--line:#b8d1e2;--paper:#fff}
+*{box-sizing:border-box;font-family:"Times New Roman",serif}
+body{margin:0;color:var(--ink);background:#eff7fd;font-size:clamp(1.05rem,1.6vw,1.19rem);line-height:1.49;overflow-wrap:anywhere}
+main{max-width:59rem;margin:auto;background:var(--paper);box-shadow:0 0 48px #22456c0d}
+section{padding:clamp(1.1rem,5vw,3.75rem);position:relative}
+section:before{content:"";position:absolute;inset:0 0 auto;height:6px;background:linear-gradient(90deg,#91cff5 0 32%,#ffbfd9 32% 45%,#fafcff 45% 55%,#ffbfd9 55% 68%,#91cff5 68%)}
+header,.label,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:.6rem 1.2rem;flex-wrap:wrap}
+header,.label{font-size:.8em;letter-spacing:.11em;text-transform:uppercase;color:var(--blue);font-weight:bold}
+header span:last-child,.label span{color:var(--rose)}
+h1,h2,h3,strong,th{color:var(--navy)}
+h1,h2,h3,p,figure,ol,pre,table,aside{margin:0}
+h1,h2{font-size:clamp(2rem,4vw,2.75rem);line-height:1.09;letter-spacing:-.018em;margin:.4em 0}
+h1{font-size:clamp(1.8rem,3.58vw,2.45rem)}
+h1 span{display:inline-block;font-size:.82em;letter-spacing:.015em}
+h3{font-size:1.3em;line-height:1.14;margin:1.18em 0 .33em}
+p+p{margin-top:.55em}
+.lead{font-size:1.14em;line-height:1.4}
+a{color:var(--blue);text-underline-offset:.16em;text-decoration-thickness:1px}
+a:hover{color:var(--rose)}
+a:focus-visible{outline:3px solid var(--rose);outline-offset:4px}
+nav,footer{font-size:.94em;margin-top:1.3em;padding:.72em 0;border-block:1px solid var(--line)}
+nav a{font-weight:bold;text-decoration:none}
+img{display:block;width:100%;height:auto;border:1px solid var(--line)}
+figure{margin:1.25em 0}
+figcaption,.source{font-size:.9em;line-height:1.38;margin-top:.58em}
+ol{padding-left:1.4em}
+li{padding-left:.26em}
+li+li{margin-top:.48em}
+li::marker{font-weight:bold;color:var(--rose)}
+code{font-size:1em;color:var(--blue);font-weight:bold}
+aside{margin-top:1.1em;padding:.84em 1.08em;background:#eff8ff;border-left:4px solid #78bbe7}
+.privacy{background:#fff3f8;border-color:#ec92b6}
+.privacy strong{color:var(--rose)}
+.split,.entry{display:grid;grid-template-columns:1fr 1fr;gap:1.55em}
+.split>div{border-top:3px solid #a5d9fb}
+.split>div+div{border-color:#ffc3dd}
+.split{margin-top:1.2em}
+.split h3{margin-top:.55em}
+.entry{grid-template-columns:1fr 9em;align-items:center;margin:.75em 0}
+pre{border-left:4px solid #78bbe7;background:#eff8ff;font-size:1.06em;line-height:1.35;padding:.52em 1em;font-variant-numeric:tabular-nums;user-select:all}
+table{width:100%;border-collapse:collapse;margin:1em 0;font-variant-numeric:tabular-nums;text-align:left}
+th,td{padding:.5em .65em;border-bottom:1px solid var(--line);vertical-align:top}
+thead{background:var(--sky)}
+tbody tr:nth-child(2){background:#fff3f8}
+tbody th{font-weight:normal}
+td:last-child,thead th:last-child{text-align:right}
+footer{border-bottom:0;margin-top:1.6em;justify-content:flex-start}
+footer a:last-child{margin-left:auto}
+@media screen and (max-width:650px){
+section{padding-block:1.75rem}
+.split,.entry{grid-template-columns:1fr;gap:.8em}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:.6em}
+h1 span{line-height:1.38}
+th,td{padding:.48em .32em}
+figure a{display:block}
+footer a:last-child{margin-left:0}
+}
+@page{margin:14mm 15mm}
+@media print{
+body{font-size:11.5pt;background:white;line-height:1.31;color:var(--navy)}
+main{max-width:none;box-shadow:none}
+section{padding:3.7mm 0 0}
+section+section{break-before:page}
+section:before{height:2pt;background:var(--navy);print-color-adjust:exact}
+nav,footer a:last-child{display:none}
+h1,h2{font-size:23pt}
+h3{margin-top:.86em}
+h1,h2,h3{break-after:avoid}
+figure,li,aside,table,.split,.entry,footer{break-inside:avoid}
+figure{margin:.85em 0}
+#canada img{max-height:102mm;object-fit:contain;width:auto;max-width:100%;margin:auto}
+a{color:inherit;text-decoration:none}
+aside,.split,footer{margin-top:.92em}
+p,li{orphans:2;widows:2}
+}
+</style>
+</head>
+<body>
+<main>
+<section id="start" aria-labelledby="title">
+<header><span>Quick start</span><span>Windows x64 · Version 1.2.1</span></header>
+<h1 id="title">Zhang Chengmeng’s Laboratory · <span lang="zh-Hans">张橙萌的实验室</span></h1>
+<p class="lead">How many survey respondents avoided primary care? Follow the counts from a published table to a result you can explain to community partners.</p>
+<nav aria-label="Guide sections">
+<a href="#start">01 &nbsp; First session</a><a href="#canada">02 &nbsp; Canada study</a><a href="#compare">03 &nbsp; Analysis</a><a href="#share">04 &nbsp; Review &amp; share</a>
+</nav>
+<figure>
+<a href="figures/workflow.png"><img src="figures/workflow.png" alt="Plan with community partners, review evidence, analyze the data and share reviewed findings. Open the full-size workflow."></a>
+</figure>
+<h2>Open your first study</h2>
+<ol>
+<li>Extract the Windows kit to a trusted folder. Keep the folders together so you can find the examples. Run <strong>Zhang Chengmeng's Laboratory.exe</strong>. The app opens a blank study in your default browser. You can complete both exercises offline without Python, an account or a model.</li>
+<li>Select <strong>Open</strong> in the app and choose <code>validation/canada/Canada-public.prism</code>. This unencrypted practice project contains published material and aggregate results. Keep the original for comparison.</li>
+<li>For your own work, select the study title to edit the question and title. Choose a label that reveals no personal details. Use <strong>Study design</strong> to agree on measures with partners and <strong>Protocol</strong> to record eligibility and reporting decisions before analysis.</li>
+</ol>
+<aside class="privacy"><strong>Save before refreshing, switching studies or closing.</strong> The tab holds your work in memory. Select <strong>Save project</strong>, keep <strong>Protect with a passphrase</strong> checked and enter at least ten characters twice. Choose <strong>Download project</strong> and verify the new <code>.prism</code> file. Store the passphrase separately. There is no recovery service.</aside>
+<p class="source">To resume, choose <strong>Open</strong> and unlock your copy. Keep the original statistical files separately. A project saves analysis settings and results but omits raw input tables.</p>
+</section>
+<section id="canada" aria-labelledby="check">
+<div class="label">02 &nbsp; Canada study <span>Source review</span></div>
+<h2 id="check">Trace the published counts</h2>
+<p>This analysis covers 689 trans and non-binary respondents in the September–October 2020 Trans PULSE Canada survey. All had a primary care provider. How many reported avoiding primary care?</p>
+<h3>Check the source before calculating</h3>
+<ol>
+<li>In <strong>Evidence review</strong>, select the included article. In <strong>Source reader</strong>, expand <strong>Check totals</strong>. Choose <strong>Table 1</strong>, <strong>Grid 1</strong>. Set the total to column <strong>2</strong> and the two parts to columns <strong>4</strong> and <strong>6</strong>.</li>
+<li>Read the headings and footnote. Confirm the two groups are mutually exclusive, cover the total and use unweighted counts. Choose <strong>Compare counts</strong>.</li>
+<li>Of 41 data rows, 30 match and nine lack complete counts. In data rows 12 and 13, the article reports 50 and 73 while the parts sum to 41 and 82. Keep both versions in your notes. Leave these two rows out of the calculation.</li>
+</ol>
+<figure>
+<a href="figures/evidence.png"><img src="figures/evidence.png" alt="Canada table audit, weighted and raw percentages, and three education groups with 95% intervals. Open the full-size figure."></a>
+<figcaption>Dots show the observed proportions. Each line spans a 95% Wilson confidence interval for one group. The middle group has the highest observed proportion.</figcaption>
+</figure>
+<p><strong>Why are the percentages different?</strong> The article weights percentages to the 2019 survey. Its estimate is <strong>25.7%</strong>. Dividing 185 by 689 gives <strong>26.85%</strong> for this sample. The table omits individual weights, so the counts alone cannot reproduce the published percentage.</p>
+<p class="source">Source · Trans PULSE Canada, <cite>Preventive Medicine Reports</cite> (2022), Table 1. DOI 10.1016/j.pmedr.2022.101789 · PMC8979617 · CC BY 4.0. Education labels are shortened for this exercise.</p>
+</section>
+<section id="compare" aria-labelledby="groups">
+<div class="label">03 &nbsp; Analysis <span>Grouped event counts</span></div>
+<h2 id="groups">Compare the three groups</h2>
+<p>In <strong>Data analysis</strong>, select <strong>Choose file</strong> and load <code>validation/canada/groups.csv</code>. Each row represents a separate education group. The three groups cover the same 689 respondents once.</p>
+<ol style="margin-top:.75em">
+<li>Choose <strong>Grouped event counts</strong>. Set <strong>Event count</strong> to <code>Avoided</code> and <strong>Total count</strong> to <code>Total</code>. Leave <strong>Group label</strong> at <strong>All rows</strong>. Select <strong>Run analysis</strong>. Expect 185/689, with a 95% Wilson interval of 23.68% to 30.28%.</li>
+<li>Choose <strong>Pin summary</strong> to keep a draft in <strong>Findings</strong> before rerunning. Export the full result if you need every row. Set <strong>Group label</strong> to <code>Group</code> and run again. Compare your results with the table.</li>
+</ol>
+<table aria-label="Unweighted primary care avoidance by education">
+<thead><tr><th scope="col">Education</th><th scope="col">Avoided / total</th><th scope="col">Proportion</th></tr></thead>
+<tbody>
+<tr><th scope="row">High school or less</th><td>18 / 80</td><td>22.50%</td></tr>
+<tr><th scope="row">Some postsecondary</th><td>63 / 176</td><td>35.80%</td></tr>
+<tr><th scope="row">Postsecondary degree</th><td>104 / 433</td><td>24.02%</td></tr>
+</tbody></table>
+<h3>Does a difference imply a steady trend?</h3>
+<div class="entry"><p>Try each method below in <strong>Methods toolkit</strong>. Paste these three rows into each calculator, in order, without a header. Each line gives events and total. Choose <strong>Calculate</strong>.</p><pre aria-label="Counts to paste">18,80
+63,176
+104,433</pre></div>
+<div class="split">
+<div><h3>Any difference</h3><p><strong>Independent group proportions</strong> tests whether all three proportions could be equal. Pearson χ²(2) = 9.709, <i>p</i> = 0.00779. The observed pattern provides evidence of variation across groups.</p></div>
+<div><h3>Linear trend</h3><p><strong>Ordered trend test</strong> treats the three levels as equally spaced. The proportions rise and then fall. The test gives <i>z</i> = −1.087, <i>p</i> = 0.277. Evidence for a linear trend is weak.</p></div>
+</div>
+<aside><strong>A useful way to report this result</strong><p>“In this sample, respondents with some postsecondary education reported avoiding primary care most often. We saw no clear steady increase or decrease across the three groups.” These comparisons cannot establish what caused the differences.</p></aside>
+</section>
+<section id="share" aria-labelledby="report">
+<div class="label">04 &nbsp; Review &amp; share <span>From result to report</span></div>
+<h2 id="report">Keep the denominator visible</h2>
+<p>For a second exercise, save your Canada work. Select the study title, choose <strong>New study</strong> and give it a practice name. Select <strong>Create study</strong>. In <strong>Data analysis</strong>, load <code>examples/synthetic-paired.csv</code> and keep <strong>All rows</strong> selected. Run each analysis separately.</p>
+<div class="split">
+<div><h3>Change over time</h3><p>Choose <strong>Paired change</strong>. Set <strong>Outcome</strong> to <code>wellbeing_week8</code> and <strong>Baseline measure</strong> to <code>wellbeing_initial</code>. The mean change is +0.2333 points across 120 complete pairs.</p></div>
+<div><h3>Access by week eight</h3><p>Choose <strong>Event proportion</strong>. Set <strong>Outcome</strong> to <code>access_outcome</code> and <strong>Event value</strong> to <code>Yes</code>. You should see 74 of 144 responses. All 144 have access data, while 24 lack a follow-up score.</p></div>
+</div>
+<h3>Prepare a report for its readers</h3>
+<ol>
+<li>Keep synthetic practice results separate. Reopen the saved Canada copy. In <strong>Findings</strong>, edit your pinned draft. Check the source, denominator and uncertainty. Add context, write a plain-language interpretation and approve the finding only after review.</li>
+<li>In <strong>Reports &amp; audit</strong>, choose <strong>Research record</strong> for technical detail or <strong>Community summary</strong> for approved plain-language interpretations. Select the sections, check the preview with partners, then use <strong>Export Word</strong> or <strong>Export text</strong>.</li>
+</ol>
+<aside class="privacy"><strong>Check each file before sharing.</strong> Reports, CSV files, charts and model run records are unencrypted. Check for identifying quotations, small groups and counts that someone could reconstruct by combining tables. Agree with partners on who may receive each file.</aside>
+<h3>Optional model assistance</h3>
+<p>Online searches send query terms to the index. Remote model requests send approved content to a provider and may incur charges. In <strong>Model assistant</strong>, choose an authorized local server or use <strong>Add API key</strong> for a provider. Enter the model and choose <strong>Apply connection</strong>. Use the key field only. The key clears after submission.</p>
+<p>Select only permitted material. Read the destination, instructions and complete message before confirming permission and choosing <strong>Run analysis</strong>. Check any reply against the source.</p>
+<p><strong>Add memory</strong> stores a project preference. Select it to use it and save the project to retain it. Reopened memories start unchecked. <strong>Recent conversation</strong> can include up to five exchanges in this session. <strong>Clear conversation</strong> leaves project memories intact. Saved projects omit keys, connection settings and temporary conversations.</p>
+<footer aria-label="Local reading"><strong>Further reading</strong><a href="docs/Evidence.md">Evidence review</a><a href="docs/Quantitative.md">Data analysis</a><a href="docs/Models-and-data.md">Models &amp; privacy</a><a href="#start">Back to top ↑</a></footer>
+</section>
+</main>
+</body>
+</html>

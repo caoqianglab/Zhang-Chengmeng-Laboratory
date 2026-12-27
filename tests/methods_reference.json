@@ -1,0 +1,432 @@
+{
+  "synthetic": true,
+  "methods": {
+    "meta_regression": {
+      "inputs": {
+        "text": "0.0,0.2,0\n0.2,0.2,1\n0.2,0.2,2\n0.4,0.2,3\n0.4,0.2,4\n0.6,0.2,5\n0.6,0.2,6\n0.7999999999999999,0.2,7\n0.8,0.2,8\n1.0,0.2,9"
+      },
+      "field": "Estimate",
+      "row": 2,
+      "expected": 0.10303030303030303,
+      "displayed": 0.10303,
+      "passed": true
+    },
+    "prediction_interval": {
+      "inputs": {
+        "text": "0.2,0.1,0.15,12"
+      },
+      "field": "Ratio",
+      "row": 1,
+      "expected": 1.2214027581601699,
+      "displayed": 1.2214,
+      "passed": true
+    },
+    "paired_tost": {
+      "inputs": {
+        "text": "30,10,2,10.2,2,.7,1"
+      },
+      "field": "SE",
+      "row": 1,
+      "expected": 0.28284271247461906,
+      "displayed": 0.28284,
+      "passed": true
+    },
+    "reliability_icc": {
+      "inputs": {
+        "text": "0,0\n1,1\n2,2\n3,3\n4,4\n5,5\n6,6\n7,7\n8,8\n9,9"
+      },
+      "field": "ICC",
+      "row": 1,
+      "expected": 1,
+      "displayed": 1.0,
+      "passed": true
+    },
+    "auc": {
+      "inputs": {
+        "text": "0,1\n0,2\n0,3\n0,4\n0,5\n1,3\n1,4\n1,6\n1,7\n1,8"
+      },
+      "field": "Estimate",
+      "row": 1,
+      "expected": 0.84,
+      "displayed": 0.84,
+      "passed": true
+    },
+    "clustered": {
+      "inputs": {
+        "text": "5,20\n8,20\n12,20\n9,20\n6,20"
+      },
+      "field": "Robust SE",
+      "row": 1,
+      "expected": 0.06123724356957945,
+      "displayed": 0.061237,
+      "passed": true
+    },
+    "paired_rates": {
+      "inputs": {
+        "text": "50,20,10,40"
+      },
+      "field": "Estimate",
+      "row": 3,
+      "expected": 0.08333333333333333,
+      "displayed": 0.083333,
+      "passed": true
+    },
+    "trend": {
+      "inputs": {
+        "text": "10,50\n20,50\n30,50"
+      },
+      "field": "Estimate",
+      "row": 1,
+      "expected": 4.068851871911234,
+      "displayed": 4.0689,
+      "passed": true
+    },
+    "equity_index": {
+      "inputs": {
+        "text": "10,50\n25,50\n40,50"
+      },
+      "field": "Estimate",
+      "row": 3,
+      "expected": 77.77777777777777,
+      "displayed": 77.778,
+      "passed": true
+    },
+    "agreement_limits": {
+      "inputs": {
+        "text": "45,100,43,100,0.15"
+      },
+      "field": "Difference",
+      "row": 1,
+      "expected": 0.02,
+      "displayed": 0.02,
+      "passed": true
+    },
+    "logistic": {
+      "inputs": {
+        "text": "0,0\n0,0\n0,0\n0,0\n0,0\n0,0\n0,0\n0,0\n0,0\n0,0\n0,0\n0,0\n1,0\n1,0\n1,0\n1,0\n1,0\n1,0\n1,0\n1,0\n0,1\n0,1\n0,1\n0,1\n0,1\n0,1\n1,1\n1,1\n1,1\n1,1\n1,1\n1,1\n1,1\n1,1\n1,1\n1,1\n1,1\n1,1\n1,1\n1,1\n"
+      },
+      "field": "Odds ratio",
+      "row": 1,
+      "expected": 3.5,
+      "displayed": 3.5,
+      "passed": true
+    },
+    "modified_poisson": {
+      "inputs": {
+        "text": "0,0\n0,0\n0,0\n0,0\n0,0\n0,0\n0,0\n0,0\n0,0\n0,0\n0,0\n0,0\n1,0\n1,0\n1,0\n1,0\n1,0\n1,0\n1,0\n1,0\n0,1\n0,1\n0,1\n0,1\n0,1\n0,1\n1,1\n1,1\n1,1\n1,1\n1,1\n1,1\n1,1\n1,1\n1,1\n1,1\n1,1\n1,1\n1,1\n1,1\n"
+      },
+      "field": "Prevalence ratio",
+      "row": 1,
+      "expected": 1.75,
+      "displayed": 1.75,
+      "passed": true
+    },
+    "welch": {
+      "inputs": {
+        "text": "20,5,30\n15,4,25"
+      },
+      "field": "SE",
+      "row": 1,
+      "expected": 1.2138094304022082,
+      "displayed": 1.2138,
+      "passed": true
+    },
+    "rank_sum": {
+      "inputs": {
+        "text": "A,3\nA,5\nA,7\nA,8\nA,10\nB,1\nB,2\nB,4\nB,6\nB,9"
+      },
+      "field": "Value",
+      "row": 1,
+      "expected": 18,
+      "displayed": 18.0,
+      "passed": true
+    },
+    "fisher": {
+      "inputs": {
+        "text": "1,10\n11,14"
+      },
+      "field": "Two-sided p",
+      "row": 5,
+      "expected": 0.0027594561852200836,
+      "displayed": 0.0027595,
+      "passed": true
+    },
+    "mh": {
+      "inputs": {
+        "text": "12,40,6,35\n8,30,7,45"
+      },
+      "field": "Estimate",
+      "row": 1,
+      "expected": 2.0248447204968945,
+      "displayed": 2.0248,
+      "passed": true
+    },
+    "composition_gap": {
+      "inputs": {
+        "text": "15,20,18,30\n8,40,6,20"
+      },
+      "field": "Gap (pp)",
+      "row": 1,
+      "expected": -9.666666666666663,
+      "displayed": -9.6667,
+      "passed": true
+    },
+    "cascade": {
+      "inputs": {
+        "text": "100\n75\n55\n40"
+      },
+      "field": "Cumulative %",
+      "row": 4,
+      "expected": 40,
+      "displayed": 40.0,
+      "passed": true
+    },
+    "selection": {
+      "inputs": {
+        "text": "30,60,80\n20,50,75"
+      },
+      "field": "Gap (pp)",
+      "row": 2,
+      "expected": -22.499999999999996,
+      "displayed": -22.5,
+      "passed": true
+    },
+    "care": {
+      "inputs": {
+        "text": "45,20,5,25"
+      },
+      "field": "Proportion",
+      "row": 2,
+      "expected": 0.3076923076923077,
+      "displayed": 0.30769,
+      "passed": true
+    },
+    "rounding": {
+      "inputs": {
+        "text": "30,50.0,110"
+      },
+      "field": "Min n",
+      "row": 1,
+      "expected": 60,
+      "displayed": 60.0,
+      "passed": true
+    },
+    "omnibus": {
+      "inputs": {
+        "text": "10,20\n28,40\n33,60"
+      },
+      "field": "Expected",
+      "row": 1,
+      "expected": 11.833333333333334,
+      "displayed": 11.833,
+      "passed": true
+    },
+    "power": {
+      "inputs": {
+        "type": "independent",
+        "effect": 0.001,
+        "power": 0.9999,
+        "alpha": 1e-05,
+        "loss": 0
+      },
+      "field": "Complete per group",
+      "row": 2,
+      "expected": 132395178,
+      "displayed": 132395178.0,
+      "passed": true
+    },
+    "precision": {
+      "inputs": {
+        "proportion": 0.5,
+        "margin": 0.05,
+        "design_effect": 1,
+        "loss": 0
+      },
+      "field": "Completed",
+      "row": 1,
+      "expected": 385,
+      "displayed": 385.0,
+      "passed": true
+    },
+    "adjust": {
+      "inputs": {
+        "text": ".04\n.01\n.4\n.03"
+      },
+      "field": "BH",
+      "row": 1,
+      "expected": 0.05333333333333334,
+      "displayed": 0.053333,
+      "passed": true
+    },
+    "missing": {
+      "inputs": {
+        "events": 8,
+        "observed": 20,
+        "eligible": 32
+      },
+      "field": "Upper bound",
+      "row": 1,
+      "expected": 0.625,
+      "displayed": 0.625,
+      "passed": true
+    },
+    "binary": {
+      "inputs": {
+        "events_a": 9,
+        "total_a": 10,
+        "events_b": 3,
+        "total_b": 10
+      },
+      "field": "Estimate",
+      "row": 3,
+      "expected": 21.0,
+      "displayed": 21.0,
+      "passed": true
+    },
+    "scale": {
+      "inputs": {
+        "text": "1,2,3\n2,3,4\n3,4,5\n4,5,6\n5,6,7"
+      },
+      "field": "Corrected item\u2013total r",
+      "row": 1,
+      "expected": 1,
+      "displayed": 1.0,
+      "passed": true
+    },
+    "policy": {
+      "inputs": {
+        "text": "20,100\n30,100\n15,100\n18,100"
+      },
+      "field": "Change",
+      "row": 3,
+      "expected": 7,
+      "displayed": 7.0,
+      "passed": true
+    },
+    "weights": {
+      "inputs": {
+        "text": "1,1\n2,1\n3,1\n4,1\n5,2"
+      },
+      "field": "Effective n",
+      "row": 2,
+      "expected": 4.5,
+      "displayed": 4.5,
+      "passed": true
+    },
+    "agreement": {
+      "inputs": {
+        "text": "1,0\n2,2\n3,4\n4,6\n5,8"
+      },
+      "field": "Mean bias",
+      "row": 1,
+      "expected": 1.0,
+      "displayed": 1.0,
+      "passed": true
+    },
+    "equivalence": {
+      "inputs": {
+        "estimate": 0,
+        "se": 1,
+        "df": 1,
+        "margin": 1
+      },
+      "field": "TOST p",
+      "row": 1,
+      "expected": 0.25,
+      "displayed": 0.25,
+      "passed": true
+    },
+    "intersection": {
+      "inputs": {
+        "text": "a,x\na,x\na,x\na,x\na,x\na,y\na,y\nb,x\nb,x\nb,x\nb,y\nb,y\nb,y\nb,y\nb,y\n",
+        "minimum": 5
+      },
+      "field": "Rows in small cells",
+      "row": 3,
+      "expected": 0.3333333333333333,
+      "displayed": 0.33333,
+      "passed": true
+    },
+    "standardize": {
+      "inputs": {
+        "text": "20,100,5,50,1\n45,50,80,100,1"
+      },
+      "field": "A \u2212 B",
+      "row": 2,
+      "expected": 9.999999999999998,
+      "displayed": 10.0,
+      "passed": true
+    },
+    "rubin": {
+      "inputs": {
+        "text": "1,.2\n2,.3\n3,.4"
+      },
+      "field": "Value",
+      "row": 8,
+      "expected": 1.43,
+      "displayed": 1.43,
+      "passed": true
+    },
+    "mcnemar": {
+      "inputs": {
+        "text": "30,12,4,54"
+      },
+      "field": "Value",
+      "row": 11,
+      "expected": 0.076812744140625,
+      "displayed": 0.076813,
+      "passed": true
+    },
+    "ordinal": {
+      "inputs": {
+        "text": "1,1\n2,2\n3,2\n4,5\n5,5\n1,4",
+        "min_score": 1,
+        "max_score": 5
+      },
+      "field": "\u03ba",
+      "row": 1,
+      "expected": 0.53125,
+      "displayed": 0.53125,
+      "passed": true
+    },
+    "multi_rater": {
+      "inputs": {
+        "text": "a,a,b\na,,a\nb,b,b\nb,,a\na,b,b\na,,"
+      },
+      "field": "\u03b1",
+      "row": 1,
+      "expected": 0.1428571428571429,
+      "displayed": 0.14286,
+      "passed": true
+    },
+    "screening": {
+      "inputs": {
+        "neither": 78,
+        "a_only": 8,
+        "b_only": 2,
+        "both": 12
+      },
+      "field": "Value",
+      "row": 5,
+      "expected": 0.647887323943662,
+      "displayed": 0.64789,
+      "passed": true
+    },
+    "overlap": {
+      "inputs": {
+        "unique_a": 40,
+        "unique_b": 20,
+        "shared": 40
+      },
+      "field": "Value",
+      "row": 5,
+      "expected": 0.4,
+      "displayed": 0.4,
+      "passed": true
+    }
+  },
+  "independent_power_check": {
+    "132395177": 0.9998999999997273,
+    "132395178": 0.9999000000118905
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "status": "PASS",
+  "article": "10.1016/j.pmedr.2022.101789",
+  "pmcid": "PMC8979617",
+  "sha256": "416a4828f7332786435d8ad6df34280510054724d842206a1684d0d9336cc95c",
+  "version": "Research workspace \u00b7 1.2.1",
+  "browser": "chrome",
+  "cells_matched": 304,
+  "numeric_checks": 138,
+  "method_files_checked": 6,
+  "word_tables": 11,
+  "figures": 1,
+  "reviewed_notes": 7,
+  "excluded_rows": [
+    {
+      "table": 1,
+      "row": 12,
+      "printed_total": 50,
+      "parts": [
+        19,
+        22
+      ],
+      "sum_of_parts": 41,
+      "difference": 9,
+      "used": false
+    },
+    {
+      "table": 1,
+      "row": 13,
+      "printed_total": 73,
+      "parts": [
+        18,
+        64
+      ],
+      "sum_of_parts": 82,
+      "difference": -9,
+      "used": false
+    }
+  ],
+  "weighted_percent_as_published": "25.7 (22.3, 29.2)",
+  "unweighted_sample": 689,
+  "unweighted_events": 185,
+  "unweighted_proportion_and_wilson_95": [
+    0.26850507982583455,
+    0.23676371774736352,
+    0.3028134886412679
+  ],
+  "education_proportions": [
+    0.225,
+    0.35795454545454547,
+    0.24018475750577367
+  ],
+  "pearson_chi2": 9.708825349026705,
+  "p": 0.007793909571046966,
+  "cramers_v": 0.11870629039903491,
+  "trend_z": -1.0865424014381984,
+  "trend_p": 0.27723909217175846,
+  "sii_pp_95": [
+    -11.072443400505621,
+    -24.085247678499904,
+    1.9403608774886596
+  ],
+  "rii_95": [
+    0.6609855740401068,
+    0.40503253049194093,
+    1.078683553043211
+  ],
+  "risk_difference_90": [
+    -0.015184757505773666,
+    -0.09097959781618846,
+    0.0757237673772822
+  ],
+  "equivalent_005": false,
+  "unweighted_prevalence_ratio": 2.0764941136709285,
+  "unweighted_odds_ratio": 2.612878723942949,
+  "fisher_p": 5.451178802057168e-07
+}

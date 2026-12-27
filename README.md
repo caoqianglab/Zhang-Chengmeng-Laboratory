@@ -1,0 +1,108 @@
+# Zhang Chengmeng’s Laboratory · 张橙萌的实验室
+
+**A Windows research workspace for transgender and gender-diverse health**
+
+[**Download for Windows x64**](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.2.1/ZCL-1.2.1-Windows-x64.zip)　·　[Source code](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.2.1/ZCL-1.2.1-Source.zip)　·　[Worked study](validation/canada/README.md)　·　[Methods](docs/Methods.md)　·　[Release and checksums](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/tag/v1.2.1)
+
+![Participatory research workflow from joint study planning through evidence review, analysis and the return of findings to communities.](figures/workflow.png)
+
+Who had an opportunity to receive care? Who wanted it? Who answered the question? Each choice of denominator changes what a study can say about access. The distinction becomes particularly important when respondents may describe themselves in several ways, when survey tables combine counts with weighted estimates, or when a service was received without having been requested.
+
+Zhang Chengmeng’s Laboratory brings these decisions into the same research record as the estimates they produce. A team can agree on a question with community partners, retrieve the published evidence, check the cells underlying an estimate, examine alternative interpretations and prepare separate reports for researchers and community readers. The statistical and qualitative workspaces run locally. **No account, model subscription or Python installation is required to use the Windows application.**
+
+## Start with a study
+
+1. Download the [Windows archive](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.2.1/ZCL-1.2.1-Windows-x64.zip) and extract the entire folder. Open **Zhang Chengmeng's Laboratory.exe**. The application opens a local workspace in the default browser. The accompanying **Guide.html** is an illustrated guide for offline reading.
+2. Choose **New study** to begin with an empty project. To explore a completed analysis, choose **Open** and select [Canada-public.prism](validation/canada/Canada-public.prism) in the `validation/canada` folder. It contains published aggregate counts and seven linked findings.
+3. Select **Save project** before refreshing or closing the tab. Save a new `.prism` file after each substantive revision. Passphrase protection is selected by default. Keep the passphrase and the original statistical inputs separately.
+4. Reopen a saved file with **Open**. When the session is complete, select **Local session** and stop the service. Each browser tab has its own working copy.
+
+## A worked analysis of primary care avoidance
+
+In a Canadian survey of 689 trans and non-binary respondents with a primary care provider, **185 respondents reported avoiding primary care**. The article reports a weighted estimate of **25.7%**. Dividing the published counts gives **26.85%**. The paper’s table footnote explains why the figures differ. Its counts describe respondents, while its percentages apply weights to reflect the earlier survey. [Tami et al., *Preventive Medicine Reports*, 2022](https://doi.org/10.1016/j.pmedr.2022.101789).
+
+[![Trans PULSE Canada. Table checks, published and crude estimates and three education groups with Wilson confidence intervals.](figures/evidence.png)](validation/canada/README.md)
+
+The analysis below uses the unweighted counts. It illustrates why a team should examine the observed proportions before interpreting a fitted gradient.
+
+| Education as grouped for this analysis | Avoided care / total | Sample proportion | Wilson 95% interval |
+|---|---:|---:|---:|
+| High school or less | 18 / 80 | 22.50% | 14.73–32.79% |
+| Some postsecondary education | 63 / 176 | 35.80% | 29.09–43.11% |
+| Postsecondary degree | 104 / 433 | 24.02% | 20.23–28.26% |
+
+A comparison across all three groups detected variation in avoidance (Pearson χ² = 9.709, 2 df, *p* = 0.00779). A test of equally spaced ordered scores gave *z* = −1.087 and *p* = 0.277. **The middle group had the highest observed proportion.** A single linear trend would obscure this feature of the sample. These are secondary comparisons of the published counts. The source paper reports its own survey-weighted analyses.
+
+### Reproduce the result
+
+1. In **Evidence review**, select the included article and expand **Check totals**. Choose Table 1, Grid 1, then C2 for the total and C4 and C6 for its two parts. Check that the groups are disjoint and exhaustive, confirm the choice and select **Compare counts**. Among 41 data rows, 30 reconciled, two differed and nine lacked a complete set of counts. The example preserves the source values and excludes both discordant rows from the calculations.
+2. In **Data analysis**, open [groups.csv](validation/canada/groups.csv) and choose **Grouped event counts**. Select `Avoided` as the numerator, `Total` as the denominator and `Group` as the label. Select **Run analysis**. Leave the group label empty and rerun to recover 185/689.
+3. Open **Methods toolkit**. Run **Independent group proportions**, **Ordered trend test** and **Slope & relative inequality** separately using the three lines below. The input order represents educational attainment. Each row gives an event count followed by the total.
+   
+   ```text
+   18,80
+   63,176
+   104,433
+   ```
+
+4. Choose **Add finding**. In **Findings**, add the context, link the publication and review the interpretation. Preserve the observation field to retain the editable result table. In **Reports & audit**, compare the research record with the community summary.
+
+[Study and source tables](validation/canada/README.md) · [Research record in Word](validation/canada/Canada-analysis.docx) · [Community summary in Word](validation/canada/Canada-community.docx) · [Independent numerical checks](validation/canada/numeric-check.csv)
+
+## Research decisions the workspace preserves
+
+### Who enters the denominator
+
+**Response audit** retains multiple self-descriptions and distinguishes an unanswered item, a declined response and a question that was never asked. Repeated selections within a row count once. Analysts can examine how a change of denominator affects a proportion while retaining the labels supplied by respondents. [Response audit guide](docs/Response-audit.md)
+
+For service research, **Service preference & receipt** distinguishes wanting care from obtaining it. In the [Norwegian TransNor survey](validation/norway/README.md), 161 respondents reported wanting counselling without receiving it. They accounted for **28.40% of 567 item respondents** and **36.43% of the 442 who wanted counselling**. The same count supports two different statements about access. [Denominator methods](docs/Denominators.md)
+
+### Which evidence supports an estimate
+
+**Research guide** connects eight areas of inquiry to editable searches and methods. **Literature** searches Europe PMC and Crossref and accepts local bibliographies. **Evidence review** records eligibility separately from appraisal. A researcher can locate a passage, inspect an available full text, export a structured JATS table and compare its row totals before selecting cells for analysis. A revision to the underlying evidence reopens review of dependent findings. [Search and extraction](docs/Evidence.md) · [Research guide](docs/Research-guide.md)
+
+### Where accounts and estimates agree or diverge
+
+In **Study design**, partners can document priorities, decision rights and plans for returning the findings. **Protocol** retains versions and reasons for amendments. In **Qualitative lab**, two reviewers can code authorized passages independently, compare their assignments and connect themes to quantitative results. A joint display keeps disagreement visible alongside the estimate it qualifies. Permission to quote is recorded separately. [Community and qualitative methods](docs/Community.md)
+
+### What each audience receives
+
+**Findings** holds the observation, its sources, the interpretation and a separate plain-language account. **Reports & audit** uses these fields to assemble an editable research record or a community summary. The latter draws on reviewed plain-language entries and selected study information. Detailed analytic tables remain in the research record. Inspect the preview for small cells and identifying combinations before sharing either document.
+
+## Analytical methods
+
+The catalog contains **40 calculators** and six links to dedicated workspaces. The guides specify input order, assumptions and worked examples. Select **Load CSV or TSV** for a table, choosing **Skip the first line as a header** when appropriate. The [synthetic exercises](examples/README.md) cover paired measures, service access, meta-analysis and coding.
+
+| Research task | Methods and documentation |
+|---|---|
+| Estimate differences in access | [Missing-outcome bounds, service pathways, decomposition, stratified comparisons and exact tests](docs/Advanced-access.md) |
+| Examine participation and survey design | [Cluster-adjusted proportions, paired outcomes, ordered trends, inequality indices and equivalence](docs/Survey-methods.md) |
+| Fit models and compare outcomes | [Continuous, paired and grouped outcomes](docs/Quantitative.md) · [Binary regression, effect sizes and rank comparisons](docs/Advanced-models.md) |
+| Examine measurement and coding | [Ordinal and multiple-coder agreement](docs/Concordance.md) · [Intraclass correlation, paired equivalence and ROC analysis](docs/Research-methods.md) |
+| Assess robustness | [Standardization, pooling multiply imputed estimates and paired binary change](docs/Composition.md) · [Study selection and search overlap](docs/Diagnostics.md) |
+| Synthesize independent studies | [Meta-analysis and influence checks](docs/Quantitative.md) · [Random-effects meta-regression and prediction intervals](docs/Research-methods.md) |
+
+## Optional model-assisted review
+
+Open **Model assistant → Add API key**. Choose a provider and model, configure an approved custom endpoint, or use a supported local model server. Select **Apply connection**. Choose the evidence, inspect the destination and the exact message, and confirm permission before selecting **Run analysis**. A hosted request sends the selected content to that provider.
+
+**Project memory** can hold agreed terminology, analytical choices and reporting preferences. Select each entry for the request that needs it. **Recent conversation** can supply up to five previous exchanges. Reopening a project restores saved entries with no memory selected. Keys, connection settings and temporary conversation history stay outside the project file. A response enters the findings notebook as a draft after an explicit action. [Connection and data handling guide](docs/Models-and-data.md)
+
+## Verification and source
+
+The 1.2.1 Windows build passed **216 automated tests**. The 40 calculator tables matched in Chrome and Edge. The Canada exercise independently checked **304 table cells and 138 numerical values**, including the intervals and the editable Word tables. [Verification and replication instructions](validation/README.md)
+
+To run from the [source archive](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.2.1/ZCL-1.2.1-Source.zip), use Python 3.11 on Windows and open PowerShell in the extracted directory.
+
+```powershell
+python -m venv build/venv
+& build/venv/Scripts/python.exe -m pip install -r requirements.txt
+$env:PYTHONPATH = Join-Path $pwd 'app'
+& build/venv/Scripts/python.exe -B -m unittest discover -s tests -v
+& build/venv/Scripts/python.exe -B tests/verify_canada.py
+& build/venv/Scripts/python.exe -B app/main.py
+```
+
+The source includes [the Windows build script](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/blob/main/build/release.ps1). The portable application, public examples and source archive are available from [Releases](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases). The example directories identify the publications, adaptations and licenses for the material they contain. [Third-party notices](docs/Third-party-notices.txt) · [Lucide license](docs/Lucide-LICENSE.txt)
+
+

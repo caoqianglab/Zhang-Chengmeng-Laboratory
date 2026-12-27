@@ -1,0 +1,3401 @@
+{
+  "format": "prism-1",
+  "project": {
+    "title": "Trans PULSE Canada · Primary care avoidance",
+    "question": "How often did transgender and non-binary respondents with a primary care provider report avoiding care, and what pattern is visible across education groups?",
+    "area": "",
+    "library": [
+      {
+        "title": "Avoidance of primary healthcare among transgender and non-binary people in Canada during the COVID-19 pandemic.",
+        "authors": "Tami A, Ferguson T, Bauer GR, Scheim AI.",
+        "journal": "Preventive medicine reports",
+        "year": "2022",
+        "doi": "10.1016/j.pmedr.2022.101789",
+        "abstract": "",
+        "source": "Published table extract",
+        "url": "https://doi.org/10.1016/j.pmedr.2022.101789",
+        "status": "included",
+        "pmid": "35402149",
+        "pmcid": "PMC8979617",
+        "oa": true,
+        "language": "eng",
+        "license": "cc by",
+        "publicationType": "research-article, Journal Article",
+        "notice": "",
+        "id": "article-8979617",
+        "passages": [
+          {
+            "label": "PMC8979617 · Table 1 · Caption",
+            "text": "Characteristics of Trans PULSE Canada COVID Cohort Participants with a Primary Care Provider."
+          },
+          {
+            "label": "PMC8979617 · Table 1 · Header 1",
+            "text": "Total (N = 689) | Total (N = 689) | Total (N = 689) | Avoided Primary Care (N = 185) | Avoided Primary Care (N = 185) | Did not Avoid Primary Care (N = 504) | Did not Avoid Primary Care (N = 504)"
+          },
+          {
+            "label": "PMC8979617 · Table 1 · Header 2",
+            "text": "Variable | N | Weighted % (95% CI) | N | Weighted % (95% CI) | N | Weighted % (95% CI)"
+          },
+          {
+            "label": "PMC8979617 · Table 1 · Row 1",
+            "text": "Section = Age"
+          },
+          {
+            "label": "PMC8979617 · Table 1 · Row 2",
+            "text": "Section = Age | Total (N = 689) / Variable = 16–19 | Total (N = 689) / N = 39 | Total (N = 689) / Weighted % (95% CI) = 7.5 (5.1, 9.9) | Avoided Primary Care (N = 185) / N = 14 | Avoided Primary Care (N = 185) / Weighted % (95% CI) = 10.9 (5.2, 16.7) | Did not Avoid Primary Care (N = 504) / N = 25 | Did not Avoid Primary Care (N = 504) / Weighted % (95% CI) = 6.3 (3.8, 8.9)"
+          },
+          {
+            "label": "PMC8979617 · Table 1 · Row 3",
+            "text": "Section = Age | Total (N = 689) / Variable = 20–24 | Total (N = 689) / N = 111 | Total (N = 689) / Weighted % (95% CI) = 17.7 (14.5, 20.9) | Avoided Primary Care (N = 185) / N = 34 | Avoided Primary Care (N = 185) / Weighted % (95% CI) = 19.5 (13.4, 25.6) | Did not Avoid Primary Care (N = 504) / N = 77 | Did not Avoid Primary Care (N = 504) / Weighted % (95% CI) = 17.1 (13.4, 20.8)"
+          },
+          {
+            "label": "PMC8979617 · Table 1 · Row 4",
+            "text": "Section = Age | Total (N = 689) / Variable = 25–29 | Total (N = 689) / N = 141 | Total (N = 689) / Weighted % (95% CI) = 21.6 (18.2, 25.0) | Avoided Primary Care (N = 185) / N = 42 | Avoided Primary Care (N = 185) / Weighted % (95% CI) = 24.5 (17.8, 31.2) | Did not Avoid Primary Care (N = 504) / N = 99 | Did not Avoid Primary Care (N = 504) / Weighted % (95% CI) = 20.6 (16.7, 24.5)"
+          },
+          {
+            "label": "PMC8979617 · Table 1 · Row 5",
+            "text": "Section = Age | Total (N = 689) / Variable = 30–34 | Total (N = 689) / N = 123 | Total (N = 689) / Weighted % (95% CI) = 17.6 (14.6, 20.7) | Avoided Primary Care (N = 185) / N = 34 | Avoided Primary Care (N = 185) / Weighted % (95% CI) = 16.8 (11.3, 22.3) | Did not Avoid Primary Care (N = 504) / N = 89 | Did not Avoid Primary Care (N = 504) / Weighted % (95% CI) = 17.9 (14.3, 21.5)"
+          },
+          {
+            "label": "PMC8979617 · Table 1 · Row 6",
+            "text": "Section = Age | Total (N = 689) / Variable = 35–39 | Total (N = 689) / N = 101 | Total (N = 689) / Weighted % (95% CI) = 12.6 (10.1, 15.1) | Avoided Primary Care (N = 185) / N = 22 | Avoided Primary Care (N = 185) / Weighted % (95% CI) = 10.4 (6.0, 14.9) | Did not Avoid Primary Care (N = 504) / N = 79 | Did not Avoid Primary Care (N = 504) / Weighted % (95% CI) = 13.3 (10.3, 16.4)"
+          },
+          {
+            "label": "PMC8979617 · Table 1 · Row 7",
+            "text": "Section = Age | Total (N = 689) / Variable = 40–44 | Total (N = 689) / N = 59 | Total (N = 689) / Weighted % (95% CI) = 7.1 (5.1, 9.0) | Avoided Primary Care (N = 185) / N = 16 | Avoided Primary Care (N = 185) / Weighted % (95% CI) = 7.3 (3.7, 11.0) | Did not Avoid Primary Care (N = 504) / N = 43 | Did not Avoid Primary Care (N = 504) / Weighted % (95% CI) = 7.0 (4.7, 9.2)"
+          },
+          {
+            "label": "PMC8979617 · Table 1 · Row 8",
+            "text": "Section = Age | Total (N = 689) / Variable = 45–49 | Total (N = 689) / N = 49 | Total (N = 689) / Weighted % (95% CI) = 5.9 (4.1, 7.7) | Avoided Primary Care (N = 185) / N = 12 | Avoided Primary Care (N = 185) / Weighted % (95% CI) = 4.8 (1.9, 7.8) | Did not Avoid Primary Care (N = 504) / N = 37 | Did not Avoid Primary Care (N = 504) / Weighted % (95% CI) = 6.3 (4.1, 8.5)"
+          },
+          {
+            "label": "PMC8979617 · Table 1 · Row 9",
+            "text": "Section = Age | Total (N = 689) / Variable = 50–54 | Total (N = 689) / N = 20 | Total (N = 689) / Weighted % (95% CI) = 3.0 (1.6, 4.4) | Avoided Primary Care (N = 185) / N = 3 | Avoided Primary Care (N = 185) / Weighted % (95% CI) = 1.6 (0.0, 3.4) | Did not Avoid Primary Care (N = 504) / N = 17 | Did not Avoid Primary Care (N = 504) / Weighted % (95% CI) = 3.5 (1.7, 5.2)"
+          },
+          {
+            "label": "PMC8979617 · Table 1 · Row 10",
+            "text": "Section = Age | Total (N = 689) / Variable = 65+ | Total (N = 689) / N = 46 | Total (N = 689) / Weighted % (95% CI) = 7.0 (4.9, 9.1) | Avoided Primary Care (N = 185) / N = 8 | Avoided Primary Care (N = 185) / Weighted % (95% CI) = 4.1 (1.2, 6.9) | Did not Avoid Primary Care (N = 504) / N = 38 | Did not Avoid Primary Care (N = 504) / Weighted % (95% CI) = 8.0 (5.4, 10.6)"
+          },
+          {
+            "label": "PMC8979617 · Table 1 · Row 11",
+            "text": "Section = Ethno-racial background"
+          },
+          {
+            "label": "PMC8979617 · Table 1 · Row 12",
+            "text": "Section = Ethno-racial background | Total (N = 689) / Variable = Indigenous | Total (N = 689) / N = 50 | Total (N = 689) / Weighted % (95% CI) = 9.0 (6.4, 11.5) | Avoided Primary Care (N = 185) / N = 19 | Avoided Primary Care (N = 185) / Weighted % (95% CI) = 13.1 (7.4, 18.9) | Did not Avoid Primary Care (N = 504) / N = 22 | Did not Avoid Primary Care (N = 504) / Weighted % (95% CI) = 7.5 (4.8, 10.3)"
+          },
+          {
+            "label": "PMC8979617 · Table 1 · Row 13",
+            "text": "Section = Ethno-racial background | Total (N = 689) / Variable = Non-Indigenous racialized | Total (N = 689) / N = 73 | Total (N = 689) / Weighted % (95% CI) = 10.1 (7.7, 12.5) | Avoided Primary Care (N = 185) / N = 18 | Avoided Primary Care (N = 185) / Weighted % (95% CI) = 8.7 (4.6, 12.8) | Did not Avoid Primary Care (N = 504) / N = 64 | Did not Avoid Primary Care (N = 504) / Weighted % (95% CI) = 10.6 (7.7, 13.5)"
+          },
+          {
+            "label": "PMC8979617 · Table 1 · Row 14",
+            "text": "Section = Ethno-racial background | Total (N = 689) / Variable = White | Total (N = 689) / N = 566 | Total (N = 689) / Weighted % (95% CI) = 80.9 (77.6, 84.2) | Avoided Primary Care (N = 185) / N = 148 | Avoided Primary Care (N = 185) / Weighted % (95% CI) = 78.1 (71.5, 84.7) | Did not Avoid Primary Care (N = 504) / N = 418 | Did not Avoid Primary Care (N = 504) / Weighted % (95% CI) = 81.9 (78.1, 85.6)"
+          },
+          {
+            "label": "PMC8979617 · Table 1 · Row 15",
+            "text": "Section = Gender Identity"
+          },
+          {
+            "label": "PMC8979617 · Table 1 · Row 16",
+            "text": "Section = Gender Identity | Total (N = 689) / Variable = Man or boy | Total (N = 689) / N = 170 | Total (N = 689) / Weighted % (95% CI) = 25.3 (21.7, 28.9) | Avoided Primary Care (N = 185) / N = 37 | Avoided Primary Care (N = 185) / Weighted % (95% CI) = 18.9 (13.0, 24.8) | Did not Avoid Primary Care (N = 504) / N = 133 | Did not Avoid Primary Care (N = 504) / Weighted % (95% CI) = 27.5 (23.2, 31.8)"
+          },
+          {
+            "label": "PMC8979617 · Table 1 · Row 17",
+            "text": "Section = Gender Identity | Total (N = 689) / Variable = Woman or girl | Total (N = 689) / N = 173 | Total (N = 689) / Weighted % (95% CI) = 24.7 (21.2, 28.2) | Avoided Primary Care (N = 185) / N = 37 | Avoided Primary Care (N = 185) / Weighted % (95% CI) = 19.0 (13.1, 24.9) | Did not Avoid Primary Care (N = 504) / N = 136 | Did not Avoid Primary Care (N = 504) / Weighted % (95% CI) = 26.7 (22.5, 30.9)"
+          },
+          {
+            "label": "PMC8979617 · Table 1 · Row 18",
+            "text": "Section = Gender Identity | Total (N = 689) / Variable = Indigenous or cultural identity | Total (N = 689) / N = 18 | Total (N = 689) / Weighted % (95% CI) = 2.6 (1.4, 3.9) | Avoided Primary Care (N = 185) / N = 6 | Avoided Primary Care (N = 185) / Weighted % (95% CI) = 3.7 (0.7, 6.8) | Did not Avoid Primary Care (N = 504) / N = 12 | Did not Avoid Primary Care (N = 504) / Weighted % (95% CI) = 2.3 (0.9, 3.6)"
+          },
+          {
+            "label": "PMC8979617 · Table 1 · Row 19",
+            "text": "Section = Gender Identity | Total (N = 689) / Variable = Non-binary | Total (N = 689) / N = 328 | Total (N = 689) / Weighted % (95% CI) = 47.3 (43.3, 51.4) | Avoided Primary Care (N = 185) / N = 105 | Avoided Primary Care (N = 185) / Weighted % (95% CI) = 58.3 (50.7, 65.8) | Did not Avoid Primary Care (N = 504) / N = 223 | Did not Avoid Primary Care (N = 504) / Weighted % (95% CI) = 43.5 (38.8, 48.3)"
+          },
+          {
+            "label": "PMC8979617 · Table 1 · Row 20",
+            "text": "Section = Education Level"
+          },
+          {
+            "label": "PMC8979617 · Table 1 · Row 21",
+            "text": "Section = Education Level | Total (N = 689) / Variable = High school or less | Total (N = 689) / N = 80 | Total (N = 689) / Weighted % (95% CI) = 16.1 (12.7, 19.4) | Avoided Primary Care (N = 185) / N = 18 | Avoided Primary Care (N = 185) / Weighted % (95% CI) = 13.8 (7.6, 20.0) | Did not Avoid Primary Care (N = 504) / N = 62 | Did not Avoid Primary Care (N = 504) / Weighted % (95% CI) = 16.8 (12.9, 20.8)"
+          },
+          {
+            "label": "PMC8979617 · Table 1 · Row 22",
+            "text": "Section = Education Level | Total (N = 689) / Variable = Some college, university, CEGEPb | Total (N = 689) / N = 176 | Total (N = 689) / Weighted % (95% CI) = 26.3 (22.7, 29.9) | Avoided Primary Care (N = 185) / N = 63 | Avoided Primary Care (N = 185) / Weighted % (95% CI) = 34.8 (27.5, 42.1) | Did not Avoid Primary Care (N = 504) / N = 113 | Did not Avoid Primary Care (N = 504) / Weighted % (95% CI) = 23.4 (19.3, 27.5)"
+          },
+          {
+            "label": "PMC8979617 · Table 1 · Row 23",
+            "text": "Section = Education Level | Total (N = 689) / Variable = College, university, CEGEPb degree | Total (N = 689) / N = 433 | Total (N = 689) / Weighted % (95% CI) = 57.6 (53.5, 61.7) | Avoided Primary Care (N = 185) / N = 104 | Avoided Primary Care (N = 185) / Weighted % (95% CI) = 51.4 (43.7, 59.1) | Did not Avoid Primary Care (N = 504) / N = 329 | Did not Avoid Primary Care (N = 504) / Weighted % (95% CI) = 59.8 (55.0, 64.6)"
+          },
+          {
+            "label": "PMC8979617 · Table 1 · Row 24",
+            "text": "Section = Living in Poverty"
+          },
+          {
+            "label": "PMC8979617 · Table 1 · Row 25",
+            "text": "Section = Living in Poverty | Total (N = 689) / Variable = Not low-income | Total (N = 689) / N = 390 | Total (N = 689) / Weighted % (95% CI) = 55.0 (50.9, 59.0) | Avoided Primary Care (N = 185) / N = 88 | Avoided Primary Care (N = 185) / Weighted % (95% CI) = 46.9 (39.2, 54.5) | Did not Avoid Primary Care (N = 504) / N = 302 | Did not Avoid Primary Care (N = 504) / Weighted % (95% CI) = 57.8 (53.0, 62.5)"
+          },
+          {
+            "label": "PMC8979617 · Table 1 · Row 26",
+            "text": "Section = Living in Poverty | Total (N = 689) / Variable = Low-income | Total (N = 689) / N = 255 | Total (N = 689) / Weighted % (95% CI) = 37.5 (33.6, 41.5) | Avoided Primary Care (N = 185) / N = 85 | Avoided Primary Care (N = 185) / Weighted % (95% CI) = 45.6 (37.9, 53.2) | Did not Avoid Primary Care (N = 504) / N = 170 | Did not Avoid Primary Care (N = 504) / Weighted % (95% CI) = 34.7 (30.2, 39.3)"
+          },
+          {
+            "label": "PMC8979617 · Table 1 · Row 27",
+            "text": "Section = Living in Poverty | Total (N = 689) / Variable = Missing | Total (N = 689) / N = 44 | Total (N = 689) / Weighted % (95% CI) = 7.5 (5.2, 9.8) | Avoided Primary Care (N = 185) / N = 12 | Avoided Primary Care (N = 185) / Weighted % (95% CI) = 7.6 (3.2, 12.0) | Did not Avoid Primary Care (N = 504) / N = 32 | Did not Avoid Primary Care (N = 504) / Weighted % (95% CI) = 7.5 (4.8, 10.2)"
+          },
+          {
+            "label": "PMC8979617 · Table 1 · Row 28",
+            "text": "Section = Current Housing"
+          },
+          {
+            "label": "PMC8979617 · Table 1 · Row 29",
+            "text": "Section = Current Housing | Total (N = 689) / Variable = Stable | Total (N = 689) / N = 648 | Total (N = 689) / Weighted % (95% CI) = 93.3 (91.2, 95.4) | Avoided Primary Care (N = 185) / N = 176 | Avoided Primary Care (N = 185) / Weighted % (95% CI) = 94.1 (90.2, 98.0) | Did not Avoid Primary Care (N = 504) / N = 472 | Did not Avoid Primary Care (N = 504) / Weighted % (95% CI) = 93.0 (90.5, 95.5)"
+          },
+          {
+            "label": "PMC8979617 · Table 1 · Row 30",
+            "text": "Section = Current Housing | Total (N = 689) / Variable = Unstable | Total (N = 689) / N = 41 | Total (N = 689) / Weighted % (95% CI) = 6.7 (4.6, 8.8) | Avoided Primary Care (N = 185) / N = 9 | Avoided Primary Care (N = 185) / Weighted % (95% CI) = 5.9 (2.0, 9.8) | Did not Avoid Primary Care (N = 504) / N = 32 | Did not Avoid Primary Care (N = 504) / Weighted % (95% CI) = 7.0 (4.5, 9.5)"
+          },
+          {
+            "label": "PMC8979617 · Table 1 · Row 31",
+            "text": "Section = Employment Status"
+          },
+          {
+            "label": "PMC8979617 · Table 1 · Row 32",
+            "text": "Section = Employment Status | Total (N = 689) / Variable = Employed | Total (N = 689) / N = 343 | Total (N = 689) / Weighted % (95% CI) = 48.0 (43.9, 52.0) | Avoided Primary Care (N = 185) / N = 86 | Avoided Primary Care (N = 185) / Weighted % (95% CI) = 44.3 (36.7, 52.0) | Did not Avoid Primary Care (N = 504) / N = 257 | Did not Avoid Primary Care (N = 504) / Weighted % (95% CI) = 49.2 (44.5, 54.0)"
+          },
+          {
+            "label": "PMC8979617 · Table 1 · Row 33",
+            "text": "Section = Employment Status | Total (N = 689) / Variable = Informal economy | Total (N = 689) / N = 14 | Total (N = 689) / Weighted % (95% CI) = 1.8 (0.9, 2.8) | Avoided Primary Care (N = 185) / N = 2 | Avoided Primary Care (N = 185) / Weighted % (95% CI) = 1.0 (0.0, 2.5) | Did not Avoid Primary Care (N = 504) / N = 12 | Did not Avoid Primary Care (N = 504) / Weighted % (95% CI) = 2.1 (0.9, 3.3)"
+          },
+          {
+            "label": "PMC8979617 · Table 1 · Row 34",
+            "text": "Section = Employment Status | Total (N = 689) / Variable = Not employed, retired, other | Total (N = 689) / N = 164 | Total (N = 689) / Weighted % (95% CI) = 23.7 (20.3, 27.2) | Avoided Primary Care (N = 185) / N = 50 | Avoided Primary Care (N = 185) / Weighted % (95% CI) = 26.3 (19.6, 33.1) | Did not Avoid Primary Care (N = 504) / N = 114 | Did not Avoid Primary Care (N = 504) / Weighted % (95% CI) = 22.8 (18.8, 26.8)"
+          },
+          {
+            "label": "PMC8979617 · Table 1 · Row 35",
+            "text": "Section = Employment Status | Total (N = 689) / Variable = Student | Total (N = 689) / N = 153 | Total (N = 689) / Weighted % (95% CI) = 24.1 (20.6, 27.7) | Avoided Primary Care (N = 185) / N = 45 | Avoided Primary Care (N = 185) / Weighted % (95% CI) = 27.0 (19.8, 34.1) | Did not Avoid Primary Care (N = 504) / N = 108 | Did not Avoid Primary Care (N = 504) / Weighted % (95% CI) = 23.1 (19.0, 27.3)"
+          },
+          {
+            "label": "PMC8979617 · Table 1 · Row 36",
+            "text": "Section = Employment Status | Total (N = 689) / Variable = Missing | Total (N = 689) / N = 15 | Total (N = 689) / Weighted % (95% CI) = 2.3 (1.1, 3.6) | Avoided Primary Care (N = 185) / N = 2 | Avoided Primary Care (N = 185) / Weighted % (95% CI) = 1.3 (0.0, 3.2) | Did not Avoid Primary Care (N = 504) / N = 13 | Did not Avoid Primary Care (N = 504) / Weighted % (95% CI) = 2.7 (1.1, 4.3)"
+          },
+          {
+            "label": "PMC8979617 · Table 1 · Row 37",
+            "text": "Section = Anticipated Discrimination Score (mean (95% CI))"
+          },
+          {
+            "label": "PMC8979617 · Table 1 · Row 38",
+            "text": "Section = Anticipated Discrimination Score (mean (95% CI)) | Total (N = 689) / Variable = ∅ | Total (N = 689) / N = 646 | Total (N = 689) / Weighted % (95% CI) = 2.4 (2.3, 2.4) | Avoided Primary Care (N = 185) / N = 175 | Avoided Primary Care (N = 185) / Weighted % (95% CI) = 2.6 (2.5, 2.8) | Did not Avoid Primary Care (N = 504) / N = 471 | Did not Avoid Primary Care (N = 504) / Weighted % (95% CI) = 2.3 (2.2, 2.4)"
+          },
+          {
+            "label": "PMC8979617 · Table 1 · Row 39",
+            "text": "Section = Anticipated Discrimination Score (mean (95% CI)) | Total (N = 689) / Variable = Missing | Total (N = 689) / N = 43 | Total (N = 689) / Weighted % (95% CI) = – | Avoided Primary Care (N = 185) / N = – | Avoided Primary Care (N = 185) / Weighted % (95% CI) = – | Did not Avoid Primary Care (N = 504) / N = – | Did not Avoid Primary Care (N = 504) / Weighted % (95% CI) = –"
+          },
+          {
+            "label": "PMC8979617 · Table 1 · Row 40",
+            "text": "Section = Self-Rated Mental Health"
+          },
+          {
+            "label": "PMC8979617 · Table 1 · Row 41",
+            "text": "Section = Self-Rated Mental Health | Total (N = 689) / Variable = Excellent-good | Total (N = 689) / N = 256 | Total (N = 689) / Weighted % (95% CI) = 38.8 (34.8, 42.8) | Avoided Primary Care (N = 185) / N = 41 | Avoided Primary Care (N = 185) / Weighted % (95% CI) = 21.7 (15.5, 28.0) | Did not Avoid Primary Care (N = 504) / N = 215 | Did not Avoid Primary Care (N = 504) / Weighted % (95% CI) = 44.7 (40.0, 49.5)"
+          },
+          {
+            "label": "PMC8979617 · Table 1 · Row 42",
+            "text": "Section = Self-Rated Mental Health | Total (N = 689) / Variable = Fair-poor | Total (N = 689) / N = 433 | Total (N = 689) / Weighted % (95% CI) = 61.2 (57.2, 65.2) | Avoided Primary Care (N = 185) / N = 144 | Avoided Primary Care (N = 185) / Weighted % (95% CI) = 78.3 (72.0, 84.5) | Did not Avoid Primary Care (N = 504) / N = 289 | Did not Avoid Primary Care (N = 504) / Weighted % (95% CI) = 55.3 (50.5, 60.0)"
+          },
+          {
+            "label": "PMC8979617 · Table 1 · Row 43",
+            "text": "Section = Avoidance of PCPa"
+          },
+          {
+            "label": "PMC8979617 · Table 1 · Row 44",
+            "text": "Section = Avoidance of PCPa | Total (N = 689) / Variable = No | Total (N = 689) / N = 504 | Total (N = 689) / Weighted % (95% CI) = 74.3 (70.8, 77.7) | Avoided Primary Care (N = 185) / N = – | Avoided Primary Care (N = 185) / Weighted % (95% CI) = – | Did not Avoid Primary Care (N = 504) / N = – | Did not Avoid Primary Care (N = 504) / Weighted % (95% CI) = –"
+          },
+          {
+            "label": "PMC8979617 · Table 1 · Row 45",
+            "text": "Section = Avoidance of PCPa | Total (N = 689) / Variable = Yes | Total (N = 689) / N = 185 | Total (N = 689) / Weighted % (95% CI) = 25.7 (22.3, 29.2) | Avoided Primary Care (N = 185) / N = – | Avoided Primary Care (N = 185) / Weighted % (95% CI) = – | Did not Avoid Primary Care (N = 504) / N = – | Did not Avoid Primary Care (N = 504) / Weighted % (95% CI) = –"
+          },
+          {
+            "label": "PMC8979617 · Table 1 · Row 46",
+            "text": "Section = Reasons for PCPaAvoidance"
+          },
+          {
+            "label": "PMC8979617 · Table 1 · Row 47",
+            "text": "Section = Reasons for PCPaAvoidance | Total (N = 689) / Variable = Concern about COVID exposure | Total (N = 689) / N = – | Total (N = 689) / Weighted % (95% CI) = – | Avoided Primary Care (N = 185) / N = 46 | Avoided Primary Care (N = 185) / Weighted % (95% CI) = 26.5 (19.5, 33.4) | Did not Avoid Primary Care (N = 504) / N = – | Did not Avoid Primary Care (N = 504) / Weighted % (95% CI) = –"
+          },
+          {
+            "label": "PMC8979617 · Table 1 · Row 48",
+            "text": "Section = Reasons for PCPaAvoidance | Total (N = 689) / Variable = Non-urgent/important health concern | Total (N = 689) / N = – | Total (N = 689) / Weighted % (95% CI) = – | Avoided Primary Care (N = 185) / N = 134 | Avoided Primary Care (N = 185) / Weighted % (95% CI) = 72.7 (65.9,79.5) | Did not Avoid Primary Care (N = 504) / N = – | Did not Avoid Primary Care (N = 504) / Weighted % (95% CI) = –"
+          },
+          {
+            "label": "PMC8979617 · Table 1 · Row 49",
+            "text": "Section = Reasons for PCPaAvoidance | Total (N = 689) / Variable = Support person | Total (N = 689) / N = – | Total (N = 689) / Weighted % (95% CI) = – | Avoided Primary Care (N = 185) / N = 14 | Avoided Primary Care (N = 185) / Weighted % (95% CI) = 7.0 (3.3, 10.7) | Did not Avoid Primary Care (N = 504) / N = – | Did not Avoid Primary Care (N = 504) / Weighted % (95% CI) = –"
+          },
+          {
+            "label": "PMC8979617 · Table 1 · Row 50",
+            "text": "Section = Reasons for PCPaAvoidance | Total (N = 689) / Variable = Patient navigator | Total (N = 689) / N = – | Total (N = 689) / Weighted % (95% CI) = – | Avoided Primary Care (N = 185) / N = 4 | Avoided Primary Care (N = 185) / Weighted % (95% CI) = 2.0 (0.0, 4.0) | Did not Avoid Primary Care (N = 504) / N = – | Did not Avoid Primary Care (N = 504) / Weighted % (95% CI) = –"
+          },
+          {
+            "label": "PMC8979617 · Table 1 · Row 51",
+            "text": "Section = Reasons for PCPaAvoidance | Total (N = 689) / Variable = Concerns about voice perception | Total (N = 689) / N = – | Total (N = 689) / Weighted % (95% CI) = – | Avoided Primary Care (N = 185) / N = 22 | Avoided Primary Care (N = 185) / Weighted % (95% CI) = 11.9 (6.9, 16.8) | Did not Avoid Primary Care (N = 504) / N = – | Did not Avoid Primary Care (N = 504) / Weighted % (95% CI) = –"
+          },
+          {
+            "label": "PMC8979617 · Table 1 · Row 52",
+            "text": "Section = Reasons for PCPaAvoidance | Total (N = 689) / Variable = Other | Total (N = 689) / N = – | Total (N = 689) / Weighted % (95% CI) = – | Avoided Primary Care (N = 185) / N = 62 | Avoided Primary Care (N = 185) / Weighted % (95% CI) = 34.3 (26.9, 41.6) | Did not Avoid Primary Care (N = 504) / N = – | Did not Avoid Primary Care (N = 504) / Weighted % (95% CI) = –"
+          },
+          {
+            "label": "PMC8979617 · Table 1 · Notes 1",
+            "text": "Data are reported as N(%) unless otherwise specified. Frequencies (N) are unweighted, and proportions (%) are weighted to demographic data from the Trans PULSE Canada 2019 Survey. a PCP = Primary Care Provider (includes family physician or nurse practitioner). b CEGEP = Collège d’enseignement général et professionnel."
+          },
+          {
+            "label": "PMC8979617 · Table 2 · Caption",
+            "text": "Association between fair-poor mental health and primary care avoidance among Trans PULSE Canada COVID Cohort participants (n = 689)."
+          },
+          {
+            "label": "PMC8979617 · Table 2 · Header 1",
+            "text": "∅ | Unadjusted odds ratio (95% CI) | Adjusted odds ratioa (95% CI)"
+          },
+          {
+            "label": "PMC8979617 · Table 2 · Row 1",
+            "text": "Column 1 = Good to excellent mental health | Unadjusted odds ratio (95% CI) = 1.00 | Adjusted odds ratioa (95% CI) = 1.00"
+          },
+          {
+            "label": "PMC8979617 · Table 2 · Row 2",
+            "text": "Column 1 = Fair or poor mental health | Unadjusted odds ratio (95% CI) = 2.91 (1.92, 4.42) | Adjusted odds ratioa (95% CI) = 2.37 (1.50, 3.77)"
+          },
+          {
+            "label": "PMC8979617 · Table 2 · Notes 1",
+            "text": "a Adjusted for age, education level, employment status, ethno-racial background, gender identity, current housing, household income, and anticipated discrimination."
+          }
+        ],
+        "truncated": false,
+        "passageType": "Local JATS XML",
+        "tableCount": 2,
+        "tableWarnings": [],
+        "tableGrids": [
+          {
+            "pmcid": "PMC8979617",
+            "doi": "10.1016/j.pmedr.2022.101789",
+            "table": 1,
+            "table_label": "Table 1",
+            "table_id": "t0005",
+            "caption": "Characteristics of Trans PULSE Canada COVID Cohort Participants with a Primary Care Provider.",
+            "grid": 1,
+            "rows": [
+              {
+                "row": 1,
+                "source_row": 3,
+                "row_kind": "group",
+                "section": "Age",
+                "row_label": "Age",
+                "locator": "PMC8979617 · Table 1 · Row 1",
+                "cells": [
+                  {
+                    "column": 1,
+                    "rowspan": 1,
+                    "colspan": 7,
+                    "value": "Age",
+                    "raw_text": "Age"
+                  }
+                ]
+              },
+              {
+                "row": 2,
+                "source_row": 4,
+                "row_kind": "data",
+                "section": "Age",
+                "row_label": "16–19",
+                "locator": "PMC8979617 · Table 1 · Row 2",
+                "cells": [
+                  {
+                    "column": 1,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "16–19",
+                    "raw_text": "16–19"
+                  },
+                  {
+                    "column": 2,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "39",
+                    "raw_text": "39"
+                  },
+                  {
+                    "column": 3,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "7.5 (5.1, 9.9)",
+                    "raw_text": "7.5 (5.1, 9.9)"
+                  },
+                  {
+                    "column": 4,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "14",
+                    "raw_text": "14"
+                  },
+                  {
+                    "column": 5,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "10.9 (5.2, 16.7)",
+                    "raw_text": "10.9 (5.2, 16.7)"
+                  },
+                  {
+                    "column": 6,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "25",
+                    "raw_text": "25"
+                  },
+                  {
+                    "column": 7,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "6.3 (3.8, 8.9)",
+                    "raw_text": "6.3 (3.8, 8.9)"
+                  }
+                ]
+              },
+              {
+                "row": 3,
+                "source_row": 5,
+                "row_kind": "data",
+                "section": "Age",
+                "row_label": "20–24",
+                "locator": "PMC8979617 · Table 1 · Row 3",
+                "cells": [
+                  {
+                    "column": 1,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "20–24",
+                    "raw_text": "20–24"
+                  },
+                  {
+                    "column": 2,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "111",
+                    "raw_text": "111"
+                  },
+                  {
+                    "column": 3,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "17.7 (14.5, 20.9)",
+                    "raw_text": "17.7 (14.5, 20.9)"
+                  },
+                  {
+                    "column": 4,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "34",
+                    "raw_text": "34"
+                  },
+                  {
+                    "column": 5,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "19.5 (13.4, 25.6)",
+                    "raw_text": "19.5 (13.4, 25.6)"
+                  },
+                  {
+                    "column": 6,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "77",
+                    "raw_text": "77"
+                  },
+                  {
+                    "column": 7,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "17.1 (13.4, 20.8)",
+                    "raw_text": "17.1 (13.4, 20.8)"
+                  }
+                ]
+              },
+              {
+                "row": 4,
+                "source_row": 6,
+                "row_kind": "data",
+                "section": "Age",
+                "row_label": "25–29",
+                "locator": "PMC8979617 · Table 1 · Row 4",
+                "cells": [
+                  {
+                    "column": 1,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "25–29",
+                    "raw_text": "25–29"
+                  },
+                  {
+                    "column": 2,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "141",
+                    "raw_text": "141"
+                  },
+                  {
+                    "column": 3,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "21.6 (18.2, 25.0)",
+                    "raw_text": "21.6 (18.2, 25.0)"
+                  },
+                  {
+                    "column": 4,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "42",
+                    "raw_text": "42"
+                  },
+                  {
+                    "column": 5,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "24.5 (17.8, 31.2)",
+                    "raw_text": "24.5 (17.8, 31.2)"
+                  },
+                  {
+                    "column": 6,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "99",
+                    "raw_text": "99"
+                  },
+                  {
+                    "column": 7,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "20.6 (16.7, 24.5)",
+                    "raw_text": "20.6 (16.7, 24.5)"
+                  }
+                ]
+              },
+              {
+                "row": 5,
+                "source_row": 7,
+                "row_kind": "data",
+                "section": "Age",
+                "row_label": "30–34",
+                "locator": "PMC8979617 · Table 1 · Row 5",
+                "cells": [
+                  {
+                    "column": 1,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "30–34",
+                    "raw_text": "30–34"
+                  },
+                  {
+                    "column": 2,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "123",
+                    "raw_text": "123"
+                  },
+                  {
+                    "column": 3,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "17.6 (14.6, 20.7)",
+                    "raw_text": "17.6 (14.6, 20.7)"
+                  },
+                  {
+                    "column": 4,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "34",
+                    "raw_text": "34"
+                  },
+                  {
+                    "column": 5,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "16.8 (11.3, 22.3)",
+                    "raw_text": "16.8 (11.3, 22.3)"
+                  },
+                  {
+                    "column": 6,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "89",
+                    "raw_text": "89"
+                  },
+                  {
+                    "column": 7,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "17.9 (14.3, 21.5)",
+                    "raw_text": "17.9 (14.3, 21.5)"
+                  }
+                ]
+              },
+              {
+                "row": 6,
+                "source_row": 8,
+                "row_kind": "data",
+                "section": "Age",
+                "row_label": "35–39",
+                "locator": "PMC8979617 · Table 1 · Row 6",
+                "cells": [
+                  {
+                    "column": 1,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "35–39",
+                    "raw_text": "35–39"
+                  },
+                  {
+                    "column": 2,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "101",
+                    "raw_text": "101"
+                  },
+                  {
+                    "column": 3,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "12.6 (10.1, 15.1)",
+                    "raw_text": "12.6 (10.1, 15.1)"
+                  },
+                  {
+                    "column": 4,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "22",
+                    "raw_text": "22"
+                  },
+                  {
+                    "column": 5,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "10.4 (6.0, 14.9)",
+                    "raw_text": "10.4 (6.0, 14.9)"
+                  },
+                  {
+                    "column": 6,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "79",
+                    "raw_text": "79"
+                  },
+                  {
+                    "column": 7,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "13.3 (10.3, 16.4)",
+                    "raw_text": "13.3 (10.3, 16.4)"
+                  }
+                ]
+              },
+              {
+                "row": 7,
+                "source_row": 9,
+                "row_kind": "data",
+                "section": "Age",
+                "row_label": "40–44",
+                "locator": "PMC8979617 · Table 1 · Row 7",
+                "cells": [
+                  {
+                    "column": 1,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "40–44",
+                    "raw_text": "40–44"
+                  },
+                  {
+                    "column": 2,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "59",
+                    "raw_text": "59"
+                  },
+                  {
+                    "column": 3,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "7.1 (5.1, 9.0)",
+                    "raw_text": "7.1 (5.1, 9.0)"
+                  },
+                  {
+                    "column": 4,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "16",
+                    "raw_text": "16"
+                  },
+                  {
+                    "column": 5,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "7.3 (3.7, 11.0)",
+                    "raw_text": "7.3 (3.7, 11.0)"
+                  },
+                  {
+                    "column": 6,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "43",
+                    "raw_text": "43"
+                  },
+                  {
+                    "column": 7,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "7.0 (4.7, 9.2)",
+                    "raw_text": "7.0 (4.7, 9.2)"
+                  }
+                ]
+              },
+              {
+                "row": 8,
+                "source_row": 10,
+                "row_kind": "data",
+                "section": "Age",
+                "row_label": "45–49",
+                "locator": "PMC8979617 · Table 1 · Row 8",
+                "cells": [
+                  {
+                    "column": 1,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "45–49",
+                    "raw_text": "45–49"
+                  },
+                  {
+                    "column": 2,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "49",
+                    "raw_text": "49"
+                  },
+                  {
+                    "column": 3,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "5.9 (4.1, 7.7)",
+                    "raw_text": "5.9 (4.1, 7.7)"
+                  },
+                  {
+                    "column": 4,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "12",
+                    "raw_text": "12"
+                  },
+                  {
+                    "column": 5,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "4.8 (1.9, 7.8)",
+                    "raw_text": "4.8 (1.9, 7.8)"
+                  },
+                  {
+                    "column": 6,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "37",
+                    "raw_text": "37"
+                  },
+                  {
+                    "column": 7,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "6.3 (4.1, 8.5)",
+                    "raw_text": "6.3 (4.1, 8.5)"
+                  }
+                ]
+              },
+              {
+                "row": 9,
+                "source_row": 11,
+                "row_kind": "data",
+                "section": "Age",
+                "row_label": "50–54",
+                "locator": "PMC8979617 · Table 1 · Row 9",
+                "cells": [
+                  {
+                    "column": 1,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "50–54",
+                    "raw_text": "50–54"
+                  },
+                  {
+                    "column": 2,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "20",
+                    "raw_text": "20"
+                  },
+                  {
+                    "column": 3,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "3.0 (1.6, 4.4)",
+                    "raw_text": "3.0 (1.6, 4.4)"
+                  },
+                  {
+                    "column": 4,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "3",
+                    "raw_text": "3"
+                  },
+                  {
+                    "column": 5,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "1.6 (0.0, 3.4)",
+                    "raw_text": "1.6 (0.0, 3.4)"
+                  },
+                  {
+                    "column": 6,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "17",
+                    "raw_text": "17"
+                  },
+                  {
+                    "column": 7,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "3.5 (1.7, 5.2)",
+                    "raw_text": "3.5 (1.7, 5.2)"
+                  }
+                ]
+              },
+              {
+                "row": 10,
+                "source_row": 12,
+                "row_kind": "data",
+                "section": "Age",
+                "row_label": "65+",
+                "locator": "PMC8979617 · Table 1 · Row 10",
+                "cells": [
+                  {
+                    "column": 1,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "65+",
+                    "raw_text": "65+"
+                  },
+                  {
+                    "column": 2,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "46",
+                    "raw_text": "46"
+                  },
+                  {
+                    "column": 3,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "7.0 (4.9, 9.1)",
+                    "raw_text": "7.0 (4.9, 9.1)"
+                  },
+                  {
+                    "column": 4,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "8",
+                    "raw_text": "8"
+                  },
+                  {
+                    "column": 5,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "4.1 (1.2, 6.9)",
+                    "raw_text": "4.1 (1.2, 6.9)"
+                  },
+                  {
+                    "column": 6,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "38",
+                    "raw_text": "38"
+                  },
+                  {
+                    "column": 7,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "8.0 (5.4, 10.6)",
+                    "raw_text": "8.0 (5.4, 10.6)"
+                  }
+                ]
+              },
+              {
+                "row": 11,
+                "source_row": 13,
+                "row_kind": "group",
+                "section": "Ethno-racial background",
+                "row_label": "Ethno-racial background",
+                "locator": "PMC8979617 · Table 1 · Row 11",
+                "cells": [
+                  {
+                    "column": 1,
+                    "rowspan": 1,
+                    "colspan": 7,
+                    "value": "Ethno-racial background",
+                    "raw_text": "Ethno-racial background"
+                  }
+                ]
+              },
+              {
+                "row": 12,
+                "source_row": 14,
+                "row_kind": "data",
+                "section": "Ethno-racial background",
+                "row_label": "Indigenous",
+                "locator": "PMC8979617 · Table 1 · Row 12",
+                "cells": [
+                  {
+                    "column": 1,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "Indigenous",
+                    "raw_text": "Indigenous"
+                  },
+                  {
+                    "column": 2,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "50",
+                    "raw_text": "50"
+                  },
+                  {
+                    "column": 3,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "9.0 (6.4, 11.5)",
+                    "raw_text": "9.0 (6.4, 11.5)"
+                  },
+                  {
+                    "column": 4,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "19",
+                    "raw_text": "19"
+                  },
+                  {
+                    "column": 5,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "13.1 (7.4, 18.9)",
+                    "raw_text": "13.1 (7.4, 18.9)"
+                  },
+                  {
+                    "column": 6,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "22",
+                    "raw_text": "22"
+                  },
+                  {
+                    "column": 7,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "7.5 (4.8, 10.3)",
+                    "raw_text": "7.5 (4.8, 10.3)"
+                  }
+                ]
+              },
+              {
+                "row": 13,
+                "source_row": 15,
+                "row_kind": "data",
+                "section": "Ethno-racial background",
+                "row_label": "Non-Indigenous racialized",
+                "locator": "PMC8979617 · Table 1 · Row 13",
+                "cells": [
+                  {
+                    "column": 1,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "Non-Indigenous racialized",
+                    "raw_text": "Non-Indigenous racialized"
+                  },
+                  {
+                    "column": 2,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "73",
+                    "raw_text": "73"
+                  },
+                  {
+                    "column": 3,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "10.1 (7.7, 12.5)",
+                    "raw_text": "10.1 (7.7, 12.5)"
+                  },
+                  {
+                    "column": 4,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "18",
+                    "raw_text": "18"
+                  },
+                  {
+                    "column": 5,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "8.7 (4.6, 12.8)",
+                    "raw_text": "8.7 (4.6, 12.8)"
+                  },
+                  {
+                    "column": 6,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "64",
+                    "raw_text": "64"
+                  },
+                  {
+                    "column": 7,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "10.6 (7.7, 13.5)",
+                    "raw_text": "10.6 (7.7, 13.5)"
+                  }
+                ]
+              },
+              {
+                "row": 14,
+                "source_row": 16,
+                "row_kind": "data",
+                "section": "Ethno-racial background",
+                "row_label": "White",
+                "locator": "PMC8979617 · Table 1 · Row 14",
+                "cells": [
+                  {
+                    "column": 1,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "White",
+                    "raw_text": "White"
+                  },
+                  {
+                    "column": 2,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "566",
+                    "raw_text": "566"
+                  },
+                  {
+                    "column": 3,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "80.9 (77.6, 84.2)",
+                    "raw_text": "80.9 (77.6, 84.2)"
+                  },
+                  {
+                    "column": 4,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "148",
+                    "raw_text": "148"
+                  },
+                  {
+                    "column": 5,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "78.1 (71.5, 84.7)",
+                    "raw_text": "78.1 (71.5, 84.7)"
+                  },
+                  {
+                    "column": 6,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "418",
+                    "raw_text": "418"
+                  },
+                  {
+                    "column": 7,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "81.9 (78.1, 85.6)",
+                    "raw_text": "81.9 (78.1, 85.6)"
+                  }
+                ]
+              },
+              {
+                "row": 15,
+                "source_row": 17,
+                "row_kind": "group",
+                "section": "Gender Identity",
+                "row_label": "Gender Identity",
+                "locator": "PMC8979617 · Table 1 · Row 15",
+                "cells": [
+                  {
+                    "column": 1,
+                    "rowspan": 1,
+                    "colspan": 7,
+                    "value": "Gender Identity",
+                    "raw_text": "Gender Identity"
+                  }
+                ]
+              },
+              {
+                "row": 16,
+                "source_row": 18,
+                "row_kind": "data",
+                "section": "Gender Identity",
+                "row_label": "Man or boy",
+                "locator": "PMC8979617 · Table 1 · Row 16",
+                "cells": [
+                  {
+                    "column": 1,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "Man or boy",
+                    "raw_text": "Man or boy"
+                  },
+                  {
+                    "column": 2,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "170",
+                    "raw_text": "170"
+                  },
+                  {
+                    "column": 3,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "25.3 (21.7, 28.9)",
+                    "raw_text": "25.3 (21.7, 28.9)"
+                  },
+                  {
+                    "column": 4,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "37",
+                    "raw_text": "37"
+                  },
+                  {
+                    "column": 5,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "18.9 (13.0, 24.8)",
+                    "raw_text": "18.9 (13.0, 24.8)"
+                  },
+                  {
+                    "column": 6,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "133",
+                    "raw_text": "133"
+                  },
+                  {
+                    "column": 7,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "27.5 (23.2, 31.8)",
+                    "raw_text": "27.5 (23.2, 31.8)"
+                  }
+                ]
+              },
+              {
+                "row": 17,
+                "source_row": 19,
+                "row_kind": "data",
+                "section": "Gender Identity",
+                "row_label": "Woman or girl",
+                "locator": "PMC8979617 · Table 1 · Row 17",
+                "cells": [
+                  {
+                    "column": 1,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "Woman or girl",
+                    "raw_text": "Woman or girl"
+                  },
+                  {
+                    "column": 2,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "173",
+                    "raw_text": "173"
+                  },
+                  {
+                    "column": 3,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "24.7 (21.2, 28.2)",
+                    "raw_text": "24.7 (21.2, 28.2)"
+                  },
+                  {
+                    "column": 4,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "37",
+                    "raw_text": "37"
+                  },
+                  {
+                    "column": 5,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "19.0 (13.1, 24.9)",
+                    "raw_text": "19.0 (13.1, 24.9)"
+                  },
+                  {
+                    "column": 6,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "136",
+                    "raw_text": "136"
+                  },
+                  {
+                    "column": 7,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "26.7 (22.5, 30.9)",
+                    "raw_text": "26.7 (22.5, 30.9)"
+                  }
+                ]
+              },
+              {
+                "row": 18,
+                "source_row": 20,
+                "row_kind": "data",
+                "section": "Gender Identity",
+                "row_label": "Indigenous or cultural identity",
+                "locator": "PMC8979617 · Table 1 · Row 18",
+                "cells": [
+                  {
+                    "column": 1,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "Indigenous or cultural identity",
+                    "raw_text": "Indigenous or cultural identity"
+                  },
+                  {
+                    "column": 2,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "18",
+                    "raw_text": "18"
+                  },
+                  {
+                    "column": 3,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "2.6 (1.4, 3.9)",
+                    "raw_text": "2.6 (1.4, 3.9)"
+                  },
+                  {
+                    "column": 4,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "6",
+                    "raw_text": "6"
+                  },
+                  {
+                    "column": 5,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "3.7 (0.7, 6.8)",
+                    "raw_text": "3.7 (0.7, 6.8)"
+                  },
+                  {
+                    "column": 6,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "12",
+                    "raw_text": "12"
+                  },
+                  {
+                    "column": 7,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "2.3 (0.9, 3.6)",
+                    "raw_text": "2.3 (0.9, 3.6)"
+                  }
+                ]
+              },
+              {
+                "row": 19,
+                "source_row": 21,
+                "row_kind": "data",
+                "section": "Gender Identity",
+                "row_label": "Non-binary",
+                "locator": "PMC8979617 · Table 1 · Row 19",
+                "cells": [
+                  {
+                    "column": 1,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "Non-binary",
+                    "raw_text": "Non-binary"
+                  },
+                  {
+                    "column": 2,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "328",
+                    "raw_text": "328"
+                  },
+                  {
+                    "column": 3,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "47.3 (43.3, 51.4)",
+                    "raw_text": "47.3 (43.3, 51.4)"
+                  },
+                  {
+                    "column": 4,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "105",
+                    "raw_text": "105"
+                  },
+                  {
+                    "column": 5,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "58.3 (50.7, 65.8)",
+                    "raw_text": "58.3 (50.7, 65.8)"
+                  },
+                  {
+                    "column": 6,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "223",
+                    "raw_text": "223"
+                  },
+                  {
+                    "column": 7,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "43.5 (38.8, 48.3)",
+                    "raw_text": "43.5 (38.8, 48.3)"
+                  }
+                ]
+              },
+              {
+                "row": 20,
+                "source_row": 22,
+                "row_kind": "group",
+                "section": "Education Level",
+                "row_label": "Education Level",
+                "locator": "PMC8979617 · Table 1 · Row 20",
+                "cells": [
+                  {
+                    "column": 1,
+                    "rowspan": 1,
+                    "colspan": 7,
+                    "value": "Education Level",
+                    "raw_text": "Education Level"
+                  }
+                ]
+              },
+              {
+                "row": 21,
+                "source_row": 23,
+                "row_kind": "data",
+                "section": "Education Level",
+                "row_label": "High school or less",
+                "locator": "PMC8979617 · Table 1 · Row 21",
+                "cells": [
+                  {
+                    "column": 1,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "High school or less",
+                    "raw_text": "High school or less"
+                  },
+                  {
+                    "column": 2,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "80",
+                    "raw_text": "80"
+                  },
+                  {
+                    "column": 3,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "16.1 (12.7, 19.4)",
+                    "raw_text": "16.1 (12.7, 19.4)"
+                  },
+                  {
+                    "column": 4,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "18",
+                    "raw_text": "18"
+                  },
+                  {
+                    "column": 5,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "13.8 (7.6, 20.0)",
+                    "raw_text": "13.8 (7.6, 20.0)"
+                  },
+                  {
+                    "column": 6,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "62",
+                    "raw_text": "62"
+                  },
+                  {
+                    "column": 7,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "16.8 (12.9, 20.8)",
+                    "raw_text": "16.8 (12.9, 20.8)"
+                  }
+                ]
+              },
+              {
+                "row": 22,
+                "source_row": 24,
+                "row_kind": "data",
+                "section": "Education Level",
+                "row_label": "Some college, university, CEGEPb",
+                "locator": "PMC8979617 · Table 1 · Row 22",
+                "cells": [
+                  {
+                    "column": 1,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "Some college, university, CEGEPb",
+                    "raw_text": "Some college, university, CEGEPb"
+                  },
+                  {
+                    "column": 2,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "176",
+                    "raw_text": "176"
+                  },
+                  {
+                    "column": 3,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "26.3 (22.7, 29.9)",
+                    "raw_text": "26.3 (22.7, 29.9)"
+                  },
+                  {
+                    "column": 4,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "63",
+                    "raw_text": "63"
+                  },
+                  {
+                    "column": 5,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "34.8 (27.5, 42.1)",
+                    "raw_text": "34.8 (27.5, 42.1)"
+                  },
+                  {
+                    "column": 6,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "113",
+                    "raw_text": "113"
+                  },
+                  {
+                    "column": 7,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "23.4 (19.3, 27.5)",
+                    "raw_text": "23.4 (19.3, 27.5)"
+                  }
+                ]
+              },
+              {
+                "row": 23,
+                "source_row": 25,
+                "row_kind": "data",
+                "section": "Education Level",
+                "row_label": "College, university, CEGEPb degree",
+                "locator": "PMC8979617 · Table 1 · Row 23",
+                "cells": [
+                  {
+                    "column": 1,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "College, university, CEGEPb degree",
+                    "raw_text": "College, university, CEGEPb degree"
+                  },
+                  {
+                    "column": 2,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "433",
+                    "raw_text": "433"
+                  },
+                  {
+                    "column": 3,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "57.6 (53.5, 61.7)",
+                    "raw_text": "57.6 (53.5, 61.7)"
+                  },
+                  {
+                    "column": 4,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "104",
+                    "raw_text": "104"
+                  },
+                  {
+                    "column": 5,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "51.4 (43.7, 59.1)",
+                    "raw_text": "51.4 (43.7, 59.1)"
+                  },
+                  {
+                    "column": 6,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "329",
+                    "raw_text": "329"
+                  },
+                  {
+                    "column": 7,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "59.8 (55.0, 64.6)",
+                    "raw_text": "59.8 (55.0, 64.6)"
+                  }
+                ]
+              },
+              {
+                "row": 24,
+                "source_row": 26,
+                "row_kind": "group",
+                "section": "Living in Poverty",
+                "row_label": "Living in Poverty",
+                "locator": "PMC8979617 · Table 1 · Row 24",
+                "cells": [
+                  {
+                    "column": 1,
+                    "rowspan": 1,
+                    "colspan": 7,
+                    "value": "Living in Poverty",
+                    "raw_text": "Living in Poverty"
+                  }
+                ]
+              },
+              {
+                "row": 25,
+                "source_row": 27,
+                "row_kind": "data",
+                "section": "Living in Poverty",
+                "row_label": "Not low-income",
+                "locator": "PMC8979617 · Table 1 · Row 25",
+                "cells": [
+                  {
+                    "column": 1,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "Not low-income",
+                    "raw_text": "Not low-income"
+                  },
+                  {
+                    "column": 2,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "390",
+                    "raw_text": "390"
+                  },
+                  {
+                    "column": 3,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "55.0 (50.9, 59.0)",
+                    "raw_text": "55.0 (50.9, 59.0)"
+                  },
+                  {
+                    "column": 4,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "88",
+                    "raw_text": "88"
+                  },
+                  {
+                    "column": 5,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "46.9 (39.2, 54.5)",
+                    "raw_text": "46.9 (39.2, 54.5)"
+                  },
+                  {
+                    "column": 6,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "302",
+                    "raw_text": "302"
+                  },
+                  {
+                    "column": 7,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "57.8 (53.0, 62.5)",
+                    "raw_text": "57.8 (53.0, 62.5)"
+                  }
+                ]
+              },
+              {
+                "row": 26,
+                "source_row": 28,
+                "row_kind": "data",
+                "section": "Living in Poverty",
+                "row_label": "Low-income",
+                "locator": "PMC8979617 · Table 1 · Row 26",
+                "cells": [
+                  {
+                    "column": 1,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "Low-income",
+                    "raw_text": "Low-income"
+                  },
+                  {
+                    "column": 2,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "255",
+                    "raw_text": "255"
+                  },
+                  {
+                    "column": 3,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "37.5 (33.6, 41.5)",
+                    "raw_text": "37.5 (33.6, 41.5)"
+                  },
+                  {
+                    "column": 4,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "85",
+                    "raw_text": "85"
+                  },
+                  {
+                    "column": 5,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "45.6 (37.9, 53.2)",
+                    "raw_text": "45.6 (37.9, 53.2)"
+                  },
+                  {
+                    "column": 6,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "170",
+                    "raw_text": "170"
+                  },
+                  {
+                    "column": 7,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "34.7 (30.2, 39.3)",
+                    "raw_text": "34.7 (30.2, 39.3)"
+                  }
+                ]
+              },
+              {
+                "row": 27,
+                "source_row": 29,
+                "row_kind": "data",
+                "section": "Living in Poverty",
+                "row_label": "Missing",
+                "locator": "PMC8979617 · Table 1 · Row 27",
+                "cells": [
+                  {
+                    "column": 1,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "Missing",
+                    "raw_text": "Missing"
+                  },
+                  {
+                    "column": 2,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "44",
+                    "raw_text": "44"
+                  },
+                  {
+                    "column": 3,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "7.5 (5.2, 9.8)",
+                    "raw_text": "7.5 (5.2, 9.8)"
+                  },
+                  {
+                    "column": 4,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "12",
+                    "raw_text": "12"
+                  },
+                  {
+                    "column": 5,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "7.6 (3.2, 12.0)",
+                    "raw_text": "7.6 (3.2, 12.0)"
+                  },
+                  {
+                    "column": 6,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "32",
+                    "raw_text": "32"
+                  },
+                  {
+                    "column": 7,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "7.5 (4.8, 10.2)",
+                    "raw_text": "7.5 (4.8, 10.2)"
+                  }
+                ]
+              },
+              {
+                "row": 28,
+                "source_row": 30,
+                "row_kind": "group",
+                "section": "Current Housing",
+                "row_label": "Current Housing",
+                "locator": "PMC8979617 · Table 1 · Row 28",
+                "cells": [
+                  {
+                    "column": 1,
+                    "rowspan": 1,
+                    "colspan": 7,
+                    "value": "Current Housing",
+                    "raw_text": "Current Housing"
+                  }
+                ]
+              },
+              {
+                "row": 29,
+                "source_row": 31,
+                "row_kind": "data",
+                "section": "Current Housing",
+                "row_label": "Stable",
+                "locator": "PMC8979617 · Table 1 · Row 29",
+                "cells": [
+                  {
+                    "column": 1,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "Stable",
+                    "raw_text": "Stable"
+                  },
+                  {
+                    "column": 2,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "648",
+                    "raw_text": "648"
+                  },
+                  {
+                    "column": 3,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "93.3 (91.2, 95.4)",
+                    "raw_text": "93.3 (91.2, 95.4)"
+                  },
+                  {
+                    "column": 4,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "176",
+                    "raw_text": "176"
+                  },
+                  {
+                    "column": 5,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "94.1 (90.2, 98.0)",
+                    "raw_text": "94.1 (90.2, 98.0)"
+                  },
+                  {
+                    "column": 6,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "472",
+                    "raw_text": "472"
+                  },
+                  {
+                    "column": 7,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "93.0 (90.5, 95.5)",
+                    "raw_text": "93.0 (90.5, 95.5)"
+                  }
+                ]
+              },
+              {
+                "row": 30,
+                "source_row": 32,
+                "row_kind": "data",
+                "section": "Current Housing",
+                "row_label": "Unstable",
+                "locator": "PMC8979617 · Table 1 · Row 30",
+                "cells": [
+                  {
+                    "column": 1,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "Unstable",
+                    "raw_text": "Unstable"
+                  },
+                  {
+                    "column": 2,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "41",
+                    "raw_text": "41"
+                  },
+                  {
+                    "column": 3,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "6.7 (4.6, 8.8)",
+                    "raw_text": "6.7 (4.6, 8.8)"
+                  },
+                  {
+                    "column": 4,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "9",
+                    "raw_text": "9"
+                  },
+                  {
+                    "column": 5,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "5.9 (2.0, 9.8)",
+                    "raw_text": "5.9 (2.0, 9.8)"
+                  },
+                  {
+                    "column": 6,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "32",
+                    "raw_text": "32"
+                  },
+                  {
+                    "column": 7,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "7.0 (4.5, 9.5)",
+                    "raw_text": "7.0 (4.5, 9.5)"
+                  }
+                ]
+              },
+              {
+                "row": 31,
+                "source_row": 33,
+                "row_kind": "group",
+                "section": "Employment Status",
+                "row_label": "Employment Status",
+                "locator": "PMC8979617 · Table 1 · Row 31",
+                "cells": [
+                  {
+                    "column": 1,
+                    "rowspan": 1,
+                    "colspan": 7,
+                    "value": "Employment Status",
+                    "raw_text": "Employment Status"
+                  }
+                ]
+              },
+              {
+                "row": 32,
+                "source_row": 34,
+                "row_kind": "data",
+                "section": "Employment Status",
+                "row_label": "Employed",
+                "locator": "PMC8979617 · Table 1 · Row 32",
+                "cells": [
+                  {
+                    "column": 1,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "Employed",
+                    "raw_text": "Employed"
+                  },
+                  {
+                    "column": 2,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "343",
+                    "raw_text": "343"
+                  },
+                  {
+                    "column": 3,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "48.0 (43.9, 52.0)",
+                    "raw_text": "48.0 (43.9, 52.0)"
+                  },
+                  {
+                    "column": 4,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "86",
+                    "raw_text": "86"
+                  },
+                  {
+                    "column": 5,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "44.3 (36.7, 52.0)",
+                    "raw_text": "44.3 (36.7, 52.0)"
+                  },
+                  {
+                    "column": 6,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "257",
+                    "raw_text": "257"
+                  },
+                  {
+                    "column": 7,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "49.2 (44.5, 54.0)",
+                    "raw_text": "49.2 (44.5, 54.0)"
+                  }
+                ]
+              },
+              {
+                "row": 33,
+                "source_row": 35,
+                "row_kind": "data",
+                "section": "Employment Status",
+                "row_label": "Informal economy",
+                "locator": "PMC8979617 · Table 1 · Row 33",
+                "cells": [
+                  {
+                    "column": 1,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "Informal economy",
+                    "raw_text": "Informal economy"
+                  },
+                  {
+                    "column": 2,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "14",
+                    "raw_text": "14"
+                  },
+                  {
+                    "column": 3,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "1.8 (0.9, 2.8)",
+                    "raw_text": "1.8 (0.9, 2.8)"
+                  },
+                  {
+                    "column": 4,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "2",
+                    "raw_text": "2"
+                  },
+                  {
+                    "column": 5,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "1.0 (0.0, 2.5)",
+                    "raw_text": "1.0 (0.0, 2.5)"
+                  },
+                  {
+                    "column": 6,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "12",
+                    "raw_text": "12"
+                  },
+                  {
+                    "column": 7,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "2.1 (0.9, 3.3)",
+                    "raw_text": "2.1 (0.9, 3.3)"
+                  }
+                ]
+              },
+              {
+                "row": 34,
+                "source_row": 36,
+                "row_kind": "data",
+                "section": "Employment Status",
+                "row_label": "Not employed, retired, other",
+                "locator": "PMC8979617 · Table 1 · Row 34",
+                "cells": [
+                  {
+                    "column": 1,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "Not employed, retired, other",
+                    "raw_text": "Not employed, retired, other"
+                  },
+                  {
+                    "column": 2,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "164",
+                    "raw_text": "164"
+                  },
+                  {
+                    "column": 3,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "23.7 (20.3, 27.2)",
+                    "raw_text": "23.7 (20.3, 27.2)"
+                  },
+                  {
+                    "column": 4,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "50",
+                    "raw_text": "50"
+                  },
+                  {
+                    "column": 5,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "26.3 (19.6, 33.1)",
+                    "raw_text": "26.3 (19.6, 33.1)"
+                  },
+                  {
+                    "column": 6,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "114",
+                    "raw_text": "114"
+                  },
+                  {
+                    "column": 7,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "22.8 (18.8, 26.8)",
+                    "raw_text": "22.8 (18.8, 26.8)"
+                  }
+                ]
+              },
+              {
+                "row": 35,
+                "source_row": 37,
+                "row_kind": "data",
+                "section": "Employment Status",
+                "row_label": "Student",
+                "locator": "PMC8979617 · Table 1 · Row 35",
+                "cells": [
+                  {
+                    "column": 1,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "Student",
+                    "raw_text": "Student"
+                  },
+                  {
+                    "column": 2,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "153",
+                    "raw_text": "153"
+                  },
+                  {
+                    "column": 3,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "24.1 (20.6, 27.7)",
+                    "raw_text": "24.1 (20.6, 27.7)"
+                  },
+                  {
+                    "column": 4,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "45",
+                    "raw_text": "45"
+                  },
+                  {
+                    "column": 5,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "27.0 (19.8, 34.1)",
+                    "raw_text": "27.0 (19.8, 34.1)"
+                  },
+                  {
+                    "column": 6,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "108",
+                    "raw_text": "108"
+                  },
+                  {
+                    "column": 7,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "23.1 (19.0, 27.3)",
+                    "raw_text": "23.1 (19.0, 27.3)"
+                  }
+                ]
+              },
+              {
+                "row": 36,
+                "source_row": 38,
+                "row_kind": "data",
+                "section": "Employment Status",
+                "row_label": "Missing",
+                "locator": "PMC8979617 · Table 1 · Row 36",
+                "cells": [
+                  {
+                    "column": 1,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "Missing",
+                    "raw_text": "Missing"
+                  },
+                  {
+                    "column": 2,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "15",
+                    "raw_text": "15"
+                  },
+                  {
+                    "column": 3,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "2.3 (1.1, 3.6)",
+                    "raw_text": "2.3 (1.1, 3.6)"
+                  },
+                  {
+                    "column": 4,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "2",
+                    "raw_text": "2"
+                  },
+                  {
+                    "column": 5,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "1.3 (0.0, 3.2)",
+                    "raw_text": "1.3 (0.0, 3.2)"
+                  },
+                  {
+                    "column": 6,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "13",
+                    "raw_text": "13"
+                  },
+                  {
+                    "column": 7,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "2.7 (1.1, 4.3)",
+                    "raw_text": "2.7 (1.1, 4.3)"
+                  }
+                ]
+              },
+              {
+                "row": 37,
+                "source_row": 39,
+                "row_kind": "group",
+                "section": "Anticipated Discrimination Score (mean (95% CI))",
+                "row_label": "Anticipated Discrimination Score (mean (95% CI))",
+                "locator": "PMC8979617 · Table 1 · Row 37",
+                "cells": [
+                  {
+                    "column": 1,
+                    "rowspan": 1,
+                    "colspan": 7,
+                    "value": "Anticipated Discrimination Score (mean (95% CI))",
+                    "raw_text": "Anticipated Discrimination Score (mean (95% CI))"
+                  }
+                ]
+              },
+              {
+                "row": 38,
+                "source_row": 40,
+                "row_kind": "data",
+                "section": "Anticipated Discrimination Score (mean (95% CI))",
+                "row_label": "",
+                "locator": "PMC8979617 · Table 1 · Row 38",
+                "cells": [
+                  {
+                    "column": 1,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "",
+                    "raw_text": ""
+                  },
+                  {
+                    "column": 2,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "646",
+                    "raw_text": "646"
+                  },
+                  {
+                    "column": 3,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "2.4 (2.3, 2.4)",
+                    "raw_text": "2.4 (2.3, 2.4)"
+                  },
+                  {
+                    "column": 4,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "175",
+                    "raw_text": "175"
+                  },
+                  {
+                    "column": 5,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "2.6 (2.5, 2.8)",
+                    "raw_text": "2.6 (2.5, 2.8)"
+                  },
+                  {
+                    "column": 6,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "471",
+                    "raw_text": "471"
+                  },
+                  {
+                    "column": 7,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "2.3 (2.2, 2.4)",
+                    "raw_text": "2.3 (2.2, 2.4)"
+                  }
+                ]
+              },
+              {
+                "row": 39,
+                "source_row": 41,
+                "row_kind": "data",
+                "section": "Anticipated Discrimination Score (mean (95% CI))",
+                "row_label": "Missing",
+                "locator": "PMC8979617 · Table 1 · Row 39",
+                "cells": [
+                  {
+                    "column": 1,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "Missing",
+                    "raw_text": "Missing"
+                  },
+                  {
+                    "column": 2,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "43",
+                    "raw_text": "43"
+                  },
+                  {
+                    "column": 3,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "–",
+                    "raw_text": "–"
+                  },
+                  {
+                    "column": 4,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "–",
+                    "raw_text": "–"
+                  },
+                  {
+                    "column": 5,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "–",
+                    "raw_text": "–"
+                  },
+                  {
+                    "column": 6,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "–",
+                    "raw_text": "–"
+                  },
+                  {
+                    "column": 7,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "–",
+                    "raw_text": "–"
+                  }
+                ]
+              },
+              {
+                "row": 40,
+                "source_row": 42,
+                "row_kind": "group",
+                "section": "Self-Rated Mental Health",
+                "row_label": "Self-Rated Mental Health",
+                "locator": "PMC8979617 · Table 1 · Row 40",
+                "cells": [
+                  {
+                    "column": 1,
+                    "rowspan": 1,
+                    "colspan": 7,
+                    "value": "Self-Rated Mental Health",
+                    "raw_text": "Self-Rated Mental Health"
+                  }
+                ]
+              },
+              {
+                "row": 41,
+                "source_row": 43,
+                "row_kind": "data",
+                "section": "Self-Rated Mental Health",
+                "row_label": "Excellent-good",
+                "locator": "PMC8979617 · Table 1 · Row 41",
+                "cells": [
+                  {
+                    "column": 1,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "Excellent-good",
+                    "raw_text": "Excellent-good"
+                  },
+                  {
+                    "column": 2,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "256",
+                    "raw_text": "256"
+                  },
+                  {
+                    "column": 3,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "38.8 (34.8, 42.8)",
+                    "raw_text": "38.8 (34.8, 42.8)"
+                  },
+                  {
+                    "column": 4,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "41",
+                    "raw_text": "41"
+                  },
+                  {
+                    "column": 5,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "21.7 (15.5, 28.0)",
+                    "raw_text": "21.7 (15.5, 28.0)"
+                  },
+                  {
+                    "column": 6,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "215",
+                    "raw_text": "215"
+                  },
+                  {
+                    "column": 7,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "44.7 (40.0, 49.5)",
+                    "raw_text": "44.7 (40.0, 49.5)"
+                  }
+                ]
+              },
+              {
+                "row": 42,
+                "source_row": 44,
+                "row_kind": "data",
+                "section": "Self-Rated Mental Health",
+                "row_label": "Fair-poor",
+                "locator": "PMC8979617 · Table 1 · Row 42",
+                "cells": [
+                  {
+                    "column": 1,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "Fair-poor",
+                    "raw_text": "Fair-poor"
+                  },
+                  {
+                    "column": 2,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "433",
+                    "raw_text": "433"
+                  },
+                  {
+                    "column": 3,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "61.2 (57.2, 65.2)",
+                    "raw_text": "61.2 (57.2, 65.2)"
+                  },
+                  {
+                    "column": 4,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "144",
+                    "raw_text": "144"
+                  },
+                  {
+                    "column": 5,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "78.3 (72.0, 84.5)",
+                    "raw_text": "78.3 (72.0, 84.5)"
+                  },
+                  {
+                    "column": 6,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "289",
+                    "raw_text": "289"
+                  },
+                  {
+                    "column": 7,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "55.3 (50.5, 60.0)",
+                    "raw_text": "55.3 (50.5, 60.0)"
+                  }
+                ]
+              },
+              {
+                "row": 43,
+                "source_row": 45,
+                "row_kind": "group",
+                "section": "Avoidance of PCPa",
+                "row_label": "Avoidance of PCPa",
+                "locator": "PMC8979617 · Table 1 · Row 43",
+                "cells": [
+                  {
+                    "column": 1,
+                    "rowspan": 1,
+                    "colspan": 7,
+                    "value": "Avoidance of PCPa",
+                    "raw_text": "Avoidance of PCPa"
+                  }
+                ]
+              },
+              {
+                "row": 44,
+                "source_row": 46,
+                "row_kind": "data",
+                "section": "Avoidance of PCPa",
+                "row_label": "No",
+                "locator": "PMC8979617 · Table 1 · Row 44",
+                "cells": [
+                  {
+                    "column": 1,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "No",
+                    "raw_text": "No"
+                  },
+                  {
+                    "column": 2,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "504",
+                    "raw_text": "504"
+                  },
+                  {
+                    "column": 3,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "74.3 (70.8, 77.7)",
+                    "raw_text": "74.3 (70.8, 77.7)"
+                  },
+                  {
+                    "column": 4,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "–",
+                    "raw_text": "–"
+                  },
+                  {
+                    "column": 5,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "–",
+                    "raw_text": "–"
+                  },
+                  {
+                    "column": 6,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "–",
+                    "raw_text": "–"
+                  },
+                  {
+                    "column": 7,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "–",
+                    "raw_text": "–"
+                  }
+                ]
+              },
+              {
+                "row": 45,
+                "source_row": 47,
+                "row_kind": "data",
+                "section": "Avoidance of PCPa",
+                "row_label": "Yes",
+                "locator": "PMC8979617 · Table 1 · Row 45",
+                "cells": [
+                  {
+                    "column": 1,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "Yes",
+                    "raw_text": "Yes"
+                  },
+                  {
+                    "column": 2,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "185",
+                    "raw_text": "185"
+                  },
+                  {
+                    "column": 3,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "25.7 (22.3, 29.2)",
+                    "raw_text": "25.7 (22.3, 29.2)"
+                  },
+                  {
+                    "column": 4,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "–",
+                    "raw_text": "–"
+                  },
+                  {
+                    "column": 5,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "–",
+                    "raw_text": "–"
+                  },
+                  {
+                    "column": 6,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "–",
+                    "raw_text": "–"
+                  },
+                  {
+                    "column": 7,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "–",
+                    "raw_text": "–"
+                  }
+                ]
+              },
+              {
+                "row": 46,
+                "source_row": 48,
+                "row_kind": "group",
+                "section": "Reasons for PCPaAvoidance",
+                "row_label": "Reasons for PCPaAvoidance",
+                "locator": "PMC8979617 · Table 1 · Row 46",
+                "cells": [
+                  {
+                    "column": 1,
+                    "rowspan": 1,
+                    "colspan": 7,
+                    "value": "Reasons for PCPaAvoidance",
+                    "raw_text": "Reasons for PCPaAvoidance"
+                  }
+                ]
+              },
+              {
+                "row": 47,
+                "source_row": 49,
+                "row_kind": "data",
+                "section": "Reasons for PCPaAvoidance",
+                "row_label": "Concern about COVID exposure",
+                "locator": "PMC8979617 · Table 1 · Row 47",
+                "cells": [
+                  {
+                    "column": 1,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "Concern about COVID exposure",
+                    "raw_text": "Concern about COVID exposure"
+                  },
+                  {
+                    "column": 2,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "–",
+                    "raw_text": "–"
+                  },
+                  {
+                    "column": 3,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "–",
+                    "raw_text": "–"
+                  },
+                  {
+                    "column": 4,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "46",
+                    "raw_text": "46"
+                  },
+                  {
+                    "column": 5,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "26.5 (19.5, 33.4)",
+                    "raw_text": "26.5 (19.5, 33.4)"
+                  },
+                  {
+                    "column": 6,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "–",
+                    "raw_text": "–"
+                  },
+                  {
+                    "column": 7,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "–",
+                    "raw_text": "–"
+                  }
+                ]
+              },
+              {
+                "row": 48,
+                "source_row": 50,
+                "row_kind": "data",
+                "section": "Reasons for PCPaAvoidance",
+                "row_label": "Non-urgent/important health concern",
+                "locator": "PMC8979617 · Table 1 · Row 48",
+                "cells": [
+                  {
+                    "column": 1,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "Non-urgent/important health concern",
+                    "raw_text": "Non-urgent/important health concern"
+                  },
+                  {
+                    "column": 2,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "–",
+                    "raw_text": "–"
+                  },
+                  {
+                    "column": 3,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "–",
+                    "raw_text": "–"
+                  },
+                  {
+                    "column": 4,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "134",
+                    "raw_text": "134"
+                  },
+                  {
+                    "column": 5,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "72.7 (65.9,79.5)",
+                    "raw_text": "72.7 (65.9,79.5)"
+                  },
+                  {
+                    "column": 6,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "–",
+                    "raw_text": "–"
+                  },
+                  {
+                    "column": 7,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "–",
+                    "raw_text": "–"
+                  }
+                ]
+              },
+              {
+                "row": 49,
+                "source_row": 51,
+                "row_kind": "data",
+                "section": "Reasons for PCPaAvoidance",
+                "row_label": "Support person",
+                "locator": "PMC8979617 · Table 1 · Row 49",
+                "cells": [
+                  {
+                    "column": 1,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "Support person",
+                    "raw_text": "Support person"
+                  },
+                  {
+                    "column": 2,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "–",
+                    "raw_text": "–"
+                  },
+                  {
+                    "column": 3,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "–",
+                    "raw_text": "–"
+                  },
+                  {
+                    "column": 4,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "14",
+                    "raw_text": "14"
+                  },
+                  {
+                    "column": 5,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "7.0 (3.3, 10.7)",
+                    "raw_text": "7.0 (3.3, 10.7)"
+                  },
+                  {
+                    "column": 6,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "–",
+                    "raw_text": "–"
+                  },
+                  {
+                    "column": 7,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "–",
+                    "raw_text": "–"
+                  }
+                ]
+              },
+              {
+                "row": 50,
+                "source_row": 52,
+                "row_kind": "data",
+                "section": "Reasons for PCPaAvoidance",
+                "row_label": "Patient navigator",
+                "locator": "PMC8979617 · Table 1 · Row 50",
+                "cells": [
+                  {
+                    "column": 1,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "Patient navigator",
+                    "raw_text": "Patient navigator"
+                  },
+                  {
+                    "column": 2,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "–",
+                    "raw_text": "–"
+                  },
+                  {
+                    "column": 3,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "–",
+                    "raw_text": "–"
+                  },
+                  {
+                    "column": 4,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "4",
+                    "raw_text": "4"
+                  },
+                  {
+                    "column": 5,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "2.0 (0.0, 4.0)",
+                    "raw_text": "2.0 (0.0, 4.0)"
+                  },
+                  {
+                    "column": 6,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "–",
+                    "raw_text": "–"
+                  },
+                  {
+                    "column": 7,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "–",
+                    "raw_text": "–"
+                  }
+                ]
+              },
+              {
+                "row": 51,
+                "source_row": 53,
+                "row_kind": "data",
+                "section": "Reasons for PCPaAvoidance",
+                "row_label": "Concerns about voice perception",
+                "locator": "PMC8979617 · Table 1 · Row 51",
+                "cells": [
+                  {
+                    "column": 1,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "Concerns about voice perception",
+                    "raw_text": "Concerns about voice perception"
+                  },
+                  {
+                    "column": 2,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "–",
+                    "raw_text": "–"
+                  },
+                  {
+                    "column": 3,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "–",
+                    "raw_text": "–"
+                  },
+                  {
+                    "column": 4,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "22",
+                    "raw_text": "22"
+                  },
+                  {
+                    "column": 5,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "11.9 (6.9, 16.8)",
+                    "raw_text": "11.9 (6.9, 16.8)"
+                  },
+                  {
+                    "column": 6,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "–",
+                    "raw_text": "–"
+                  },
+                  {
+                    "column": 7,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "–",
+                    "raw_text": "–"
+                  }
+                ]
+              },
+              {
+                "row": 52,
+                "source_row": 54,
+                "row_kind": "data",
+                "section": "Reasons for PCPaAvoidance",
+                "row_label": "Other",
+                "locator": "PMC8979617 · Table 1 · Row 52",
+                "cells": [
+                  {
+                    "column": 1,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "Other",
+                    "raw_text": "Other"
+                  },
+                  {
+                    "column": 2,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "–",
+                    "raw_text": "–"
+                  },
+                  {
+                    "column": 3,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "–",
+                    "raw_text": "–"
+                  },
+                  {
+                    "column": 4,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "62",
+                    "raw_text": "62"
+                  },
+                  {
+                    "column": 5,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "34.3 (26.9, 41.6)",
+                    "raw_text": "34.3 (26.9, 41.6)"
+                  },
+                  {
+                    "column": 6,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "–",
+                    "raw_text": "–"
+                  },
+                  {
+                    "column": 7,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "–",
+                    "raw_text": "–"
+                  }
+                ]
+              }
+            ],
+            "headers": [
+              "Total (N = 689) / Variable",
+              "Total (N = 689) / N",
+              "Total (N = 689) / Weighted % (95% CI)",
+              "Avoided Primary Care (N = 185) / N",
+              "Avoided Primary Care (N = 185) / Weighted % (95% CI)",
+              "Did not Avoid Primary Care (N = 504) / N",
+              "Did not Avoid Primary Care (N = 504) / Weighted % (95% CI)"
+            ],
+            "inherited": []
+          },
+          {
+            "pmcid": "PMC8979617",
+            "doi": "10.1016/j.pmedr.2022.101789",
+            "table": 2,
+            "table_label": "Table 2",
+            "table_id": "t0010",
+            "caption": "Association between fair-poor mental health and primary care avoidance among Trans PULSE Canada COVID Cohort participants (n = 689).",
+            "grid": 1,
+            "rows": [
+              {
+                "row": 1,
+                "source_row": 2,
+                "row_kind": "data",
+                "section": "",
+                "row_label": "Good to excellent mental health",
+                "locator": "PMC8979617 · Table 2 · Row 1",
+                "cells": [
+                  {
+                    "column": 1,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "Good to excellent mental health",
+                    "raw_text": "Good to excellent mental health"
+                  },
+                  {
+                    "column": 2,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "1.00",
+                    "raw_text": "1.00"
+                  },
+                  {
+                    "column": 3,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "1.00",
+                    "raw_text": "1.00"
+                  }
+                ]
+              },
+              {
+                "row": 2,
+                "source_row": 3,
+                "row_kind": "data",
+                "section": "",
+                "row_label": "Fair or poor mental health",
+                "locator": "PMC8979617 · Table 2 · Row 2",
+                "cells": [
+                  {
+                    "column": 1,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "Fair or poor mental health",
+                    "raw_text": "Fair or poor mental health"
+                  },
+                  {
+                    "column": 2,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "2.91 (1.92, 4.42)",
+                    "raw_text": "2.91 (1.92, 4.42)"
+                  },
+                  {
+                    "column": 3,
+                    "rowspan": 1,
+                    "colspan": 1,
+                    "value": "2.37 (1.50, 3.77)",
+                    "raw_text": "2.37 (1.50, 3.77)"
+                  }
+                ]
+              }
+            ],
+            "headers": [
+              "",
+              "Unadjusted odds ratio (95% CI)",
+              "Adjusted odds ratioa (95% CI)"
+            ],
+            "inherited": []
+          }
+        ],
+        "quote": "Section = Avoidance of PCPa | Total (N = 689) / Variable = Yes | Total (N = 689) / N = 185 | Total (N = 689) / Weighted % (95% CI) = 25.7 (22.3, 29.2) | Avoided Primary Care (N = 185) / N = – | Avoided Primary Care (N = 185) / Weighted % (95% CI) = – | Did not Avoid Primary Care (N = 504) / N = – | Did not Avoid Primary Care (N = 504) / Weighted % (95% CI) = –",
+        "anchor": "PMC8979617 · Table 1 · Row 45",
+        "design": "Cross-sectional analysis of a community cohort follow-up survey",
+        "context": "Canada, 21 September to 20 October 2020",
+        "population": "689 trans and non-binary respondents with a primary care provider",
+        "family": "Trans PULSE Canada COVID Study",
+        "identityTerms": "Trans and non-binary people",
+        "outcome": "Reported avoidance of primary care during the pandemic",
+        "finding": "185 of 689 respondents reported avoiding care. This is 26.85% of the sample. The published weighted estimate was 25.7% (95% CI 22.3 to 29.2).",
+        "appraisal": "Frequencies are unweighted. Percentages are weighted to the 2019 survey. The analyses below use counts without participant weights. Two background rows (12 and 13) do not reconcile and were excluded. The two stratifications describe the same sample.",
+        "memo": "Table 1, education rows 21 to 23, self-rated mental health rows 41 and 42, primary care avoidance rows 44 and 45. Count columns 2, 4 and 6.",
+        "reason": "The survey reports the primary care item and mutually exclusive count groups for the same participants."
+      }
+    ],
+    "quant": {
+      "data": {
+        "title": "Event counts · Avoided / Total",
+        "summary": "3 of 3 groups shown · cell minimum 5",
+        "methods": "Wilson 95% intervals from event counts and denominators. Each row represents a disjoint sample under the same event definition.",
+        "table": [
+          [
+            "Group",
+            "Valid n",
+            "Events",
+            "Proportion",
+            "Lower 95%",
+            "Upper 95%"
+          ],
+          [
+            "High school or less",
+            80,
+            18,
+            0.225,
+            0.14733207340846635,
+            0.3278678978360735
+          ],
+          [
+            "Some postsecondary",
+            176,
+            63,
+            0.35795454545454547,
+            0.2908581870051659,
+            0.4311191572186091
+          ],
+          [
+            "Postsecondary degree",
+            433,
+            104,
+            0.24018475750577367,
+            0.20234421951070378,
+            0.28259477733402233
+          ]
+        ],
+        "digest": "d3261c4c7a58e567befcc758be0d4ddcfe7e500505b9c0eda31021820962ddcc",
+        "sheet": "",
+        "delimiter": ",",
+        "spec": {
+          "kind": "counts",
+          "outcome": "Avoided",
+          "total": "Total",
+          "group": "Group",
+          "threshold": 5
+        },
+        "points": [
+          [
+            "High school or less",
+            0.225,
+            0.14733207340846635,
+            0.3278678978360735
+          ],
+          [
+            "Some postsecondary",
+            0.35795454545454547,
+            0.2908581870051659,
+            0.4311191572186091
+          ],
+          [
+            "Postsecondary degree",
+            0.24018475750577367,
+            0.20234421951070378,
+            0.28259477733402233
+          ]
+        ],
+        "axis": "Proportion",
+        "zero": null,
+        "contrast": [],
+        "run": "2026-12-27"
+      }
+    },
+    "design": {},
+    "voices": {},
+    "notes": [
+      {
+        "id": "example-omnibus",
+        "created": "2026-12-27",
+        "title": "Independent group proportions",
+        "body": "Independent group proportions\n\nPearson χ² = 9.7088, df = 2, p = 0.0077939. Cramér’s V = 0.11871. 689 observations. No continuity correction.\n\nGroup | Events | Total | Proportion | Expected | Adjusted z | Holm p\n1 | 18 | 80 | 0.225 | 21.48 | -0.93391 | 0.35035\n2 | 63 | 176 | 0.35795 | 47.257 | 3.1032 | 0.0057441\n3 | 104 | 433 | 0.24018 | 116.26 | -2.1815 | 0.058297\n\nEach row is an independent group. Adjusted Pearson residuals compare the observed count to the common-rate expectation. Two-sided normal tails use Holm adjustment across groups. These are not pairwise tests. Do not interpret a group label as a cause.",
+        "rows": [
+          [
+            "Group",
+            "Events",
+            "Total",
+            "Proportion",
+            "Expected",
+            "Adjusted z",
+            "Holm p"
+          ],
+          [
+            1,
+            18,
+            80,
+            "0.225",
+            "21.48",
+            "-0.93391",
+            "0.35035"
+          ],
+          [
+            2,
+            63,
+            176,
+            "0.35795",
+            "47.257",
+            "3.1032",
+            "0.0057441"
+          ],
+          [
+            3,
+            104,
+            433,
+            "0.24018",
+            "116.26",
+            "-2.1815",
+            "0.058297"
+          ]
+        ],
+        "analysis": {
+          "method": "omnibus",
+          "run": "2026-12-27",
+          "inputSHA256": "a21ca3fea4cf8578ad166babf90aa05dc2f38c4d61e7d5e62f911b009742fbff"
+        },
+        "source": "Methods toolkit",
+        "context": "Unweighted avoidance of primary care. The groups in order are high school or less, some postsecondary education and a postsecondary degree. This comparison includes the middle group without imposing a linear relationship.",
+        "refs": [
+          "article-8979617"
+        ],
+        "reviewed": true,
+        "plain": ""
+      },
+      {
+        "id": "example-trend",
+        "created": "2026-12-27",
+        "title": "Cochran–Armitage trend",
+        "body": "Cochran–Armitage trend\n\n3 ordered groups and 689 observations. Scores run from 1 to 3 in input order. The two-sided test uses a fixed-margin variance without continuity correction.\n\nMeasure | Estimate | 95% low | 95% high | Two-sided p\nTrend z | -1.0865 | — | — | 0.27724\nTrend χ² (1 df) | 1.1806 | — | — | —\nChange per step (pp) | -2.6441 | -7.2839 | 1.9957 | —\n\nThe descriptive slope uses group-size weights and independent group variances. A trend test can miss a non-monotone pattern. Use a justified order such as increasing travel time. Never rank identities.",
+        "rows": [
+          [
+            "Measure",
+            "Estimate",
+            "95% low",
+            "95% high",
+            "Two-sided p"
+          ],
+          [
+            "Trend z",
+            "-1.0865",
+            "—",
+            "—",
+            "0.27724"
+          ],
+          [
+            "Trend χ² (1 df)",
+            "1.1806",
+            "—",
+            "—",
+            "—"
+          ],
+          [
+            "Change per step (pp)",
+            "-2.6441",
+            "-7.2839",
+            "1.9957",
+            "—"
+          ]
+        ],
+        "analysis": {
+          "method": "trend",
+          "run": "2026-12-27",
+          "inputSHA256": "6c9d5401dd1baebd503003804772a247cc94742c5376211b7d7dac12bf6530de"
+        },
+        "source": "Methods toolkit",
+        "context": "Unweighted avoidance of primary care. The groups in order are high school or less, some postsecondary education and a postsecondary degree. Scores 1, 2 and 3 encode ordered steps. They do not represent years of education.",
+        "refs": [
+          "article-8979617"
+        ],
+        "reviewed": true,
+        "plain": ""
+      },
+      {
+        "id": "example-equity_index",
+        "created": "2026-12-27",
+        "title": "Slope and relative indices of inequality",
+        "body": "Slope and relative indices of inequality\n\n3 groups, 689 observations. A grouped binomial logit model uses each group's midpoint in the cumulative sample distribution. Intervals condition on group sizes.\n\nMeasure | Estimate | 95% low | 95% high\nAt rank 0 | 0.32661 | 0.25175 | 0.41149\nAt rank 1 | 0.21588 | 0.15784 | 0.28797\nSII (pp) | -11.072 | -24.085 | 1.9404\nRII | 0.66099 | 0.40503 | 1.0787\n\nRank 1 follows the final row. SII is the fitted high-minus-low difference in percentage points. RII divides the two fitted probabilities. Both boundaries are extrapolated. Use ordered contextual factors only. Never rank identities.",
+        "rows": [
+          [
+            "Measure",
+            "Estimate",
+            "95% low",
+            "95% high"
+          ],
+          [
+            "At rank 0",
+            "0.32661",
+            "0.25175",
+            "0.41149"
+          ],
+          [
+            "At rank 1",
+            "0.21588",
+            "0.15784",
+            "0.28797"
+          ],
+          [
+            "SII (pp)",
+            "-11.072",
+            "-24.085",
+            "1.9404"
+          ],
+          [
+            "RII",
+            "0.66099",
+            "0.40503",
+            "1.0787"
+          ]
+        ],
+        "analysis": {
+          "method": "equity_index",
+          "run": "2026-12-27",
+          "inputSHA256": "64b56407dc07db0db39139d69891af5331cc236fd4fe509d3bd2f11b676b1a5f"
+        },
+        "source": "Methods toolkit",
+        "context": "Unweighted avoidance of primary care. The groups in order are high school or less, some postsecondary education and a postsecondary degree. The model extrapolates from cumulative education ranks to the two endpoints. Read the fitted contrast alongside the observed middle group.",
+        "refs": [
+          "article-8979617"
+        ],
+        "reviewed": true,
+        "plain": ""
+      },
+      {
+        "id": "example-agreement_limits",
+        "created": "2026-12-27",
+        "title": "Equivalence of independent proportions",
+        "body": "Equivalence of independent proportions\n\nA minus B. The Newcombe hybrid Wilson interval has 90% two-sided coverage. Each bound is a one-sided 95% limit. Equivalence requires both strict comparisons.\n\nDifference | 90% low | 90% high | Margin | Low > −margin | High < margin | Equivalent\n-0.015185 | -0.090979597816188448 | 0.075723767377282226 | 0.05 | No | No | Not established\n\nAll values are fractions. Choose the margin before seeing results. Failure to establish equivalence does not demonstrate a difference.",
+        "rows": [
+          [
+            "Difference",
+            "90% low",
+            "90% high",
+            "Margin",
+            "Low > −margin",
+            "High < margin",
+            "Equivalent"
+          ],
+          [
+            "-0.015185",
+            "-0.090979597816188448",
+            "0.075723767377282226",
+            "0.05",
+            "No",
+            "No",
+            "Not established"
+          ]
+        ],
+        "analysis": {
+          "method": "agreement_limits",
+          "run": "2026-12-27",
+          "inputSHA256": "0e85ea8db1116f1e3ca393c5204f88f814bffac5ea1b4e8b2f832f234bfd11ac"
+        },
+        "source": "Methods toolkit",
+        "context": "First versus last education group. A five-percentage-point margin illustrates the sensitivity of an equivalence claim. It is an exploratory benchmark.",
+        "refs": [
+          "article-8979617"
+        ],
+        "reviewed": true,
+        "plain": ""
+      },
+      {
+        "id": "example-fisher",
+        "created": "2026-12-27",
+        "title": "Two-group exact comparison",
+        "body": "Two-group exact comparison\n\nIndependent groups. Observed event rates A > B. Risk difference A − B is 17.241 percentage points. Wilson 95% intervals for risks and a conditional maximum-likelihood odds ratio with a central exact 95% interval.\n\nMeasure | Estimate | 95% low | 95% high | Two-sided p\nRisk A (%) | 33.256 | 28.983 | 37.824 | —\nRisk B (%) | 16.016 | 12.031 | 21.006 | —\nDifference (pp) | 17.241 | — | — | —\nConditional OR A / B | 2.6094 | 1.7475 | 3.9577 | —\nFisher exact | — | — | — | 5.4512e-07\nPearson χ² (1 df) | 24.348 | — | — | 8.0427e-07\n\nFisher’s test sums tables at least as unlikely under fixed margins. Pearson’s test uses no continuity correction. The interval inverts equal tails, so its endpoints need not coincide with the probability-ordered test. Review small cells before release.",
+        "rows": [
+          [
+            "Measure",
+            "Estimate",
+            "95% low",
+            "95% high",
+            "Two-sided p"
+          ],
+          [
+            "Risk A (%)",
+            "33.256",
+            "28.983",
+            "37.824",
+            "—"
+          ],
+          [
+            "Risk B (%)",
+            "16.016",
+            "12.031",
+            "21.006",
+            "—"
+          ],
+          [
+            "Difference (pp)",
+            "17.241",
+            "—",
+            "—",
+            "—"
+          ],
+          [
+            "Conditional OR A / B",
+            "2.6094",
+            "1.7475",
+            "3.9577",
+            "—"
+          ],
+          [
+            "Fisher exact",
+            "—",
+            "—",
+            "—",
+            "5.4512e-07"
+          ],
+          [
+            "Pearson χ² (1 df)",
+            "24.348",
+            "—",
+            "—",
+            "8.0427e-07"
+          ]
+        ],
+        "analysis": {
+          "method": "fisher",
+          "run": "2026-12-27",
+          "inputSHA256": "565e0e22f9d1a1f56df7b56be315b8e85e3989bc72057ccf7e68a4d00bcbb264"
+        },
+        "source": "Methods toolkit",
+        "context": "Unweighted avoidance of primary care. Group A reported fair or poor mental health and group B good to excellent mental health. These are cross-sectional contrasts. The conditional test fixes both margins.",
+        "refs": [
+          "article-8979617"
+        ],
+        "reviewed": true,
+        "plain": ""
+      },
+      {
+        "id": "example-binary",
+        "created": "2026-12-27",
+        "title": "Two-group effects",
+        "body": "Two-group effects\n\nIndependent groups A (144/433) and B (41/256). Newcombe difference with Wilson limits. Log-scale ratio intervals. Correction for ratios = 0 per cell.\n\nMeasure | Estimate | 95% low | 95% high\nRisk difference A − B | 0.17241 | 0.10671 | 0.23302\nRisk ratio A / B | 2.0765 | 1.522 | 2.8329\nOdds ratio | 2.6129 | 1.7704 | 3.8564\n\nUse independent observations and a common outcome definition. Check sparse cells before sharing.",
+        "rows": [
+          [
+            "Measure",
+            "Estimate",
+            "95% low",
+            "95% high"
+          ],
+          [
+            "Risk difference A − B",
+            "0.17241",
+            "0.10671",
+            "0.23302"
+          ],
+          [
+            "Risk ratio A / B",
+            "2.0765",
+            "1.522",
+            "2.8329"
+          ],
+          [
+            "Odds ratio",
+            "2.6129",
+            "1.7704",
+            "3.8564"
+          ]
+        ],
+        "analysis": {
+          "method": "binary",
+          "run": "2026-12-27",
+          "inputSHA256": "1f472c53d0bc801d967f1450431f41768203feff12abc5197be762313f3e22b2"
+        },
+        "source": "Methods toolkit",
+        "context": "Unweighted avoidance of primary care. Group A reported fair or poor mental health and group B good to excellent mental health. These are cross-sectional contrasts. Interpret the risk ratio as a prevalence ratio. The article uses weights for the odds ratios in Table 2.",
+        "refs": [
+          "article-8979617"
+        ],
+        "reviewed": true,
+        "plain": ""
+      },
+      {
+        "id": "example-counts",
+        "created": "2026-12-27",
+        "title": "Avoidance of primary healthcare among transgender and non-binary people in Canada during the COVID-19 pandemic.",
+        "body": "185 of 689 respondents reported avoiding care. This is 26.85% of the sample. The published weighted estimate was 25.7% (95% CI 22.3 to 29.2).",
+        "source": "Avoidance of primary healthcare among transgender and non-binary people in Canada during the COVID-19 pandemic. · Tami A, Ferguson T, Bauer GR, Scheim AI. · Preventive medicine reports · 2022 · DOI 10.1016/j.pmedr.2022.101789",
+        "context": "Table 1, counts from 2020. The published weighting targets the 2019 survey. All subsequent comparisons are descriptive and unweighted.",
+        "refs": [
+          "article-8979617"
+        ],
+        "reviewed": true,
+        "plain": "185 of 689 respondents reported avoiding care. This is 26.85% of the sample. The published weighted estimate was 25.7% (95% CI 22.3 to 29.2). These percentages describe the people who responded to this survey in Canada."
+      }
+    ],
+    "protocol": {},
+    "log": [],
+    "created": "2026-12-27",
+    "id": "public-canada",
+    "searchHistory": []
+  }
+}

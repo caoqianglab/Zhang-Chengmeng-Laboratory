@@ -1,0 +1,82 @@
+{
+  "version": "1.2.1",
+  "project": "public-canada",
+  "analyses": [
+    {
+      "digest": "d3261c4c7a58e567befcc758be0d4ddcfe7e500505b9c0eda31021820962ddcc",
+      "spec": {
+        "kind": "counts",
+        "outcome": "Avoided",
+        "total": "Total",
+        "group": "Group",
+        "threshold": 5
+      },
+      "sheet": "",
+      "delimiter": ",",
+      "run": "2026-12-27",
+      "methods": "Wilson 95% intervals from event counts and denominators. Each row represents a disjoint sample under the same event definition."
+    }
+  ],
+  "toolkit": [
+    {
+      "finding": "example-omnibus",
+      "reviewed": true,
+      "sources": [
+        "article-8979617"
+      ],
+      "method": "omnibus",
+      "run": "2026-12-27",
+      "inputSHA256": "a21ca3fea4cf8578ad166babf90aa05dc2f38c4d61e7d5e62f911b009742fbff"
+    },
+    {
+      "finding": "example-trend",
+      "reviewed": true,
+      "sources": [
+        "article-8979617"
+      ],
+      "method": "trend",
+      "run": "2026-12-27",
+      "inputSHA256": "6c9d5401dd1baebd503003804772a247cc94742c5376211b7d7dac12bf6530de"
+    },
+    {
+      "finding": "example-equity_index",
+      "reviewed": true,
+      "sources": [
+        "article-8979617"
+      ],
+      "method": "equity_index",
+      "run": "2026-12-27",
+      "inputSHA256": "64b56407dc07db0db39139d69891af5331cc236fd4fe509d3bd2f11b676b1a5f"
+    },
+    {
+      "finding": "example-agreement_limits",
+      "reviewed": true,
+      "sources": [
+        "article-8979617"
+      ],
+      "method": "agreement_limits",
+      "run": "2026-12-27",
+      "inputSHA256": "0e85ea8db1116f1e3ca393c5204f88f814bffac5ea1b4e8b2f832f234bfd11ac"
+    },
+    {
+      "finding": "example-fisher",
+      "reviewed": true,
+      "sources": [
+        "article-8979617"
+      ],
+      "method": "fisher",
+      "run": "2026-12-27",
+      "inputSHA256": "565e0e22f9d1a1f56df7b56be315b8e85e3989bc72057ccf7e68a4d00bcbb264"
+    },
+    {
+      "finding": "example-binary",
+      "reviewed": true,
+      "sources": [
+        "article-8979617"
+      ],
+      "method": "binary",
+      "run": "2026-12-27",
+      "inputSHA256": "1f472c53d0bc801d967f1450431f41768203feff12abc5197be762313f3e22b2"
+    }
+  ]
+}

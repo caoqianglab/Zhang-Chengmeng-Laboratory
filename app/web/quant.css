@@ -1,0 +1,56 @@
+.q-view, .q-view .stack { grid-template-columns:minmax(0,1fr); }
+.q-view [hidden],.q-view [data-q]:empty:not(input,textarea,select) {display:none!important}
+.q-view * {min-width:0}
+.q-view .pill {display:inline-flex;align-items:center;gap:6px}
+.q-view .pill svg {width:15px;height:15px}
+.q-view [data-q="output"]{scroll-margin-top:20px}
+.q-view p,.q-view h3,.q-view h4,.q-loaded strong,.q-chips strong {overflow-wrap:anywhere}
+.q-view .q-desk>p {color:var(--muted);max-width:840px}
+.q-view .q-drop {display:flex;align-items:center;flex-wrap:wrap;gap:15px;min-height:145px;background:linear-gradient(116deg,#f2faff 10%,#f8fbfe 56%,#fff6f9);padding:23px;border:1.5px dashed #91b9d5;border-radius:14px;transition:background-color .2s}
+.q-view .q-drop h4 {font-size:17px}
+.q-view .q-drop .row {margin-left:auto}
+.q-view .q-over {box-shadow:inset 0 0 0 3px #7cbce3}
+.q-view .q-fileicon {width:54px;height:61px;background:white;border-radius:12px;display:flex;justify-content:center;align-items:center;box-shadow:0 0 0 1px #c6dfed, -6px 5px 0 #f7d7e2, -10px 9px 0 #d4effc;color:var(--blue);margin:0 5px 5px 7px}
+.q-view .q-fileicon svg {width:27px;height:27px}
+.q-view .q-drop p,.q-view .q-guide p {font-size:13px;color:var(--muted)}
+.q-view .q-guide {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(185px,100%),1fr));gap:23px;padding:18px 2px 5px;border-top:1px solid var(--line)}
+.q-view .q-guide svg {width:24px;height:24px;color:var(--blue);margin-bottom:11px}
+.q-view .q-guide>div:nth-child(2) svg {color:var(--pink)}
+.q-view .q-delimiter {display:flex;align-items:center;gap:11px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.q-view .q-delimiter select{width:auto;max-width:100%;padding-right:30px;font-weight:500}
+.q-view .q-loaded {padding:15px 18px;display:grid;gap:10px;background:#f4faff;border-radius:13px;border:1px solid #cde5f8}
+.q-view .q-loaded .field {max-width:360px}
+.q-view [aria-busy="true"] {cursor:progress;opacity:.6}
+.q-view .q-form {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(246px,100%),1fr));gap:17px;align-items:start}
+.q-view .q-ack {display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink);font-weight:500;overflow-wrap:anywhere}
+.q-view .q-ack input {margin:3px 0 0;flex:none}
+.q-view .q-predict {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:10px;max-height:205px;overflow:auto}
+.q-view .q-saved {background:#f4f8fc;border-left:3px solid #93bddb;color:#485f7a;padding:11px 14px;border-radius:3px 10px 10px 3px}
+.q-view .q-alert {background:var(--rose);color:#812248;padding:13px;border-radius:12px;overflow-wrap:anywhere}
+.q-view .q-expand {font-size:14px}
+.q-view .q-expand summary {font-weight:600;color:var(--blue);cursor:pointer}
+.q-view .q-expand[open] summary{margin-bottom:15px}
+.q-view .q-expand p+.q-table {margin-top:10px}
+.q-view .q-expand pre{font:12px/1.55 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.q-view .q-table {overflow:auto;max-height:510px;overscroll-behavior-inline:contain}
+.q-view .q-table :where(th,td) {font-variant-numeric:tabular-nums;white-space:nowrap}
+.q-view .q-table th {position:sticky;top:0;background:#f3f7fb}
+.q-view .q-table td:not(:first-child),.q-view .q-table th:not(:first-child){text-align:right}
+.q-view .q-chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(136px,100%),1fr));gap:9px}
+.q-view .q-chips>div {display:grid;align-content:start;gap:6px;padding:11px 14px;border-radius:9px;background:#f5f8fc}
+.q-view .q-chips span {font-size:12px;color:var(--muted)}
+.q-view .q-chips strong {font-size:16px;color:var(--navy);font-variant-numeric:tabular-nums}
+.q-view .q-eyebrow {display:block;text-transform:uppercase;font-size:11px;letter-spacing:.1em;color:var(--blue);font-weight:600;margin-bottom:5px}
+.q-view .q-result-lead {font-family:Georgia,serif;font-size:21px;color:var(--navy);overflow-wrap:anywhere}
+.q-view .q-scroll {max-width:100%;overflow:auto;max-height:595px;border-top:1px solid var(--line);padding-top:8px}
+.q-view .q-scroll svg {display:block;margin:auto;width:100%;height:auto;min-width:735px;max-width:1100px}
+.q-view textarea {font-family:Consolas,monospace;line-height:1.5}
+@media(max-width:680px) {
+ .q-view .q-drop {padding:18px}
+ .q-view .q-drop .row {width:100%;margin:4px 0 0}
+ .q-view .q-guide {gap:16px}
+ .q-view .q-guide svg {float:left;margin-right:10px}
+ .q-view .q-guide p {margin-left:34px}
+ .q-view .q-result-lead {font-size:18px}
+}
+

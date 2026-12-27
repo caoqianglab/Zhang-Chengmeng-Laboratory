@@ -1,0 +1,419 @@
+{
+  "channel": "chrome",
+  "doi": "10.1016/j.pmedr.2022.101789",
+  "pmcid": "PMC8979617",
+  "runs": {
+    "binary": {
+      "params": {
+        "events_a": 144,
+        "total_a": 433,
+        "events_b": 41,
+        "total_b": 256
+      },
+      "table": [
+        [
+          "Measure",
+          "Estimate",
+          "95% low",
+          "95% high"
+        ],
+        [
+          "Risk difference A − B",
+          "0.17241",
+          "0.10671",
+          "0.23302"
+        ],
+        [
+          "Risk ratio A / B",
+          "2.0765",
+          "1.522",
+          "2.8329"
+        ],
+        [
+          "Odds ratio",
+          "2.6129",
+          "1.7704",
+          "3.8564"
+        ]
+      ],
+      "method": "Independent groups A (144/433) and B (41/256). Newcombe difference with Wilson limits. Log-scale ratio intervals. Correction for ratios = 0 per cell."
+    },
+    "fisher": {
+      "params": {
+        "text": "144,433\n41,256"
+      },
+      "table": [
+        [
+          "Measure",
+          "Estimate",
+          "95% low",
+          "95% high",
+          "Two-sided p"
+        ],
+        [
+          "Risk A (%)",
+          "33.256",
+          "28.983",
+          "37.824",
+          "—"
+        ],
+        [
+          "Risk B (%)",
+          "16.016",
+          "12.031",
+          "21.006",
+          "—"
+        ],
+        [
+          "Difference (pp)",
+          "17.241",
+          "—",
+          "—",
+          "—"
+        ],
+        [
+          "Conditional OR A / B",
+          "2.6094",
+          "1.7475",
+          "3.9577",
+          "—"
+        ],
+        [
+          "Fisher exact",
+          "—",
+          "—",
+          "—",
+          "5.4512e-07"
+        ],
+        [
+          "Pearson χ² (1 df)",
+          "24.348",
+          "—",
+          "—",
+          "8.0427e-07"
+        ]
+      ],
+      "method": "Independent groups. Observed event rates A > B. Risk difference A − B is 17.241 percentage points. Wilson 95% intervals for risks and a conditional maximum-likelihood odds ratio with a central exact 95% interval."
+    },
+    "agreement_limits": {
+      "params": {
+        "text": "18,80,104,433,0.05"
+      },
+      "table": [
+        [
+          "Difference",
+          "90% low",
+          "90% high",
+          "Margin",
+          "Low > −margin",
+          "High < margin",
+          "Equivalent"
+        ],
+        [
+          "-0.015185",
+          "-0.090979597816188448",
+          "0.075723767377282226",
+          "0.05",
+          "No",
+          "No",
+          "Not established"
+        ]
+      ],
+      "method": "A minus B. The Newcombe hybrid Wilson interval has 90% two-sided coverage. Each bound is a one-sided 95% limit. Equivalence requires both strict comparisons."
+    },
+    "equity_index": {
+      "params": {
+        "text": "18,80\n63,176\n104,433"
+      },
+      "table": [
+        [
+          "Measure",
+          "Estimate",
+          "95% low",
+          "95% high"
+        ],
+        [
+          "At rank 0",
+          "0.32661",
+          "0.25175",
+          "0.41149"
+        ],
+        [
+          "At rank 1",
+          "0.21588",
+          "0.15784",
+          "0.28797"
+        ],
+        [
+          "SII (pp)",
+          "-11.072",
+          "-24.085",
+          "1.9404"
+        ],
+        [
+          "RII",
+          "0.66099",
+          "0.40503",
+          "1.0787"
+        ]
+      ],
+      "method": "3 groups, 689 observations. A grouped binomial logit model uses each group's midpoint in the cumulative sample distribution. Intervals condition on group sizes."
+    },
+    "trend": {
+      "params": {
+        "text": "18,80\n63,176\n104,433"
+      },
+      "table": [
+        [
+          "Measure",
+          "Estimate",
+          "95% low",
+          "95% high",
+          "Two-sided p"
+        ],
+        [
+          "Trend z",
+          "-1.0865",
+          "—",
+          "—",
+          "0.27724"
+        ],
+        [
+          "Trend χ² (1 df)",
+          "1.1806",
+          "—",
+          "—",
+          "—"
+        ],
+        [
+          "Change per step (pp)",
+          "-2.6441",
+          "-7.2839",
+          "1.9957",
+          "—"
+        ]
+      ],
+      "method": "3 ordered groups and 689 observations. Scores run from 1 to 3 in input order. The two-sided test uses a fixed-margin variance without continuity correction."
+    },
+    "omnibus": {
+      "params": {
+        "text": "18,80\n63,176\n104,433"
+      },
+      "table": [
+        [
+          "Group",
+          "Events",
+          "Total",
+          "Proportion",
+          "Expected",
+          "Adjusted z",
+          "Holm p"
+        ],
+        [
+          1,
+          18,
+          80,
+          "0.225",
+          "21.48",
+          "-0.93391",
+          "0.35035"
+        ],
+        [
+          2,
+          63,
+          176,
+          "0.35795",
+          "47.257",
+          "3.1032",
+          "0.0057441"
+        ],
+        [
+          3,
+          104,
+          433,
+          "0.24018",
+          "116.26",
+          "-2.1815",
+          "0.058297"
+        ]
+      ],
+      "method": "Pearson χ² = 9.7088, df = 2, p = 0.0077939. Cramér’s V = 0.11871. 689 observations. No continuity correction.",
+      "metrics": {
+        "chi2": 9.708825349026705,
+        "df": 2,
+        "p": 0.007793909571046966,
+        "v": 0.11870629039903491,
+        "n": 689,
+        "events": 185
+      }
+    }
+  },
+  "version": "Research workspace · 1.2.1",
+  "grids": 2,
+  "reconciliation": "41 data rows · 32 checked · 30 matched · 2 differed · 9 unchecked\nRow 12 · XML row 14 · Ethno-racial background / Indigenous\nReported 50 · Groups 19 + 22 = 41\nReported minus sum: 9\nRow 13 · XML row 15 · Ethno-racial background / Non-Indigenous racialized\nReported 73 · Groups 18 + 64 = 82\nReported minus sum: -9\n\nReview the source definitions, notes and denominators for these differences.\n\nUnchecked rows (9)",
+  "cells": 304,
+  "groups": [
+    {
+      "row": 21,
+      "label": "High school or less",
+      "total": 80,
+      "avoided": 18,
+      "other": 62,
+      "group": "High school or less"
+    },
+    {
+      "row": 22,
+      "label": "Some college, university, CEGEPb",
+      "total": 176,
+      "avoided": 63,
+      "other": 113,
+      "group": "Some postsecondary"
+    },
+    {
+      "row": 23,
+      "label": "College, university, CEGEPb degree",
+      "total": 433,
+      "avoided": 104,
+      "other": 329,
+      "group": "Postsecondary degree"
+    }
+  ],
+  "health": [
+    {
+      "row": 42,
+      "label": "Fair-poor",
+      "total": 433,
+      "avoided": 144,
+      "other": 289
+    },
+    {
+      "row": 41,
+      "label": "Excellent-good",
+      "total": 256,
+      "avoided": 41,
+      "other": 215
+    }
+  ],
+  "overall": {
+    "total": 689,
+    "events": 185,
+    "weighted": "25.7 (22.3, 29.2)",
+    "unweighted": 0.26850507982583455
+  },
+  "combined": {
+    "title": "Event counts · Avoided / Total",
+    "summary": "1 of 1 groups shown · cell minimum 5 · 185/689 = 0.26851 (95% CI 0.23676 to 0.30281)",
+    "methods": "Wilson 95% intervals from event counts and denominators. Each row represents a disjoint sample under the same event definition. The overall proportion divides the sum of events by the sum of totals.",
+    "table": [
+      [
+        "Sample",
+        "Valid n",
+        "Events",
+        "Proportion",
+        "Lower 95%",
+        "Upper 95%"
+      ],
+      [
+        "All rows",
+        689,
+        185,
+        0.26850507982583455,
+        0.23676371774736357,
+        0.30281348864126795
+      ]
+    ],
+    "digest": "d3261c4c7a58e567befcc758be0d4ddcfe7e500505b9c0eda31021820962ddcc",
+    "sheet": "",
+    "delimiter": ",",
+    "spec": {
+      "kind": "counts",
+      "outcome": "Avoided",
+      "total": "Total",
+      "group": "",
+      "threshold": 5
+    },
+    "points": [
+      [
+        "All rows",
+        0.26850507982583455,
+        0.23676371774736357,
+        0.30281348864126795
+      ]
+    ],
+    "axis": "Proportion",
+    "zero": null,
+    "contrast": []
+  },
+  "sample": {
+    "title": "Event counts · Avoided / Total",
+    "summary": "3 of 3 groups shown · cell minimum 5",
+    "methods": "Wilson 95% intervals from event counts and denominators. Each row represents a disjoint sample under the same event definition.",
+    "table": [
+      [
+        "Group",
+        "Valid n",
+        "Events",
+        "Proportion",
+        "Lower 95%",
+        "Upper 95%"
+      ],
+      [
+        "High school or less",
+        80,
+        18,
+        0.225,
+        0.14733207340846635,
+        0.3278678978360735
+      ],
+      [
+        "Some postsecondary",
+        176,
+        63,
+        0.35795454545454547,
+        0.2908581870051659,
+        0.4311191572186091
+      ],
+      [
+        "Postsecondary degree",
+        433,
+        104,
+        0.24018475750577367,
+        0.20234421951070378,
+        0.28259477733402233
+      ]
+    ],
+    "digest": "d3261c4c7a58e567befcc758be0d4ddcfe7e500505b9c0eda31021820962ddcc",
+    "sheet": "",
+    "delimiter": ",",
+    "spec": {
+      "kind": "counts",
+      "outcome": "Avoided",
+      "total": "Total",
+      "group": "Group",
+      "threshold": 5
+    },
+    "points": [
+      [
+        "High school or less",
+        0.225,
+        0.14733207340846635,
+        0.3278678978360735
+      ],
+      [
+        "Some postsecondary",
+        0.35795454545454547,
+        0.2908581870051659,
+        0.4311191572186091
+      ],
+      [
+        "Postsecondary degree",
+        0.24018475750577367,
+        0.20234421951070378,
+        0.28259477733402233
+      ]
+    ],
+    "axis": "Proportion",
+    "zero": null,
+    "contrast": []
+  }
+}

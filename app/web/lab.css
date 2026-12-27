@@ -1,0 +1,23 @@
+#rail .brand{gap:8px;white-space:normal;padding:18px 1px 20px;font-size:16px;line-height:1.13;letter-spacing:-.55px}
+#rail .brand img{width:33px;height:33px;flex:none}
+#rail .brand>span{font-family:Georgia,'Times New Roman',serif;display:block;max-width:154px;font-size:18px;letter-spacing:-.4px}
+#rail .brand .lab-owner{display:block;font-size:13px;line-height:1.55;letter-spacing:-.35px;white-space:nowrap;color:#345877}
+#rail .version{font-size:10px;padding-inline:7px}
+.lab-connect{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;background:linear-gradient(107deg,#e5f5ff 0%,#fbfdff 52%,#ffeaf3 100%);border:1px solid #d2e4f1;border-radius:17px;padding:20px 22px}
+.lab-connect .kicker{display:block;color:#355d82;margin-bottom:9px}
+#aiProviderTitle{font-size:17px}
+#aiMemory{background:linear-gradient(#fff7fb,white 124px);border-color:#ecd9e5;gap:14px}
+.lab-memo{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:12px 14px;background:white;border-radius:12px;border:1px solid var(--line);overflow-wrap:anywhere}
+.lab-memo .row{margin-left:auto}.lab-memo .row button{min-height:30px;padding:5px}
+.lab-memo p{flex-basis:100%;font-size:13px;white-space:pre-wrap;max-height:135px;overflow:auto}
+.lab-turn{margin-block:10px;padding:12px;background:#f5f9fd;border-radius:12px}
+.lab-turn pre,#aiResult pre{max-height:450px;overflow:auto}
+#aiMemory details{min-width:0}#aiPreview{min-height:186px}
+#cxError:empty,#memError:empty,#aiMemory>.row:empty{display:none}
+#cxError,#memError{color:#922f54}
+#cxCustom{padding:14px;background:var(--bg);border-radius:14px;gap:12px}
+#cxTarget,#aiDest,#aiMemory,#aiProviderTitle,#aiList,#aiResult,#aiLength{overflow-wrap:anywhere;min-width:0}
+#aiKey,#cxKey{font-family:system-ui,sans-serif}
+@media(max-width:1100px){#rail .brand{font-size:14px}.lab-panes.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:790px){#rail .brand{font-size:16px}.lab-connect{padding:15px}.lab-connect>.row{width:100%}.lab-connect button{flex:auto}#cxCustom{padding:10px}}
+
