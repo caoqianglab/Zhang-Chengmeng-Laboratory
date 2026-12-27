@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use Zhang Chengmeng’s Laboratory in your research, please cite the version you used. Citation is appreciated and is not a condition of the MIT License."
+type: software
+title: "Zhang Chengmeng’s Laboratory"
+authors:
+  - name: "caoqianglab"
+    website: "https://github.com/caoqianglab"
+version: "1.2.1"
+date-released: "2026-12-27"
+license: MIT
+repository-code: "https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory"
+url: "https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/tag/v1.2.1"
+abstract: "A workbench for participatory transgender health research that links source tables, denominators, statistical analysis and reporting."
