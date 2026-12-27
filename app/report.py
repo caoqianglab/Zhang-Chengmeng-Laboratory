@@ -43,7 +43,7 @@ def render(data):
         typ(p.add_run(clean(line)),16 if level else 23,True);return p
     typ(page.header.paragraphs[0].add_run('Zhang Chengmeng\'s Laboratory     /     '+clean(data.get('kind','RESEARCH RECORD')).upper()),9,True,'346B90')
     f=page.footer.paragraphs[0];f.alignment=WD_ALIGN_PARAGRAPH.RIGHT
-    typ(f.add_run('Zhang Chengmeng\'s Laboratory    ·    1.4.0       /       '),9,False,'445B76')
+    typ(f.add_run('Zhang Chengmeng\'s Laboratory    ·    1.5.0       /       '),9,False,'445B76')
     num=OxmlElement('w:fldSimple');num.set(qn('w:instr'),'PAGE');f._p.append(num)
     caption(t,0)
     cells=0

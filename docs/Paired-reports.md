@@ -23,7 +23,19 @@ More generally, let [a, b] be the interval consistent with the printed proportio
 
 ## If one further tabulation is possible
 
-Choose the measure before comparing requests. With exact margins for two disjoint groups, the width of a difference is the sum of the two within-group widths. Supplying an exact overlap fixes the selected measure for that group, provided the denominator is positive. If the two requests have equal cost and are both permitted, the larger within-group width tells you which request would narrow the contrast more. This comparison uses the margins alone even if you have entered the overlaps as a check. It does not predict a direction or reduce sampling uncertainty. The comparison is omitted for rounded margins and different bases.
+Choose the measure before comparing requests. With exact margins for two disjoint groups, the width of a difference is the sum of the two within-group widths. Supplying an exact overlap fixes the selected measure for that group, provided the denominator is positive. If the two requests have equal cost and are both permitted, the larger within-group width tells you which request would narrow the contrast more. This comparison uses the margins alone even if you have entered the overlaps as a check. It does not predict a direction or reduce sampling uncertainty. For rounded inputs, use the section below. The comparison is omitted when the percentages come from different item bases.
+
+### If the reply is also rounded
+
+Choose a common precision for the two margins and the potential joint reply. For each group the application calculates the largest width that could remain after any compatible reply. If one group's current width is W and its largest residual width is M, a request to that group removes at least W − M points. For a difference between two disjoint groups, the other group's width is unchanged. Compare the two guaranteed reductions. The larger one minimises the worst possible width. The result can differ from selecting the group whose initial range is wider. An actual response can give a narrower interval than this upper limit.
+
+For a teaching example, enter whole percentages, with both margins 35 in A and both margins 12 in B. Leave both joint percentages blank. Select **Barrier among those reporting either event**. The two groups' initial widths are 50.71 and 52.08 points. The widest remaining difference is 57.56 points after asking for A or 65.53 after asking for B. The A request therefore provides the stronger guarantee. This conclusion uses no joint data or identity labels.
+
+On the common rounding grid, it suffices to check the bin at the smaller reported margin and its immediate predecessor, where feasible. Earlier bins have weakly increasing widths for each of the six measures that depend on overlap. Bins above the smaller displayed margin can touch its bin at an endpoint under the closed tie convention. The numerical checks cover boundary percentages, possible empty denominators and swapping the two groups.
+
+### Two questions on a fixed reporting base
+
+Among people reporting a barrier or contact, three disjoint categories are possible. People may report a barrier alone, both events, or contact alone. With a known joint count H and margins U and R, divide U, U − H and H by the same total U + R − H to see the full barrier share, the share without contact and the difference. The last two shares sum to the first in a complete table. In a partially reported table their extreme values can occur at different overlaps. Do not add separate interval endpoints. When using replicate weights, compute the difference inside each replicate to preserve the dependence between the two estimators.
 
 Small groups and sensitive intersections deserve particular care. Prefer a directly calculated contrast or a broader interval if releasing the overlap would compromise confidentiality. No recommendation overrides a participant agreement, a data steward’s decision or a suppression rule.
 

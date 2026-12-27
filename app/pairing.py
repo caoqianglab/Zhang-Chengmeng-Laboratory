@@ -18,6 +18,8 @@ LABELS = {
     "without": "Barrier without contact among paired answers",
     "overlap": "Contact among barrier reports",
     "either": "Barrier among those reporting either event",
+    "alone": "Barrier without contact among those reporting either event",
+    "shared": "Both among those reporting either event",
 }
 ZERO, ONE = Q(0), Q(1)
 
@@ -38,11 +40,17 @@ def feasible(u, r, h=(ZERO, ONE)):
     r_at_low = min(d, 1 - u0 + low)
     r_at_high = max(c, high)
     u_at_low = min(b, 1 - r0 + low)
+    u_at_high = max(a, high)
+    valid_union = u0 or r0
     result = {
         "u": (u0, u1), "r": (r0, r1), "h": (low, high),
         "without": (max(ZERO, a - high), min(b - low, 1 - c)),
         "overlap": (low / u_at_low, high / max(a, high)) if u0 else None,
         "either": (u0 / (u0 + r_at_low - low), u1 / (u1 + r_at_high - high)) if u0 or r0 else None,
+        "alone": ((u_at_high-high) / (u_at_high+r1-high),
+                  (u_at_low-low) / (u_at_low+r0-low)) if valid_union else None,
+        "shared": (low / min(ONE, b+d-low),
+                   high / (u_at_high+r_at_high-high)) if valid_union else None,
     }
     for value in result.values():
         if value is not None and not (0 <= value[0] <= value[1] <= 1):
@@ -109,6 +117,52 @@ def overlap_priority(a, b):
         return None
     return {"choice": "A" if wa > wb else "B" if wb > wa else "tie",
             "start": float(100*(wa+wb)), "after_a": float(100*wb), "after_b": float(100*wa)}
+
+
+def rounded_widths(raw_u, raw_r, places):
+    """Largest remaining widths across all rounded replies, using two bins.
+
+    A common decimal reporting grid is essential. For overlap bins strictly
+    below the smaller displayed margin the possible widths increase weakly
+    up to its predecessor. A bin above that margin can at most share its
+    upper endpoint under the closed tie convention. See Paired-reports.md.
+    """
+    if type(places) != int or places not in (0, 1, 2, 3, 4):
+        raise ValueError("Choose the common reporting precision.")
+    u, r = decimal(raw_u, places), decimal(raw_r, places)
+    start = feasible(u, r)
+    step = Q(1, 100 * 10**places)
+    centre = min(decimal(raw_u)[0], decimal(raw_r)[0])
+    targets = ("h", "without", "overlap", "either", "alone", "shared")
+    answer = {k: ZERO for k in targets if start[k] is not None}
+    for value in (centre, centre - step):
+        if value < 0:
+            continue
+        lo, hi = max(ZERO, value - step/2), min(ONE, value + step/2)
+        if hi < start["h"][0] or lo > start["h"][1]:
+            continue
+        after = feasible(u, r, (lo, hi))
+        for k in answer:
+            left, right = after[k]
+            answer[k] = max(answer[k], right - left)
+    return answer
+
+
+def rounded_priority(key, a, b, residual):
+    """Minimise the largest remaining width for either approved request."""
+    if a is None or b is None or not all(key in entry for entry in residual):
+        return None
+    wa, wb = a[1]-a[0], b[1]-b[0]
+    xa, xb = residual[0][key], residual[1][key]
+    if not (ZERO <= xa <= wa and ZERO <= xb <= wb):
+        raise ArithmeticError("Check the reporting precision of the margins.")
+    if not (wa or wb):
+        return None
+    aa, ab = wb+xa, wa+xb
+    return {"choice": "A" if aa < ab else "B" if aa > ab else "tie",
+            "start": float(100*(wa+wb)), "after_a": float(100*aa),
+            "after_b": float(100*ab), "worst_case": True,
+            "guaranteed": float(100*(wa+wb-min(aa, ab)))}
 
 
 def parse_group(data, mode, precision, coverage=False):
@@ -254,13 +308,21 @@ def handle(data):
     comparisons=None
     if len(labels)==2:
         comparisons={}
+        residual = None
+        if precision is not None and policy != "retained":
+            residual = [rounded_widths(g["u"],g["r"],precision) for g in groups]
         for key in LABELS:
             a,b=series[0][key],series[1][key]
             ma,mb=margins[0][key],margins[1][key]
+            plan = None
+            if residual is not None:
+                plan = rounded_priority(key,ma,mb,residual)
+            elif policy!="retained":
+                plan = overlap_priority(ma,mb)
             comparisons[key]={"range":as_range(difference(a,b)),"margins":as_range(difference(ma,mb)),
                 "first":as_range(difference(a,mb)) if parsed[0][2] else None,
                 "second":as_range(difference(ma,b)) if parsed[1][2] else None,
-                "priority":overlap_priority(ma,mb) if precision is None and policy!="retained" else None,
+                "priority":plan,
                 "sampling":variance[2][key] if variance else None}
     return {"context":context,"base":policy,"metrics":LABELS,"mode":mode,"precision":precision,"groups":cards,
             "comparisons":comparisons}

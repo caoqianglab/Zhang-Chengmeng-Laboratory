@@ -60,7 +60,7 @@ class RetentionTests(unittest.TestCase):
         self.assertEqual(q['either']['priority']['choice'],'B')
         self.assertIsNone(q['u']['priority'])
         obj['precision']=1
-        self.assertIsNone(p.handle(obj)['comparisons']['h']['priority'])
+        self.assertTrue(p.handle(obj)['comparisons']['h']['priority']['worst_case'])
     def test_priority_no_use_of_overlap(self):
         obj=req()|dict(base='joint',paired=True)
         a=p.handle(obj)['comparisons']

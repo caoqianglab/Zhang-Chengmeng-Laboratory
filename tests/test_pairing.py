@@ -76,7 +76,9 @@ class PairingTests(unittest.TestCase):
             res=p.feasible(*args)
             for key,fn in [('u',lambda u,r,h:F(u,n)),('r',lambda u,r,h:F(r,n)),('h',lambda u,r,h:F(h,n)),
                            ('without',lambda u,r,h:F(u-h,n)),('overlap',lambda u,r,h:F(h,u) if u else None),
-                           ('either',lambda u,r,h:F(u,u+r-h) if u+r-h else None)]:
+                           ('either',lambda u,r,h:F(u,u+r-h) if u+r-h else None),
+                           ('alone',lambda u,r,h:F(u-h,u+r-h) if u+r-h else None),
+                           ('shared',lambda u,r,h:F(h,u+r-h) if u+r-h else None)]:
                 vals=[fn(*v) for v in a]
                 self.assertEqual(res[key],None if None in vals else (min(vals),max(vals)))
     def test_sdr(self):

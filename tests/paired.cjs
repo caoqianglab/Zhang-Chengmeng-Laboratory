@@ -42,6 +42,15 @@ const folder=process.env.TEST_OUTPUT
     await p.evaluate(()=>scrollTo(0,0));await p.screenshot({path:path.join(folder,'paired-'+width+'.png')})
    }
   }
+  await q('Precision').selectOption('0')
+  await run()
+  assert.match(await q('Decision').innerText(),/largest remaining width/)
+  await q('Metric').selectOption('shared')
+  assert.match(await q('Decision').innerText(),/same precision/)
+  await q('Metric').selectOption('alone')
+  assert.match(await q('Decision').innerText(),/Never request suppressed cells/)
+  await q('Precision').selectOption('4');await run()
+  assert.match(await q('Decision').innerText(),/largest remaining width/)
   await q('Mode').selectOption('counts')
   for(let key of ['u0','u1','h0','h1','r0','r1'])assert.equal(await q(key).inputValue(),'')
   for(let [k,v]of Object.entries({n0:'100',n1:'100',u0:'30',r0:'40',h0:'10',u1:'20',r1:'15',h1:'8'}))await fill(k,v)

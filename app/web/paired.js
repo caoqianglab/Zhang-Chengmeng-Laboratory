@@ -46,6 +46,11 @@ function line(k,v,tag){
 function askPlan(z){
  const a=z?.priority
  if(!a)return ''
+ if(a.worst_case){
+  const values=[a.after_a,a.after_b],fmt=x=>Number(x.toPrecision(9)).toString()
+  const choice=a.guaranteed===0?'Neither option guarantees a narrower range.':a.choice==='tie'?'Both options have the same upper limit.':'The smaller worst-case width comes from '+a.choice+'.'
+  return 'From the rounded margins in each group, the difference spans about '+fmt(a.start)+' pp. If the joint share is returned at the same precision, the largest remaining width is approximately '+fmt(values[0])+' pp after asking for A or '+fmt(values[1])+' pp after asking for B. '+choice+' An individual reply can narrow it further. Compare equally permissible options of equal cost. Never request suppressed cells.'
+ }
  let who=a.choice==='tie'?'Both options give the same width.':'The overlap in '+a.choice+' leaves the narrower range.'
  return 'Starting with exact margins alone, the range is '+num(a.start)+' pp wide. With one exact overlap it would be '+num(a.after_a)+' pp wide for a request to A or '+num(a.after_b)+' pp for a request to B. '+who+' Compare equally permissible options of equal cost. Never request suppressed cells.'
 }
@@ -91,7 +96,7 @@ function present(target,result){
  <label class="field">Examine a measure<select id="paMetric">${metrics.map(([k,title])=>`<option value="${k}" ${k==='either'?'selected':''}>${title}</option>`).join('')}</select></label>
  <div id="paDecision" class="stack" aria-live="polite"></div>
  <div class="table-wrap"><table id="paTable"><caption>Percent of the stated base</caption><thead><tr><th>Measure</th>${groups.map((g,j)=>`<th>${j?'B':'A'} · ${e(g.label)}</th>`).join('')}${comparisons?'<th>A − B, percentage points</th>':''}</tr></thead><tbody>${metrics.map(([k,title])=>`<tr><td>${title}</td>${groups.map(g=>`<td>${bound(g.range[k])}<small>${e(sampling(g.sampling?.[k]))}</small></td>`).join('')}${comparisons?`<td>${bound(comparisons[k].range,'pp')}<small>${e(sampling(comparisons[k].sampling,'pp'))}</small></td>`:''}</tr>`).join('')}</tbody></table></div>
- <p class="muted">A range covers tables compatible with the supplied figures, including rounding limits. It is not a confidence interval. An empty possible denominator prevents a ratio. “Either” includes everyone who reports a barrier or contact, counting each person once. ${result.mode==='sdr'?'The separate 95% normal intervals use 80 corresponding person-weight replicates. Endpoints are shown without clipping.':''}</p>
+ <p class="muted">A range covers tables compatible with the supplied figures, including rounding limits. It is not a confidence interval. An empty possible denominator prevents a ratio. “Either” includes everyone who reports a barrier or contact, counting each person once. The last two rows split this group’s barrier reports into those without and those with contact. Rounding limits for the rows can come from different tables. ${result.mode==='sdr'?'The separate 95% normal intervals use 80 corresponding person-weight replicates. Endpoints are shown without clipping.':''}</p>
  <div class="row"><button class="primary" id="paPin">${icon('notebook-pen')} Save draft finding</button><button id="paCSV">${icon('download')} Summary CSV</button><button id="paCopy">${icon('file-text')} Text brief</button></div>
  <p class="muted small">A draft stores a snapshot of these summaries and labels. Review it in Findings before reporting. New analyses leave saved snapshots unchanged.</p></div>`
  const metric=el('paMetric')
@@ -112,7 +117,7 @@ function present(target,result){
  }
  metric.onchange=draw;draw()
  el('paCSV').onclick=()=>{
-   const rows=[['Group or difference','Measure','Unit','Lower limit','Upper limit','SE','95% low','95% high','Population','Period','Weighting','Source','Barrier','Contact','Type of input','Precision','Eligible base','Original summary','Weight retained','One overlap from exact margins']]
+   const rows=[['Group or difference','Measure','Unit','Lower limit','Upper limit','SE','95% low','95% high','Population','Period','Weighting','Source','Barrier','Contact','Type of input','Precision','Eligible base','Original summary','Weight retained','One additional overlap at the same precision']]
    for(let [k,title] of metrics){
     for(let [j,g] of [...groups,...(comparisons?[null]:[])].entries()){
      let v=g?g.range[k]:comparisons[k].range,ci=g?g.sampling?.[k]:comparisons[k].sampling
