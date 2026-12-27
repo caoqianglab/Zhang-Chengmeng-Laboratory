@@ -1,6 +1,6 @@
 # Verification and replication
 
-The Windows 1.3.0 release was exercised with Chrome and Microsoft Edge. The Python test suite comprises 222 checks. The two browsers produced matching outputs across 40 calculator tables. Interface checks covered study creation, source decisions, import, coding, analysis, report selection, reopening protected projects and withdrawal of evidence used in follow-up requests.
+The Windows 1.4.0 release was exercised with Chrome and Microsoft Edge. The Python test suite comprises 232 checks. The two browsers produced matching outputs across 40 calculator tables. Interface checks covered study creation, source decisions, import, coding, analysis, report selection, reopening protected projects and withdrawal of evidence used in follow-up requests.
 
 ## Evidence that can be inspected
 
@@ -10,7 +10,7 @@ The Windows 1.3.0 release was exercised with Chrome and Microsoft Edge. The Pyth
 
 ## Reproduce the checks
 
-Use the [source distribution](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.3.0/ZCL-1.3.0-Source.zip) in a working copy. After installing its requirements under Python 3.11, run the following commands from the project directory.
+Use the [source distribution](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.4.0/ZCL-1.4.0-Source.zip) in a working copy. After installing its requirements under Python 3.11, run the following commands from the project directory.
 
 ```powershell
 $env:PYTHONPATH = Join-Path $pwd 'app'

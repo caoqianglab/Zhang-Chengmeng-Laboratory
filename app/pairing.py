@@ -87,11 +87,40 @@ def check_base(data):
     return common
 
 
-def parse_group(data, mode, precision):
+def paired_margin(bounds, retained):
+    """Project an item fraction onto paired records with at least this weight share.
+
+    The marginal proportion is t*x + (1-t)*z, with x the paired proportion
+    and z the proportion on the item-specific remainder. The largest set
+    occurs at the smallest admissible t. These are continuous weighted limits.
+    """
+    a, b = bounds
+    if not ZERO <= a <= b <= ONE or not ZERO < retained <= ONE:
+        raise ValueError("Use a positive retained weight floor, at most 100 percent, for each item.")
+    return max(ZERO, ONE-(ONE-a)/retained), min(ONE, b/retained)
+
+
+def overlap_priority(a, b):
+    """Residual width in percentage points given one exact overlap and exact margins."""
+    if a is None or b is None:
+        return None
+    wa, wb = a[1]-a[0], b[1]-b[0]
+    if not (wa or wb):
+        return None
+    return {"choice": "A" if wa > wb else "B" if wb > wa else "tie",
+            "start": float(100*(wa+wb)), "after_a": float(100*wb), "after_b": float(100*wa)}
+
+
+def parse_group(data, mode, precision, coverage=False):
     if not isinstance(data, dict):
         raise ValueError("Check the group entries.")
     joint = str(data.get("h", "")).strip() != ""
-    if mode == "counts":
+    if coverage:
+        if mode != "percent" or joint:
+            raise ValueError("Use separate item percentages without a joint percentage when bases differ.")
+        values = [paired_margin(decimal(data.get(k), precision), decimal(data.get(floor))[0])
+                  for k, floor in (("u", "minU"), ("r", "minR"))]
+    elif mode == "counts":
         n, u, r = (_count(data.get(k)) for k in ("n","u","r"))
         if n<1 or max(u,r)>n:
             raise ValueError("A margin cannot exceed the number of paired answers.")
@@ -162,7 +191,13 @@ def sdr(text, count):
 
 
 def handle(data):
-    if not isinstance(data,dict) or data.get("paired") is not True:
+    if not isinstance(data,dict):
+        raise ValueError("Supply a pair of items.")
+    policy=data.get("base","joint")
+    if policy=="retained":
+        if data.get("retained") is not True or data.get("mode")!="percent":
+            raise ValueError("Confirm shared survey weights, period and verified lower limits on retained weight.")
+    elif data.get("paired") is not True:
         raise ValueError("Confirm both questions used the same valid respondents, reference period and weights within each group.")
     if data.get("cleared") is not True:
         raise ValueError("Check that the aggregate inputs and their combinations are cleared for analysis.")
@@ -182,8 +217,7 @@ def handle(data):
         raise ValueError("Use distinct group labels, in the respondents’ own terms where available.")
     if len(groups)==2 and data.get("distinct") is not True:
         raise ValueError("For the difference, confirm the groups do not overlap. Otherwise run the groups separately.")
-    policy=data.get("base","joint")
-    if policy not in ("joint","separate"):
+    if policy not in ("joint","separate","retained"):
         raise ValueError("Specify a joint tabulation or supply the three eligibility counts.")
     if policy=="separate":
         for g in groups:
@@ -200,12 +234,20 @@ def handle(data):
             raise ValueError("Indicate the reporting precision for all percentages.")
     elif mode=="sdr":
         groups,variance=sdr(data.get("csv"),len(groups))
-    parsed=[parse_group(g,mode,precision) for g in groups]
+    parsed=[parse_group(g,mode,precision,policy=="retained") for g in groups]
     series=[v[0] for v in parsed]
     margins=[v[1] for v in parsed]
     cards=[]
     for i,label in enumerate(labels):
-        cards.append({"label":label,"joint":parsed[i][2],
+        limits=None
+        if policy=="retained":
+            limits={k:str(groups[i][k]).strip() for k in ("minU","minR")}
+        inputs={key:str(groups[i][key]).strip() for key in ("u","r")}
+        if mode=="counts":
+            inputs["n"]=str(groups[i]["n"]).strip()
+        if parsed[i][2]:
+            inputs["h"]=str(groups[i]["h"]).strip()
+        cards.append({"label":label,"joint":parsed[i][2],"limits":limits,"inputs":inputs,
                       "range":{k:as_range(series[i][k])for k in LABELS},
                       "margins":{k:as_range(margins[i][k])for k in LABELS},
                       "sampling":variance[i] if variance else None})
@@ -218,6 +260,7 @@ def handle(data):
             comparisons[key]={"range":as_range(difference(a,b)),"margins":as_range(difference(ma,mb)),
                 "first":as_range(difference(a,mb)) if parsed[0][2] else None,
                 "second":as_range(difference(ma,b)) if parsed[1][2] else None,
+                "priority":overlap_priority(ma,mb) if precision is None and policy!="retained" else None,
                 "sampling":variance[2][key] if variance else None}
     return {"context":context,"base":policy,"metrics":LABELS,"mode":mode,"precision":precision,"groups":cards,
             "comparisons":comparisons}

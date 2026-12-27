@@ -1,4 +1,4 @@
-Zhang Chengmeng's Laboratory 1.3.0
+Zhang Chengmeng's Laboratory 1.4.0
 Third-party software notices
 
 This file collects the license texts provided with the Windows runtime and its build dependencies. See also Lucide-LICENSE.txt.

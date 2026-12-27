@@ -5,13 +5,27 @@ A respondent can have contact with a service and encounter a barrier to care dur
 ## Before entering values
 
 1. Check that both items were asked, each could independently receive a yes, and the reference period is shared. A follow-up asked exclusively of people who had no contact does not meet this condition.
-2. Restrict each group to the same people with valid answers to both questions. Exclude skipped, declined, unasked and unknown answers from this particular analysis. Document the exclusions in the research record. If the bases differ, retrieve the common-base tabulation first.
+2. Restrict each group to the same people with valid answers to both questions. Exclude skipped, declined, unasked and unknown answers from this particular analysis. Document the exclusions in the research record. If the bases differ, obtain the common-base tabulation or use the weight limits described below.
 3. Choose neutral labels from the source or agree them with participants. An answer to a single identity question describes that answer. Never assign an identity from other fields. Run overlapping groups separately.
 4. Check permissions, actual cell support, disclosure risks and earlier exports. A weighted share cannot tell the software the underlying number of respondents. If pooling would obscure experiences or reveal a small group, pause to agree a safer description.
 
 ## Check the base
 
 If the margins were calculated separately from a single response file, select **Separate tabulations from one file**. Enter the number of people with valid answers to each item and the number with both valid, using unweighted counts. All three numbers must agree. For example, two items with 100 valid answers each may have 96 respondents in common. Calculate both margins again on those 96 before proceeding. Confirm the weights and period separately. The check relies on correct counts from the same file. A published table that lacks this information cannot establish a common base by itself.
+
+## If only separate weighted rates are available
+
+Select **Percentages**, then **Different bases**. Use a single source file and the same person weights for both items. For each item, divide the total weight of all valid pairs by the total weight of valid answers to that item. Enter that percentage or a known lower limit. Round down when needed. A proportion based on head counts is inappropriate when weights vary. Never guess a limit from two printed sample sizes. Keep reported precision separate from the precision of the lower limits.
+
+For example, suppose that 30% of valid answers report a barrier, and records with both answers retain at least 90% of the weight for that item. Treat 30% as exact. If every record outside the paired set reported a barrier, the paired proportion could be as low as (30 − 10)/90. If none did, it could reach 30/90. The result is 22.22% to 33.33%. The example is illustrative.
+
+More generally, let [a, b] be the interval consistent with the printed proportion and t the positive lower limit on the weight fraction retained, all on a 0–1 scale. The weighted rate is a mixture of the paired and remaining rates. The paired rate lies between max(0, 1 − (1 − a)/t) and min(1, b/t). The workspace applies this calculation to each rate, then uses the two derived intervals. It never combines percentages on different bases as if they were directly comparable. These are continuous weighted ranges. Do not enter a joint event percentage on one of the two original bases.
+
+## If one further tabulation is possible
+
+Choose the measure before comparing requests. With exact margins for two disjoint groups, the width of a difference is the sum of the two within-group widths. Supplying an exact overlap fixes the selected measure for that group, provided the denominator is positive. If the two requests have equal cost and are both permitted, the larger within-group width tells you which request would narrow the contrast more. This comparison uses the margins alone even if you have entered the overlaps as a check. It does not predict a direction or reduce sampling uncertainty. The comparison is omitted for rounded margins and different bases.
+
+Small groups and sensitive intersections deserve particular care. Prefer a directly calculated contrast or a broader interval if releasing the overlap would compromise confidentiality. No recommendation overrides a participant agreement, a data steward’s decision or a suppression rule.
 
 ## Read a table
 
