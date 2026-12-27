@@ -3389,7 +3389,11 @@
           "article-8979617"
         ],
         "reviewed": true,
-        "plain": "185 of 689 respondents reported avoiding care. This is 26.85% of the sample. The published weighted estimate was 25.7% (95% CI 22.3 to 29.2). These percentages describe the people who responded to this survey in Canada."
+        "plain": "Among the 689 respondents with a primary care provider, 185 reported avoiding primary care (26.85% by count). For respondents with a provider, the published weighted estimate was 25.7% (95% confidence interval 22.3% to 29.2%).",
+        "prompt": "Among survey respondents in Canada who had a primary care provider, how many reported avoiding primary care?",
+        "scope": "Trans and non-binary respondents with a primary care provider who answered this survey item in Canada, September–October 2020.",
+        "basis": "The overall count combines the education groups. It gives each response equal weight. The published survey estimate uses weights. This result does not compare education groups.",
+        "route": "If someone shared this example with you, you can return the optional note to that person privately or request an unrecorded conversation. Ask them to agree on a response time with you before you share anything. You may leave the note blank."
       }
     ],
     "protocol": {},

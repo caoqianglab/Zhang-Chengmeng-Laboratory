@@ -10,7 +10,12 @@ if(!/^http:\/\/127\.0\.0\.1:\d+\/$/.test(url))throw Error('Expect local server.'
  const go=async k=>{await p.evaluate(k=>P.go(k),k);await at(k)}
  try{
   await p.goto(url)
-  await $('#projectFile').setInputFiles('validation/norway/TransNor-public.prism')
+  const xmlFile=require('fs').readFileSync('validation/norway/PMC12681104.xml').toString('base64')
+  await p.evaluate(async xmlFile=>{
+    const meta={pmcid:'PMC12681104',doi:'10.1186/s12889-025-25243-1'}
+    const parsed=await P.api('library/fulltext',{...meta,xmlFile})
+    P.state().library.push({...parsed,...meta,passageType:'Local JATS XML',id:'norway',title:'TransNor',status:'included'})
+  },xmlFile)
   await p.waitForFunction(()=>P.state().library.length===1)
   await go('guide')
   let paths=0

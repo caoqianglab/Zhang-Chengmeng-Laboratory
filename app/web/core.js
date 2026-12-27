@@ -21,7 +21,7 @@ async function api(path,payload={}){let res;try{res=await fetch('/api/'+path,{me
 function show(html){let d=el('dialog');if(d.open)d.close();d.innerHTML=html;d.showModal();d.querySelectorAll('[data-cancel]').forEach(b=>b.onclick=()=>d.close());return d}
 function header(){el('project').innerHTML=icon('folder-open')+'<span>'+esc(s.title)+'</span>'+(dirty?'<b title="Unsaved changes" style="color:#bd4a7d">•</b>':'')+icon('chevron-down');el('local').innerHTML=icon(live?'shield-check':'wifi-off')+'<span class="lbl">'+(live?'Local session':'Disconnected')+'</span>';el('local').classList.toggle('off',!live)}
 function save(label){dirty=true;if(label)s.log.push({when:new Date().toISOString(),event:String(label).slice(0,360)});header()}
-function pin(note){if(!note||!note.body)return toast('Nothing to capture.','error');s.notes.unshift({id:uid(),created:new Date().toISOString(),title:String(note.title||'Finding'),body:String(note.body),...(note.rows?{rows:note.rows}:{}),...(note.analysis?{analysis:note.analysis}:{}),...(note.parents?.length?{parents:[...new Set(note.parents)]}:{}),source:String(note.source||active),context:'',refs:Array.isArray(note.refs)?note.refs.slice():[],reviewed:false});save('Captured a finding from '+active);toast('Saved to the findings notebook.')}
+function pin(note){if(!note||!note.body)return toast('Nothing to capture.','error');s.notes.unshift({id:uid(),created:new Date().toISOString(),title:String(note.title||'Finding'),body:String(note.body),...(note.rows?{rows:note.rows}:{}),...(note.analysis?{analysis:note.analysis}:{}),...(note.parents?.length?{parents:[...new Set(note.parents)]}:{}),source:String(note.source||active),scope:String(note.scope||''),basis:String(note.basis||''),prompt:String(note.prompt||''),context:'',refs:Array.isArray(note.refs)?note.refs.slice():[],reviewed:false});save('Captured a finding from '+active);toast('Saved to the findings notebook.')}
 function invalidateDependents(notes,ids){
  const affected=new Set(ids),next=new Map()
  for(const child of notes)for(const id of child.parents||[]){
@@ -48,6 +48,7 @@ const nav=[
  ['screen','Evidence review','list-filter','Screen records and connect each extracted finding to its source.'],
  'Analyze',['identity','Response audit','list-checks','Preserve multiple self-descriptions and compare which responses enter each denominator.'],
  ['data','Data analysis','chart-no-axes-combined','Explore distributions, compare outcomes and examine intersecting groups.'],
+ ['paired','Paired reports','blend','Study two experiences that can coexist. Check what can be learned from the published percentages.'],
  ['synthesis','Meta-analysis','chart-no-axes-column','Synthesize comparable effects and check how each study affects the estimate.'],
  ['voices','Qualitative lab','messages-square','Interpret authorized excerpts with a codebook, independent coding and joint displays.'],
  ['tools','Methods toolkit','blocks','Plan a study, check measurement quality and test how analytic choices affect the result.'],
@@ -111,7 +112,7 @@ function validate(q){let object=x=>x&&typeof x==='object'&&!Array.isArray(x)
  if(!strings(q.design,['partnership','resources','impact','privacy','returnPlan']))throw Error('Invalid study design.')
  for(const item of q.design.items||[])if(typeof item.label!=='string'||!Array.isArray(item.choices)||item.choices.some(x=>typeof x!=='string'))throw Error('Invalid survey item.')
  for(const item of q.voices.excerpts||[])if(typeof item.text!=='string'||!strings(item,['source','memo'])||!['quote','private'].includes(item.permission))throw Error('Invalid excerpt or permission.')
- for(const n of q.notes)if(!strings(n,['source','context','plain','created','updated'])||(n.parents!==undefined&&(!Array.isArray(n.parents)||n.parents.some(id=>typeof id!=='string'))))throw Error('Invalid finding fields.')
+ for(const n of q.notes)if(!strings(n,['source','context','plain','scope','basis','prompt','route','created','updated'])||(n.parents!==undefined&&(!Array.isArray(n.parents)||n.parents.some(id=>typeof id!=='string'))))throw Error('Invalid finding fields.')
  for(const a of q.library)if(!['pending','included','excluded','maybe'].includes(a.status)||!strings(a,['doi','pmid','pmcid','abstract','finding','reason','title','context','population','appraisal','outcome']))throw Error('Invalid source fields or decision.')
  const grid=g=>Array.isArray(g)&&g.length>0&&Array.isArray(g[0])&&g[0].length>0&&g.every(row=>Array.isArray(row)&&row.length===g[0].length&&row.every(x=>x===null||['string','number','boolean'].includes(typeof x)))
  for(const x of q.notes)if(typeof x.body!=='string'||(x.refs!==undefined&&(!Array.isArray(x.refs)||x.refs.some(id=>typeof id!=='string')))||(x.reviewed!==undefined&&typeof x.reviewed!=='boolean')||(x.rows!==undefined&&!grid(x.rows)))throw Error('Invalid finding.')

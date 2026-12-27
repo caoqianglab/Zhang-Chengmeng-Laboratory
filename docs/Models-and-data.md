@@ -63,5 +63,5 @@ Downloads other than protected projects are unencrypted. Browser history, clipbo
 
 ## Reporting boundaries
 
-The research record includes selected sections. The community summary uses the project title and the selected question, priority, return plan and approved plain-language interpretations. It does not insert quotations or detailed tables by default. A reviewed note linked to an excluded or removed source is withheld. Editing extraction fields reopens review of linked findings. Review all generated content with authorized collaborators before release.
+The research record includes selected sections. The community summary uses the project title and reviewed entries with all five fields (the question answered, eligible population, basis, interpretation and private response route). The broader study question stays in the research record. The optional response section contains no automatic submission feature. Priorities and the return plan are opt-in sections. It does not insert quotations or detailed tables by default. A reviewed note linked to an excluded or removed source is withheld. Editing extraction fields reopens review of linked findings. Review all generated content with authorized collaborators before release.
 

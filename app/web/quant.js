@@ -272,7 +272,7 @@ function register(mode){
      <div data-q="den">${field('total','Total count',names,find(['total','denominator','n']))}</div>
      <div data-q="pair">${field('baseline','Baseline measure',names)}</div>
      <div data-q="event-field"></div>
-     <div data-q="by">${field('group','First grouping field',names,'','All rows')}</div>
+     <div data-q="by">${field('group','First grouping field',names,'','All rows · combined estimate')}</div>
      <div data-q="cross">${field('second','Intersect with',names,'','No second grouping field')}</div>
      <div data-q="compare"></div>
      <label class="field">Minimum cell size<input name="threshold" type="number" value="${text(spec.threshold??5)}" min="3" max="500" step="1" required></label>
@@ -296,7 +296,7 @@ function register(mode){
       const kind=q('kind').value, reg=kind==='ols', counts=kind==='counts';
       q('den').hidden=!counts;q('codes').hidden=counts;
       q('outcome').parentElement.firstChild.textContent=counts?'Event count':'Outcome';
-      q('group').parentElement.firstChild.textContent=counts?'Group label (optional)':'First grouping field';
+      q('group').parentElement.firstChild.textContent=counts?'Group label · leave blank to pool all rows':'First grouping field';
       const group=q('group').value;
       q('model').hidden=!reg;q('pair').hidden=kind!=='change';q('event-field').hidden=kind!=='binary';
       q('by').hidden=reg;q('cross').hidden=reg||counts||!group;

@@ -31,7 +31,7 @@ try{
  await p.evaluate(()=>{document.querySelector('#toast').textContent='';window.scrollTo(0,0)});await p.screenshot({path:'validation/forest.png',fullPage:true})
  await go('tools');await $('[data-tool=power]').click();await $('[name=effect]').fill('0.5');await $('#mForm button.primary').click()
  await $('#mPin').click();assert((await $('#mOut').innerText()).includes('64'))
- await go('notebook');await $('[data-note]').first().click();await $('#nPlain').fill('Synthetic planning example. To study a half-standard-deviation difference with 80% power, the calculation gives 64 complete observations per group. This example assumes equal group sizes and no loss to follow-up.');await $('#nReady').check();await $('#dialog button.primary').click()
+ await go('notebook');await $('[data-note]').first().click();await $('#nPrompt').fill('What group size is planned?');await $('#nScope').fill('Synthetic planning groups');await $('#nBasis').fill('Power calculation');await $('#nRoute').fill('Return on paper to the meeting host at the next session.');await $('#nPlain').fill('Synthetic planning example. To study a half-standard-deviation difference with 80% power, the calculation gives 64 complete observations per group. This example assumes equal group sizes and no loss to follow-up.');await $('#nReady').check();await $('#dialog button.primary').click()
  await go('assistant');await $('#aiVendor').selectOption('deepseek');await $('#aiKey').fill('unit_test_nonsecret');await $('[name=attach]').first().check();await $('#aiSend').click()
  assert((await $('#aiStatus').innerText()).includes('permission'));assert(!(await $('#aiPreview').inputValue()).includes('unit_test_nonsecret'))
  await go('reports');for(let box of await $('[name=sec]').all())await box.check()

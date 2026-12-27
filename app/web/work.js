@@ -24,7 +24,7 @@ function help(){
  ['Models & findings','Use only non-identifying material with permission. The model tool supports local servers and remote providers. Choose project memories and prior turns explicitly. Use Add API key for a provider or custom endpoint. Inspect the packet before approving a request. Save verified findings, cite sources and provide a plain-language interpretation.'],
  ['Reports & privacy','Reports include exactly the sections in the preview. Review them for small cells, quoted text and identifying combinations before release. Encrypted project files protect stored content. CSV, Word and text exports are unencrypted. Keep files on trusted devices.'],
  ].map(([h,x])=>`<details><summary>${h}</summary>${x}</details>`).join('')}
- <p class="muted small">Zhang Chengmeng\'s Laboratory 1.2.1 · Research use. Clinical decisions require individual care and professional judgment.</p></div>`)
+ <p class="muted small">Zhang Chengmeng\'s Laboratory 1.3.0 · Research use. Clinical decisions require individual care and professional judgment.</p></div>`)
 }
 el('help').onclick=help
 P.register('home',(root,s)=>{
@@ -60,12 +60,23 @@ function noteEdit(s,n){
  let d=show(`<form class="stack"><h2>${n?'Review finding':'New finding'}</h2><label class="field">Finding title<input id="nTitle" required value="${e(v.title)}" maxlength="180"></label><label class="field">Observation or result<textarea id="nBody" required rows="5">${e(v.body)}</textarea></label>
  <label class="field">Source or method<input id="nSource" value="${e(v.source)}"></label>
  <label class="field">Context, uncertainty or disagreement<textarea id="nContext">${e(v.context)}</textarea></label>
- <label class="field">Plain-language interpretation for community partners<textarea id="nPlain">${e(v.plain)}</textarea></label>
+ <details class="pa-share" open><summary>Share a finding with community readers</summary>
+ <div class="stack"><p>Complete all five fields and review the finding to include it in a community report. Research notes can remain private. Use inclusive terms chosen by respondents. Avoid identifying contact or participant information.</p>
+ <label class="field">What question does this result answer?<textarea id="nPrompt" maxlength="600" rows="2" placeholder="Describe this estimate or comparison">${e(v.prompt)}</textarea></label>
+ <label class="field">Who is included and when?<textarea id="nScope" maxlength="900" rows="2" placeholder="Eligibility, setting and time window">${e(v.scope)}</textarea></label>
+ <label class="field">What was counted or weighted?<textarea id="nBasis" maxlength="900" rows="2" placeholder="Name the base of each figure, weights or other method">${e(v.basis)}</textarea></label>
+ <label class="field">Plain-language interpretation for community partners<textarea id="nPlain" rows="3">${e(v.plain)}</textarea></label>
+ <label class="field">How can a reader question this privately?<textarea id="nRoute" maxlength="900" rows="2" placeholder="Choose a private route and say who can respond and when">${e(v.route)}</textarea></label>
+ <p class="muted small" id="nStatus" role="status"></p></div></details>
  ${studies.length?`<details><summary>Link evidence (${studies.length} available)</summary><div class="stack" style="max-height:220px;overflow:auto">${studies.map(r=>`<label><input type="checkbox" name="cite" value="${e(r.id)}" ${list(v.refs).includes(r.id)?'checked':''}>${e(r.title)}${r.status!=='included'?' · unavailable for reporting':''}</label>`).join('')}</div></details>`:'<p class="muted small">Include records in Evidence review to link them to this finding.</p>'}
  ${v.parentChanged?'<p class="callout">A contributing finding was revised or removed. Recheck this interpretation and its evidence before approving it again.</p>':''}
  <label><input type="checkbox" id="nReady" ${v.reviewed?'checked':''}>I checked the original evidence and approved this finding for reporting.</label>
  <div class="row"><button type="button" data-cancel>Cancel</button><button class="primary">Save finding</button></div></form>`)
- const form=d.querySelector('form');form.addEventListener('input',x=>{if(x.target.id!=='nReady')el('nReady').checked=false})
+ const form=d.querySelector('form')
+ const publicFields=()=>Object.fromEntries(['prompt','scope','basis','plain','route'].map(k=>[k,el('n'+k[0].toUpperCase()+k.slice(1)).value.trim()]))
+ function shareStatus(){let fields=publicFields(),total=Object.values(fields).filter(Boolean).length
+  el('nStatus').textContent=total===5?(el('nReady').checked?'Complete for community reporting after saving.':'Review and approve this finding to share it.'):'Research record only. '+(5-total)+' of 5 community fields are still blank.'}
+ form.addEventListener('input',x=>{if(x.target.id!=='nReady')el('nReady').checked=false;shareStatus()});shareStatus()
  form.onsubmit=x=>{x.preventDefault()
  if(!el('nTitle').value.trim()||!el('nBody').value.trim())return
  let refs=new FormData(form).getAll('cite')
@@ -77,7 +88,7 @@ function noteEdit(s,n){
   hint.textContent='Check unavailable links. Include the source again or explicitly remove the link after reviewing the finding.'
   return
  }
- const edits={title:el('nTitle').value.trim(),body:el('nBody').value.trim(),source:el('nSource').value,context:el('nContext').value,plain:el('nPlain').value.trim(),reviewed:el('nReady').checked}
+ const edits={title:el('nTitle').value.trim(),body:el('nBody').value.trim(),source:el('nSource').value,context:el('nContext').value,...publicFields(),reviewed:el('nReady').checked}
  const sameLinks=refs.length===list(v.refs).length&&refs.every(id=>list(v.refs).includes(id))
  if(n&&sameLinks&&Object.entries(edits).every(([k,t])=>(v[k]??(k==='reviewed'?false:''))===t)){d.close();return}
  if(v.rows&&v.body!==edits.body){delete v.rows;delete v.analysis}
@@ -87,7 +98,9 @@ function noteEdit(s,n){
  P.save(v.reviewed?'Reviewed a finding':'Saved a draft finding');d.close();P.refresh()}
 }
 const broken=(s,n)=>list(n.refs).some(id=>!s.library.find(r=>r.id===id&&r.status==='included'))
-const ready=(s,n)=>n.reviewed&&!broken(s,n)
+const ready=(s,n)=>n.reviewed&&!n.parentChanged&&!broken(s,n)
+const canShare=n=>['prompt','scope','basis','plain','route'].every(k=>typeof n[k]==='string'&&n[k].trim())
+const publicText=n=>[n.prompt,'Who is included — '+n.scope,'How to read the figures — '+n.basis,n.plain,'Questions and corrections — '+n.route].join('\n\n')
 P.register('notebook',(root,s)=>{
  function render(q=''){
  let notes=s.notes.filter(n=>[n.title,n.source,n.body,n.context].join(' ').toLowerCase().includes(q.toLowerCase()))
@@ -118,11 +131,12 @@ function sections(s,community){
  let refs=s.library.filter(r=>r.status==='included'),notes=s.notes.filter(n=>ready(s,n)),d=s.design,v=s.voices
  let out=[]
  const put=(key,heading,text,rows,checked=true)=>{if(text||rows?.length>1)out.push({key,heading,text:text||'',rows:rows?.length>1?rows:undefined,checked})}
- put('question',community?'What we asked':'Research question',[s.question,s.area].filter(Boolean).join('\n'))
+ if(!community)put('question','Research question',[s.question,s.area].filter(Boolean).join('\n'))
  if(community){
-  put('plain','What we learned',notes.map(n=>n.plain).filter(Boolean).join('\n\n'))
-  put('reply','Sharing results and inviting feedback',d.returnPlan)
-  put('impact','What matters to the community',d.impact)
+  notes.filter(canShare).forEach((n,j)=>put('plain'+j,'What we learned · '+(j+1),publicText(n)))
+  if(out.length)put('slip','A private way to respond','You may leave this section blank. Use the route next to the finding you want to discuss. No name or identity information is needed.\n\nWhich statement would you like to discuss?\n\n________________________________________________\n\nWhat would you like changed or explained?\n\n________________________________________________\n\n________________________________________________\n\nYou can request a private conversation or share this note yourself. Check the document properties before sharing a file. The software sends nothing to the study team.')
+  put('reply','Sharing results and inviting feedback',d.returnPlan,null,false)
+  put('impact','What matters to the community',d.impact,null,false)
   return out
  }
  const plan=list(s.protocol.versions).at(-1)
@@ -168,8 +182,8 @@ P.register('reports',(root,s)=>{
  opts=sections(s,community)
  root.innerHTML=`<div class="stack"><div class="row"><button id="research" class="${community?'':'primary'}">Research record</button><button id="public" class="${community?'primary':''}">Community summary</button></div>
  <div class="pw-report"><div class="stack"><div class="card stack"><h3>Report sections</h3>${opts.map((r,j)=>`<label><input type="checkbox" name="sec" value="${j}" ${r.checked?'checked':''}> ${e(r.heading)}</label>`).join('')||'<p class="muted">Start with a study question or add a reviewed finding.</p>'}
- <div class="muted small">${community?'Uses approved plain-language interpretations and the selected study fields.':'Draft findings and raw qualitative excerpts are excluded. Review numbers and references before sharing.'}</div>
- ${addBtn('file-text','Export Word','docx','primary')}${addBtn('download','Export text','txt')}</div>
+ <div class="muted small">${community?'Each reviewed statement travels with its own question, population, method and private response route.':'Draft findings and raw qualitative excerpts are excluded. Review numbers and references before sharing.'}</div>
+ ${community?`<div class="pa-review"><em>${s.notes.filter(n=>ready(s,n)&&n.plain&&!canShare(n)).length} reviewed statements need context.</em> Complete the community fields in <a href="#notebook">Findings</a>. Details stay local until you share an export.</div>`:''}${addBtn('file-text','Export Word','docx','primary')}${addBtn('download','Export text','txt')}</div>
  <div class="card stack"><h3>Audit trail</h3><span class="muted small">${s.log.length} project events. Action labels and timestamps are stored within your project.</span>${addBtn('list','Export activity CSV','audit')}${addBtn('fingerprint','Analysis metadata','manifest')}</div></div>
  <section class="card stack"><div class="between"><span class="kicker">Print preview</span><span class="pill pink">Unencrypted export</span></div><h2>${e(s.title)}</h2><div id="pwPreview" class="stack"></div></section></div></div>`
  el('research').onclick=()=>{community=false;render()};el('public').onclick=()=>{community=true;render()}
@@ -177,6 +191,7 @@ P.register('reports',(root,s)=>{
  function refresh(){
  revision++
  selected=[...root.querySelectorAll('[name=sec]:checked')].map(a=>opts[+a.value])
+ if(community&&!selected.some(x=>x.key.startsWith('plain')))selected=selected.filter(x=>x.key!=='slip')
  el('pwPreview').innerHTML=selected.map(r=>`<div class="stack"><h3>${e(r.heading)}</h3>${r.text?'<pre>'+e(r.text)+'</pre>':''}${r.chart?`<div class="pw-plot">${r.chart}</div>`:''}${r.rows?`<div class="table-wrap" style="max-height:380px"><table>${r.rows.map((a,j)=>'<tr>'+a.map(c=>j?'<td>'+e(c)+'</td>':'<th>'+e(c)+'</th>').join('')+'</tr>').join('')}</table></div>`:''}</div>`).join('')||'<p class="callout">Choose at least one section. Add reviewed notes and approved sources to build the report.</p>'
  el('txt').disabled=!selected.length;el('docx').disabled=exporting||!selected.length
  }
@@ -203,7 +218,7 @@ P.register('reports',(root,s)=>{
  }
  el('txt').onclick=()=>download(kind+'.txt',[s.title,...selected.map(r=>[r.heading,r.text,...(r.rows||[]).map(a=>a.join('\t'))].filter(Boolean).join('\n'))].join('\n\n'))
  el('audit').onclick=()=>download('Activity.csv','\uFEFF'+P.csv([['Time UTC','Action'],...s.log.map(x=>[x.when,x.event])]),'text/csv')
- el('manifest').onclick=()=>download('Analysis.json',JSON.stringify({version:'1.2.1',project:s.id,analyses:Object.values(s.quant).filter(x=>x&&x.digest).map(({digest,spec,sheet,delimiter,run,methods})=>({digest,spec,sheet,delimiter,run,methods})),toolkit:s.notes.filter(n=>n.analysis&&n.rows).map(n=>({finding:n.id,reviewed:ready(s,n),sources:n.refs,method:n.analysis.method,run:n.analysis.run,inputSHA256:n.analysis.inputSHA256}))},null,2),'application/json')
+ el('manifest').onclick=()=>download('Analysis.json',JSON.stringify({version:'1.3.0',project:s.id,analyses:Object.values(s.quant).filter(x=>x&&x.digest).map(({digest,spec,sheet,delimiter,run,methods})=>({digest,spec,sheet,delimiter,run,methods})),toolkit:s.notes.filter(n=>n.analysis&&n.rows).map(n=>({finding:n.id,reviewed:ready(s,n),sources:n.refs,method:n.analysis.method,run:n.analysis.run,inputSHA256:n.analysis.inputSHA256}))},null,2),'application/json')
  }
  render()
 })

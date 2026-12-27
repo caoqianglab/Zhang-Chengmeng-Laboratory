@@ -8,6 +8,10 @@ The survey ran from 21 September to 20 October 2020. The analysis concerned 689 
 
 ![Counts and intervals from the published table, with the sample proportion and survey-weighted estimate shown separately.](../../figures/evidence.png)
 
+## Reading the community summary
+
+The overall care-avoidance estimate has its own question. Eligibility and the distinction between the simple count and the weighted estimate accompany the result. The optional response section leaves the decision to comment with the reader. The education comparison is in the research record. Version 1.3.0 exports both documents from the revised example. The original numerical calculations are retained from version 1.2.1.
+
 ## From the article to the data file
 
 1. In **Literature**, search Europe PMC for `TITLE_ABS:"transgender" AND TITLE_ABS:"Canada" AND TITLE_ABS:"avoidance of primary healthcare"`. Query `10.1016/j.pmedr.2022.101789` across both indexes to confirm the citation. Select the matching record in **Evidence review**. Load its available full text or choose **Attach JATS XML** and use the file in this folder.

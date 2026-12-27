@@ -266,10 +266,12 @@ for k,r in runs.items():
     require(expected in word,k+" Word table")
     require(sheet(k+".csv")==expected,k+" CSV export")
 plain = "\n".join(p.text for p in public.paragraphs)
-require(f"{Y} of {N}" in plain and f"{100*Y/N:.2f}%" in plain,"Community count and proportion")
-require("weighted estimate was 25.7% (95% CI 22.3 to 29.2)" in plain,"Community weighted estimate")
+require(f"{N} respondents with a primary care provider, {Y} reported" in plain and f"{100*Y/N:.2f}%" in plain,"Community count and proportion")
+require("weighted estimate was 25.7% (95% confidence interval 22.3% to 29.2%)" in plain,"Community weighted estimate")
+require("How to read the figures" in plain and "Questions and corrections" in plain and "private" in plain,"Community context")
+require("what pattern is visible across education groups" not in plain,"Separate broad question from returned result")
 require(all(n["reviewed"] and source["id"] in n["refs"] for n in project["notes"]),"Review and source links")
-summary = dict(status="PASS",article=doi,pmcid=pmcid,sha256=digest(src),version=info["version"],
+summary = dict(status="PASS",article=doi,pmcid=pmcid,sha256=digest(src),version=manifest["version"],numerical_inputs_version=info["version"],
                browser=info["channel"],cells_matched=len(raw),numeric_checks=len(checks),
                method_files_checked=len(runs),word_tables=len(word),figures=len(doc.inline_shapes),
                reviewed_notes=len(project["notes"]),excluded_rows=conflicts,
