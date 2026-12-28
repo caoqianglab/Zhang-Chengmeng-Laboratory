@@ -136,6 +136,12 @@ function present(target,result){
 }
 register('paired',(root,s)=>{
  root.innerHTML=`<div class="stack pa-lab">
+  <div class="du-switch" role="group" aria-label="Survey design">
+   <button type="button" id="paOverlap" aria-pressed="true" aria-controls="paPanel">Two answers can overlap</button>
+   <button type="button" id="paDemand" aria-pressed="false" aria-controls="duPanel">Unmet and received are separate options</button>
+  </div>
+  ${P.demand.form()}
+  <div class="stack" id="paPanel">
   <div class="pa-lead"><div><span class="kicker">Two questions · One reference period</span><h2>Where do the answers overlap?</h2>
    <p>Use questions that allow both answers to be yes. Keep each respondent’s own terms for their identity. No names, personal records or contact details are needed.</p></div>
    <div class="pa-venn" aria-hidden="true"><span>Barrier</span><b>Both</b><span>Contact</span></div></div>
@@ -169,7 +175,7 @@ register('paired',(root,s)=>{
     <p class="small muted">Input stays in this view until you leave or clear it. A saved draft contains the results, not the replicate file. Check the summary again before sharing it.</p>
     <p role="alert" id="paError"></p></section>
   </form>
-  <div id="paResult" tabindex="-1"></div>
+  <div id="paResult" tabindex="-1"></div></div>
  </div>`
  const q=k=>el('pa'+k),n=()=>Number(q('Groups').value),mode=()=>q('Mode').value
  let rev=0,reading=0
@@ -233,7 +239,7 @@ register('paired',(root,s)=>{
   for(let k of ['population','period','source','barrier','contact','weighting'])args[k]=q(k).value.trim()
   if(mode()==='sdr')args.csv=q('Rep').value
   if(mode()==='percent')args.precision=q('Precision').value==='exact'?'exact':Number(q('Precision').value)
-  const current=()=>root.isConnected&&id===rev&&P.state()===s
+  const current=()=>root.isConnected&&form.isConnected&&id===rev&&P.state()===s&&!q('Panel').hidden
   q('Run').disabled=true
   try{
    const obj=await P.api('paired',args)
@@ -241,6 +247,18 @@ register('paired',(root,s)=>{
   }catch(err){if(current())q('Error').textContent=err.message}
   finally{if(current())q('Run').disabled=false}
  }
+ const clearDemand=P.demand.activate(root,s,ran)
+ function switchTo(demand){
+  if(q('Panel').hidden===demand)return
+  invalidate();clearDemand();reading++
+  for(let k of ['same','cleared','disjoint','retained'])q(k).checked=false
+  q('Panel').hidden=demand
+  el('duPanel').hidden=!demand
+  q('Demand').setAttribute('aria-pressed',String(demand))
+  q('Overlap').setAttribute('aria-pressed',String(!demand))
+ }
+ q('Demand').onclick=()=>switchTo(true)
+ q('Overlap').onclick=()=>switchTo(false)
  layout()
 })
 })()

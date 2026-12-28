@@ -2,7 +2,7 @@
 
 **A Windows research workspace for transgender and gender-diverse health**
 
-[**Download for Windows x64**](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.5.0/ZCL-1.5.0-Windows-x64.zip)　·　[Source code](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.5.0/ZCL-1.5.0-Source.zip)　·　[Worked study](validation/canada/README.md)　·　[Methods](docs/Methods.md)　·　[Release and checksums](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/tag/v1.5.0)
+[**Download for Windows x64**](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.6.0/ZCL-1.6.0-Windows-x64.zip)　·　[Source code](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.6.0/ZCL-1.6.0-Source.zip)　·　[Worked study](validation/canada/README.md)　·　[Methods](docs/Methods.md)　·　[Release and checksums](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/tag/v1.6.0)
 
 ![Participatory research workflow from joint study planning through evidence review, analysis and the return of findings to communities.](figures/workflow.png)
 
@@ -12,7 +12,7 @@ Zhang Chengmeng’s Laboratory brings these decisions into the same research rec
 
 ## Start with a study
 
-1. Download the [Windows archive](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.5.0/ZCL-1.5.0-Windows-x64.zip) and extract the entire folder. Open **Zhang Chengmeng's Laboratory.exe**. The application opens a local workspace in the default browser. The accompanying **Guide.html** is an illustrated guide for offline reading.
+1. Download the [Windows archive](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.6.0/ZCL-1.6.0-Windows-x64.zip) and extract the entire folder. Open **Zhang Chengmeng's Laboratory.exe**. The application opens a local workspace in the default browser. The accompanying **Guide.html** is an illustrated guide for offline reading.
 2. Choose **New study** to begin with an empty project. To explore a completed analysis, choose **Open** and select [Canada-public.prism](validation/canada/Canada-public.prism) in the `validation/canada` folder. It contains published aggregate counts and seven linked findings.
 3. Select **Save project** before refreshing or closing the tab. Save a new `.prism` file after each substantive revision. Passphrase protection is selected by default. Keep the passphrase and the original statistical inputs separately.
 4. Reopen a saved file with **Open**. When the session is complete, select **Local session** and stop the service. Each browser tab has its own working copy.
@@ -20,6 +20,8 @@ Zhang Chengmeng’s Laboratory brings these decisions into the same research rec
 ## Contact and barriers can coexist
 
 **Paired reports** asks how many people experienced a barrier even when they had contact with a service. Enter counts, percentages at their printed precision or 80 matched Household Pulse Survey replicate summaries. When the source omits the overlap, the workspace displays every compatible range and whether the available information settles the order of two groups. Sampling intervals are kept separate. [Worked example, inputs and equations](docs/Paired-reports.md)
+
+**When the survey offers separate response options**, choose **Unmet and received are separate options** in Paired reports. A single published row can then answer two questions. What proportion of all item responses describe unmet demand? Among those reporting demand, what proportion have yet to receive the service? With two services the order can change. The workbench tests whether that change survives rounding and whether the source of the reported total matters. [How to read the two denominators](docs/Demand.md)
 
 Two additional checks address the information a table leaves out. If the questions have different valid respondents, a verified lower limit on the weight retained in the paired sample can bound the corresponding percentages. For two disjoint groups, the workbench compares the information in one additional joint percentage from either group. With rounded percentages, the comparison accounts for every reply at the same precision. It displays the largest possible remaining width under each choice. This helps a team decide whether a further request is worthwhile while respecting the data holder’s disclosure rules.
 
@@ -96,9 +98,9 @@ Open **Model assistant → Add API key**. Choose a provider and model, configure
 
 ## Verification and source
 
-The 1.5.0 source passes **242 Python tests**. Browser checks cover paired reports, project reopening, community outputs and changes to linked evidence. In the Canadian example, independent calculations check **304 table cells and 138 numerical values**. [Verification and replication instructions](validation/README.md)
+The 1.6.0 source passes **253 Python tests**. Browser checks cover paired reports, project reopening, community outputs and changes to linked evidence. In the Canadian example, independent calculations check **304 table cells and 138 numerical values**. [Verification and replication instructions](validation/README.md)
 
-To run from the [source archive](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.5.0/ZCL-1.5.0-Source.zip), use Python 3.11 on Windows and open PowerShell in the extracted directory.
+To run from the [source archive](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.6.0/ZCL-1.6.0-Source.zip), use Python 3.11 on Windows and open PowerShell in the extracted directory.
 
 ```powershell
 python -m venv build/venv
@@ -117,4 +119,4 @@ Zhang Chengmeng’s Laboratory is distributed under the [MIT License](LICENSE). 
 
 If you use Zhang Chengmeng’s Laboratory in research, we welcome a citation to the version you used. Citation is voluntary. [Citation metadata](CITATION.cff) is available for reference managers.
 
-> caoqianglab. (2026). *Zhang Chengmeng’s Laboratory* (Version 1.5.0) [Computer software]. GitHub. https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/tag/v1.5.0
+> caoqianglab. (2026). *Zhang Chengmeng’s Laboratory* (Version 1.6.0) [Computer software]. GitHub. https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/tag/v1.6.0

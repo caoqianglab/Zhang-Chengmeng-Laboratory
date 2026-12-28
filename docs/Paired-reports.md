@@ -2,6 +2,8 @@
 
 A respondent can have contact with a service and encounter a barrier to care during the same period. Recording one event as the inverse of the other erases that experience. **Paired reports** examines the two answers together. The module works with aggregate results and keeps the terms people use to describe themselves.
 
+If a survey defines unmet demand as a mutually exclusive response alongside service use, follow the [guide to separate categories](Demand.md). For questions where both reports are possible, use the steps below.
+
 ## Before entering values
 
 1. Check that both items were asked, each could independently receive a yes, and the reference period is shared. A follow-up asked exclusively of people who had no contact does not meet this condition.

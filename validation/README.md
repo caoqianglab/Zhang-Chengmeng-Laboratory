@@ -1,6 +1,8 @@
 # Verification and replication
 
-The Windows 1.5.0 release was exercised with Chrome and Microsoft Edge. The Python test suite comprises 242 checks. The two browsers produced matching outputs across 40 calculator tables. Interface checks covered study creation, source decisions, import, coding, analysis, report selection, reopening protected projects and withdrawal of evidence used in follow-up requests.
+The Windows 1.6.0 release was exercised with Chrome and Microsoft Edge. The Python test suite comprises 253 checks. The two browsers produced matching outputs across 40 calculator tables. Interface checks covered study creation, source decisions, import, coding, analysis, report selection, reopening protected projects and withdrawal of evidence used in follow-up requests.
+
+The demand calculator is checked against an independent enumeration of possible tables. Additional tests cover censored percentages, an unknown or zero demand denominator, whether the reported total is independent of rounding, inconsistent inputs, an order reversal and results that become indeterminate. Browser checks verify draft findings and downloaded summaries at four viewport widths.
 
 ## Evidence that can be inspected
 
@@ -10,7 +12,7 @@ The Windows 1.5.0 release was exercised with Chrome and Microsoft Edge. The Pyth
 
 ## Reproduce the checks
 
-Use the [source distribution](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.5.0/ZCL-1.5.0-Source.zip) in a working copy. After installing its requirements under Python 3.11, run the following commands from the project directory.
+Use the [source distribution](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.6.0/ZCL-1.6.0-Source.zip) in a working copy. After installing its requirements under Python 3.11, run the following commands from the project directory.
 
 ```powershell
 $env:PYTHONPATH = Join-Path $pwd 'app'
