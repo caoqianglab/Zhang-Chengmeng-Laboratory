@@ -80,6 +80,18 @@ jobs:
       - name: Require successful cross-platform checks
         if: steps.parity.outcome != 'success'
         run: exit 1
+      - name: File checks for the Windows return trip
+        run: |
+          sha256sum dist/*.tar.gz
+          (cd dist && sha256sum -c *.sha256)
+      - uses: actions/upload-artifact@v6
+        with:
+          name: verification-${{ matrix.arch }}
+          if-no-files-found: error
+          retention-days: 5
+          path: |
+            dist/transfer.json
+            dist/*.tar.gz.sha256
       - uses: actions/upload-artifact@v6
         with:
           name: ZCL-Linux-${{ matrix.arch }}
@@ -89,7 +101,6 @@ jobs:
           path: |
             dist/*.tar.gz
             dist/*.tar.gz.sha256
-            dist/transfer.json
 
   clean-desktop:
     name: ${{ matrix.arch }} Ubuntu 24.04

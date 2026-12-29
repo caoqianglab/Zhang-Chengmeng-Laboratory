@@ -79,4 +79,5 @@ def test(root):
     print("Clean environment, launch, desktop entry, port handling, concurrency and export passed.")
 
 if __name__ == "__main__":
-    test(Path(sys.argv[1]).resolve(strict=True))
+    for cycle in range(3):
+        test(Path(sys.argv[1]).resolve(strict=True))

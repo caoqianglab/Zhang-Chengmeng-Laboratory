@@ -100,8 +100,14 @@ class Handler(BaseHTTPRequestHandler):
             path=self.path[5:]
             if path=='status':result={'version':VERSION,'system':SYSTEM}
             elif path=='shutdown':
-                threading.Thread(target=self.server.shutdown,daemon=True).start()
-                result={'closed':True}
+                # Send the acknowledgement before the main thread can exit.
+                # This handler runs on a separate ThreadingHTTPServer worker.
+                try:
+                    self.output(200,{'closed':True})
+                    self.wfile.flush()
+                finally:
+                    self.server.shutdown()
+                return
             else:result=route(path,data)
             if isinstance(result,bytes):return self.output(200,result,'application/vnd.openxmlformats-officedocument.wordprocessingml.document')
             self.output(200,result)
@@ -127,4 +133,3 @@ def launch():
     try:srv.serve_forever()
     finally:srv.server_close()
 if __name__=='__main__':launch()
-
