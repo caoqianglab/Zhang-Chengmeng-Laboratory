@@ -1,4 +1,4 @@
-name: Linux 1.6.0 public download and interface checks
+name: Linux 1.6.1 public download and interface checks
 
 on:
   workflow_dispatch:
@@ -17,10 +17,10 @@ jobs:
         include:
           - runner: ubuntu-24.04
             arch: x86_64
-            digest: '755a85d99a3298f9d94cdfd59dc17fcd89414d7493494e216c9f57d6217ffd76'
+            digest: 'a0e91faeab2a92c376cb826e9bcd8a98c14c1af4ef10e12f1492d09be17ca052'
           - runner: ubuntu-24.04-arm
             arch: aarch64
-            digest: '41bf83a36a96b7d463f4478f32f05be8a1d9ebfde3a6bae0e8ba7f6285d29566'
+            digest: 'f35add4bb1b9eda0a26e6d351c2abccf38bca35cce20978777f07e5780fb6be4'
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 20
     env:
@@ -31,7 +31,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 5a5927870cc1e83feafcd14099c28f0caf713e9e
+          ref: c889f2fbbfe2bf3f8238cd80067fde3b57a28e99
           persist-credentials: false
       - name: Retrieve and verify the public distribution
         run: |
@@ -39,8 +39,8 @@ jobs:
           test "$(uname -m)" = "${{ matrix.arch }}"
           mkdir dist
           cd dist
-          url="https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.6.0"
-          folder="ZCL-1.6.0-Linux-$(uname -m)"
+          url="https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.6.1"
+          folder="ZCL-1.6.1-Linux-$(uname -m)"
           for file in "$folder.tar.gz" "$folder.tar.gz.sha256"
           do
             curl -fsSL --retry 3 --retry-all-errors "$url/$file" -o "$file"
@@ -72,7 +72,7 @@ jobs:
           from pathlib import Path
           sys.path.insert(0, "tests/linux")
           from smoke import serve
-          root = Path("dist/ZCL-1.6.0-Linux-${{ matrix.arch }}").resolve()
+          root = Path("dist/ZCL-1.6.1-Linux-${{ matrix.arch }}").resolve()
           with serve([str(root / "ZCL")], Path.cwd(), os.environ.copy()) as (url, *_):
               for suite in ("visual", "service-map"):
                   subprocess.run(["node", "tests/" + suite + ".cjs", url + "/"], check=True, timeout=150)
@@ -88,5 +88,5 @@ jobs:
         run: |
           python -B tests/linux/parity.py --archive dist/*.tar.gz
           python -B tests/linux/transfer.py --archive dist/*.tar.gz
-      - name: Repeat all thirteen workflow suites and five Word export checks
+      - name: Repeat all fourteen workflow suites and five Word export checks
         run: python -B tests/linux/browser.py --archive dist/*.tar.gz

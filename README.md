@@ -4,11 +4,11 @@
 
 | System | Portable download | Verify |
 | --- | --- | --- |
-| Windows · Intel or AMD 64-bit | [**Windows x64**](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.6.0/ZCL-1.6.0-Windows-x64.zip) | [SHA-256](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.6.0/SHA256SUMS.txt) |
-| Linux · Intel or AMD 64-bit | [**Linux x86_64**](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.6.0/ZCL-1.6.0-Linux-x86_64.tar.gz) | [SHA-256](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.6.0/ZCL-1.6.0-Linux-x86_64.tar.gz.sha256) |
-| Linux · ARM 64-bit | [**Linux aarch64**](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.6.0/ZCL-1.6.0-Linux-aarch64.tar.gz) | [SHA-256](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.6.0/ZCL-1.6.0-Linux-aarch64.tar.gz.sha256) |
+| Windows · Intel or AMD 64-bit | [**Windows x64**](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.6.1/ZCL-1.6.1-Windows-x64.zip) | [SHA-256](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.6.1/SHA256SUMS.txt) |
+| Linux · Intel or AMD 64-bit | [**Linux x86_64**](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.6.1/ZCL-1.6.1-Linux-x86_64.tar.gz) | [SHA-256](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.6.1/ZCL-1.6.1-Linux-x86_64.tar.gz.sha256) |
+| Linux · ARM 64-bit | [**Linux aarch64**](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.6.1/ZCL-1.6.1-Linux-aarch64.tar.gz) | [SHA-256](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.6.1/ZCL-1.6.1-Linux-aarch64.tar.gz.sha256) |
 
-[Start on Linux](#start-on-linux) · [Worked study](validation/canada/README.md) · [Methods](docs/Methods.md) · [Source and verification](#verification-and-source) · [All downloads](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/tag/v1.6.0)
+[Start on Linux](#start-on-linux) · [Worked study](validation/canada/README.md) · [Methods](docs/Methods.md) · [Source and verification](#verification-and-source) · [All downloads](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/tag/v1.6.1)
 
 ![Participatory research workflow from joint study planning through evidence review, analysis and the return of findings to communities.](figures/workflow.png)
 
@@ -28,7 +28,7 @@ Zhang Chengmeng’s Laboratory brings these decisions into the same research rec
 Run `uname -m` to identify your architecture. Download the matching archive and its SHA-256 file from the same row above. Open a terminal in your download directory and run
 
 ```sh
-folder="ZCL-1.6.0-Linux-$(uname -m)"
+folder="ZCL-1.6.1-Linux-$(uname -m)"
 sha256sum -c "$folder.tar.gz.sha256" &&
   tar -xzf "$folder.tar.gz" &&
   cd "$folder" &&
@@ -116,15 +116,17 @@ The catalog contains **40 calculators** and six links to dedicated workspaces. T
 
 Open **Model assistant → Add API key**. Choose a provider and model, configure an approved custom endpoint, or use a supported local model server. Select **Apply connection**. Choose the evidence, inspect the destination and the exact message, and confirm permission before selecting **Run analysis**. A hosted request sends the selected content to that provider.
 
-**Project memory** can hold agreed terminology, analytical choices and reporting preferences. Select each entry for the request that needs it. **Recent conversation** can supply up to five previous exchanges. Reopening a project restores saved entries with no memory selected. Keys, connection settings and temporary conversation history stay outside the project file. A response enters the findings notebook as a draft after an explicit action. [Connection and data handling guide](docs/Models-and-data.md)
+**Project memory** can hold agreed terminology, analytical choices and reporting preferences. Select each entry for the request that needs it. **Recent conversation** can supply up to five previous exchanges. Reopening a project restores saved entries with no memory selected. Memories derived from a response with supporting context require review after a source changes or a project is reopened. Keys, connection settings and temporary conversation history stay outside the project file. A response enters the findings notebook as a draft after an explicit action. [Connection and data handling guide](docs/Models-and-data.md)
 
 ## Verification and source
 
-The 1.6.0 source passes **253 Python tests**. Browser checks cover paired reports, project reopening, community outputs and changes to linked evidence. In the Canadian example, independent calculations check **304 table cells and 138 numerical values**. [Verification and replication instructions](validation/README.md)
+The 1.6.1 source passes **258 Python tests**. Browser checks cover paired reports, project reopening, community outputs and changes to linked evidence. In the Canadian example, independent calculations check **304 table cells and 138 numerical values**. [Verification and replication instructions](validation/linux/README.md)
 
-The [Linux source archive](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/archive/5a5927870cc1e83feafcd14099c28f0caf713e9e.zip) includes the shared research engine and browser interface, the native launcher and the [build instructions](platforms/linux/README.md#from-a-source-checkout). For an isolated source installation with Python 3.11, run `sh platforms/linux/start-source.sh` in the extracted directory. The [Linux verification record](validation/linux/README.md) covers both architectures and project exchange with Windows.
+A [cross-platform test](validation/linux/README.md) exercised two hosted models with synthetic study data in the Windows x64, Linux x86_64 and Linux aarch64 applications. All 24 requests met the expected checks for selected context, follow-up, clearing and reuse of an edited denominator.
 
-To run from the [Windows source archive](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.6.0/ZCL-1.6.0-Source.zip), use Python 3.11 on Windows and open PowerShell in the extracted directory.
+The [Linux source archive](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.6.1/ZCL-1.6.1-Source.zip) includes the shared research engine and browser interface, the native launcher and the [build instructions](platforms/linux/README.md#from-a-source-checkout). For an isolated source installation with Python 3.11, run `sh platforms/linux/start-source.sh` in the extracted directory. The [Linux verification record](validation/linux/README.md) covers both architectures and project exchange with Windows.
+
+To run from the [Windows source archive](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.6.1/ZCL-1.6.1-Source.zip), use Python 3.11 on Windows and open PowerShell in the extracted directory.
 
 ```powershell
 python -m venv build/venv
@@ -143,4 +145,4 @@ Zhang Chengmeng’s Laboratory is distributed under the [MIT License](LICENSE). 
 
 If you use Zhang Chengmeng’s Laboratory in research, we welcome a citation to the version you used. Citation is voluntary. [Citation metadata](CITATION.cff) is available for reference managers.
 
-> caoqianglab. (2026). *Zhang Chengmeng’s Laboratory* (Version 1.6.0) [Computer software]. GitHub. https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/tag/v1.6.0
+> caoqianglab. (2026). *Zhang Chengmeng’s Laboratory* (Version 1.6.1) [Computer software]. GitHub. https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/tag/v1.6.1
