@@ -71,7 +71,7 @@ function merge(s,items){
  const index=(map,k,r)=>{if(!map.has(k))map.set(k,new Set());map.get(k).add(r)};
  const add=r=>{ids(r).forEach(x=>index(strong,x,r));const k=weak(r);if(k)index(fallback,k,r)};
  const compatible=(x,r)=>x.every(id=>!ids(r).some(key=>key.split(':')[0]===id.split(':')[0]&&key!==id));
- const invalidate=r=>{if(s.notes?.length)P.invalidateSource(s,r.id)};
+ const invalidate=r=>{P.invalidateSource?.(s,r.id)};
  list(s).forEach(add);
  for(const item of items){
    const keys=ids(item),hits=new Set(keys.flatMap(k=>[...strong.get(k)||[]]));

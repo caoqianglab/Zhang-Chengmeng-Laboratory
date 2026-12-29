@@ -33,7 +33,13 @@ function invalidateDependents(notes,ids){
  }
 }
 function invalidateChildren(id){invalidateDependents(s.notes,[id])}
+// Session revisions also cover withdrawal followed by re-inclusion before
+// the next visit to Model assistant. Nothing from this map is serialized.
+const revisions=new WeakMap()
+function sourceRevision(study,id){return revisions.get(study)?.get(id)||0}
 function invalidateSource(study,id){
+ if(!revisions.has(study))revisions.set(study,new Map())
+ revisions.get(study).set(id,sourceRevision(study,id)+1)
  const notes=study.notes||[],direct=notes.filter(n=>n.refs?.includes(id))
  if(!direct.length)return
  for(const n of direct)n.reviewed=false
@@ -102,7 +108,7 @@ function validate(q){let object=x=>x&&typeof x==='object'&&!Array.isArray(x)
  if(!object(q)||!['id','created','title','area','question'].every(k=>typeof q[k]==='string')||!['library','notes','log'].every(k=>Array.isArray(q[k])&&q[k].every(object))||!['quant','design','voices','protocol'].every(k=>object(q[k])))throw Error('Invalid project structure.')
  for(let group of [q.library,q.notes])if(group.some(x=>typeof x.id!=='string'||!/^[A-Za-z0-9_.:-]+$/.test(x.id)||typeof x.title!=='string')||new Set(group.map(x=>x.id)).size!==group.length)throw Error('Invalid or repeated record identifiers.')
  for(let [o,keys] of [[q.voices,['codes','excerpts','bridges']],[q.design,['items','decisions']],[q.protocol,['versions']],[q,['searchHistory']]])for(let k of keys)if(o[k]!==undefined&&(!Array.isArray(o[k])||!o[k].every(object)))throw Error('Invalid collection.')
- if(q.memory!==undefined&&(!Array.isArray(q.memory)||q.memory.length>80||q.memory.some(m=>!object(m)||typeof m.id!=='string'||!m.id||!['Terminology','Methods','Writing','Context'].includes(m.kind)||typeof m.label!=='string'||!m.label.trim()||m.label.length>90||typeof m.body!=='string'||!m.body.trim()||m.body.length>3000)||new Set(q.memory.map(m=>m.id)).size!==q.memory.length))throw Error('Invalid project memories.')
+ if(q.memory!==undefined&&(!Array.isArray(q.memory)||q.memory.length>80||q.memory.some(m=>!object(m)||typeof m.id!=='string'||!m.id||!['Terminology','Methods','Writing','Context'].includes(m.kind)||typeof m.label!=='string'||!m.label.trim()||m.label.length>90||typeof m.body!=='string'||!m.body.trim()||m.body.length>3000||(m.linked!==undefined&&typeof m.linked!=='boolean'))||new Set(q.memory.map(m=>m.id)).size!==q.memory.length))throw Error('Invalid project memories.')
  if(q.guide!==undefined&&(!Array.isArray(q.guide)||!q.guide.every(x=>object(x)&&['topic','decision','why','when','id'].every(k=>typeof x[k]==='string'))))throw Error('Invalid research decisions.')
  for(const group of [q.voices.codes,q.voices.excerpts,q.voices.bridges,q.design.decisions,q.design.items])if(group&&(group.some(x=>typeof x.id!=='string'||!x.id)||new Set(group.map(x=>x.id)).size!==group.length))throw Error('Invalid or duplicate item identifiers.')
  const strings=(obj,keys)=>keys.every(k=>obj[k]===undefined||typeof obj[k]==='string')
@@ -152,5 +158,5 @@ function init(){
  window.addEventListener('hashchange',()=>{if(el('dialog').open)el('dialog').close();refresh();window.scrollTo(0,0);el('main').focus({preventScroll:true})})
  status();setInterval(status,60000);refresh()
 }
-return {invalidateChildren,invalidateSource,register:(id,fn)=>pages[id]=fn,el,icon,esc,uid,api,file64,download,parse,csv,save,toast,show,go,pin,refresh,state:()=>s,project,saveAs,init,system:()=>system,onChange:fn=>onchange=fn,info}
+return {invalidateChildren,invalidateSource,sourceRevision,register:(id,fn)=>pages[id]=fn,el,icon,esc,uid,api,file64,download,parse,csv,save,toast,show,go,pin,refresh,state:()=>s,project,saveAs,init,system:()=>system,onChange:fn=>onchange=fn,info}
 })()

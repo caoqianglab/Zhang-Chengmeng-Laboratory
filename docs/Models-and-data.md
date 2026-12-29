@@ -43,6 +43,12 @@ A follow-up retains the source and memory versions used in prior turns. Editing 
 
 The preview includes all selected context. Prompt and run-record downloads can therefore contain memory content. Review these files before release. Adding a response as a draft finding is a separate decision. Reports use the findings selected for release.
 
+### Reusing an answer as memory
+
+When an answer depends on evidence, another memory or a prior turn, the workspace follows those links during the session. Withdrawing a source or changing an extraction deselects dependent entries and removes affected turns from the next request. Restoring the previous wording or inclusion decision does not restore an earlier approval. The stored memory text remains available for review.
+
+A project file records which saved answers require review without duplicating the underlying evidence packet. After reopening, use **Edit** to check the text against the current evidence, revise it as needed and explicitly approve it as an independent memory before selecting it. A partial or interrupted response cannot enter recent conversation or become a draft finding. Review the destination and authorize a new request to retry.
+
 ## Review before sending
 
 Select a task or write your own. A standalone request needs no attached source. Alternatively select individual records, reviewed notes or statistical results. Check the exact message, the system instructions and destination. A checked box is required for every request. Editing a selection, request, credential or model clears the approval. The assistant makes no model request simply because the page was opened.
@@ -55,7 +61,7 @@ Select a task or write your own. A standalone request needs no attached source. 
 
 ## Storage boundaries
 
-The Windows executable starts a local, single-user service and opens the browser. It accepts application requests on the loopback interface with a session token and origin check. Closing an individual tab does not save data. The process exits after approximately 30 minutes without a heartbeat or on explicit shutdown. Browser downloads follow the user's download settings. The host does not maintain a server-side project database.
+The Windows or Linux application starts a local, single-user service and opens the browser. It accepts application requests on the loopback interface with a session token and origin check. Closing an individual tab does not save data. The process exits after approximately 30 minutes without a heartbeat or on explicit shutdown. Browser downloads follow the user's download settings. The host does not maintain a server-side project database.
 
 **Save project** includes research notes, selected analyses and their settings, bibliographic records, retained full-text segments, coding material protocol versions and saved project memories. Statistical source files remain in the active session. The response audit does not retain its raw table on navigation. Project downloads default to passphrase protection using Web Crypto, a random 16-byte salt, PBKDF2-HMAC-SHA-256 with 600,000 iterations and AES-256-GCM with a random 12-byte nonce. Store the passphrase separately. Keep versioned backups. A plaintext project is available only by deselecting the protection option.
 

@@ -7,7 +7,7 @@ from urllib.error import HTTPError,URLError
 from urllib import request
 WEB=Path(__file__).resolve().parent/'web'
 TOKEN=secrets.token_urlsafe(32)
-VERSION='1.6.0'
+VERSION='1.6.1'
 LIMIT=48*1024**2
 import gateway
 ENDPOINTS=gateway.ENDPOINTS
@@ -15,6 +15,7 @@ SYSTEM=("You are a research methods assistant for transgender and gender-diverse
 class NoRedirect(request.HTTPRedirectHandler):
     def redirect_request(self,*args):return None
 def model(data):
+    from http.client import HTTPException
     url,local,headers,body,wire,path,key=gateway.prepare(data,SYSTEM)
     try:
         handlers=[NoRedirect()]
@@ -22,13 +23,18 @@ def model(data):
         with request.build_opener(*handlers).open(request.Request(url,json.dumps(body,allow_nan=False).encode(),headers),timeout=150) as res:
             raw=res.read(4000001)
             if len(raw)>4000000:raise ValueError()
+            # A bounded HTTPResponse.read can return early on a closed
+            # connection without raising IncompleteRead.
+            remaining=getattr(res,'length',None)
+            if isinstance(remaining,int) and remaining>0:raise HTTPException()
             obj=json.loads(raw)
         return gateway.parse(obj,wire,path,data['model'].strip(),key)
     except HTTPError as exc:
         hint={401:'Check the API key.',403:'Check model permissions.',402:'Check the provider balance.',404:'Check the model name and endpoint.',429:'Rate limit or quota reached.'}.get(exc.code,'Check your model and request settings.')
         raise ValueError(f'Provider returned HTTP {exc.code}. '+hint)
-    except (TimeoutError,URLError,OSError):raise ValueError('Model unavailable. Check the connection, running local server and model name.')
-    except (ValueError,TypeError,KeyError,IndexError,AttributeError,RecursionError,OverflowError):raise ValueError('No usable response. Check the selected format, response path and model ID.')
+    except HTTPException:raise ValueError('The model connection was interrupted. Check the connection and try again.') from None
+    except (TimeoutError,URLError,OSError):raise ValueError('Model unavailable. Check the connection, running local server and model name.') from None
+    except (ValueError,TypeError,KeyError,IndexError,AttributeError,RecursionError,OverflowError):raise ValueError('No usable response. Check the selected format, response path and model ID.') from None
 def route(path,data):
     if path=='model':return model(data)
     category,_,action=path.partition('/')
@@ -53,7 +59,8 @@ def route(path,data):
     raise ValueError('Unknown action.')
 class Host(ThreadingHTTPServer):
     daemon_threads=True
-    allow_reuse_address=False
+    allow_reuse_address=sys.platform.startswith('linux')
+    request_queue_size=64
     def __init__(self,port=0):
         super().__init__(('127.0.0.1',port),Handler)
         self.url='http://127.0.0.1:'+str(self.server_port)

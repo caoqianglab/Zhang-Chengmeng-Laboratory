@@ -20,9 +20,9 @@ P.register('assistant',(root,s)=>{
  let u=draft.get(s)??{provider:'ollama',model:'',task:0,ids:[],instruction:tasks[0][1],answer:''};draft.set(s,u)
  const records=s.library.filter(x=>x.status==='included')
  const same=(a,b)=>a.id===b.id&&a.body===b.body&&a.label===b.label&&a.revision===b.revision&&JSON.stringify(a.refs)===JSON.stringify(b.refs)
- let sources=[...records.map((r,j)=>({id:'reference:'+r.id,refs:[r.id],key:'R'+(j+1),label:r.title,body:[r.title,r.year,r.doi,r.design,r.context,r.population,r.outcome,r.finding,r.appraisal].filter(Boolean).join('\n')})),
+ let sources=[...records.map((r,j)=>({id:'reference:'+r.id,revision:P.sourceRevision(s,r.id),refs:[r.id],key:'R'+(j+1),label:r.title,body:[r.title,r.year,r.doi,r.design,r.context,r.population,r.outcome,r.finding,r.appraisal].filter(Boolean).join('\n')})),
  ...['data','synthesis'].filter(k=>s.quant[k]).map(k=>({id:'output:'+k,revision:s.quant[k].run,key:k==='data'?'D1':'M1',label:s.quant[k].title,body:[s.quant[k].summary,s.quant[k].methods,s.quant[k].table.slice(0,41).map(v=>v.join(' | ')).join('\n')].join('\n')})),
- ...s.notes.filter(n=>n.reviewed&&(!n.refs||n.refs.every(id=>records.some(r=>r.id===id)))).map((n,j)=>({id:'note:'+n.id,parent:n.id,revision:n.updated,refs:[...(n.refs||[])],key:'N'+(j+1),label:n.title,body:n.title+'\n'+n.body+'\n'+(n.context||'')}))]
+ ...s.notes.filter(n=>n.reviewed&&(!n.refs||n.refs.every(id=>records.some(r=>r.id===id)))).map((n,j)=>({id:'note:'+n.id,parent:n.id,revision:JSON.stringify([n.updated,...(n.refs||[]).map(id=>P.sourceRevision(s,id))]),refs:[...(n.refs||[])],key:'N'+(j+1),label:n.title,body:n.title+'\n'+n.body+'\n'+(n.context||'')}))]
  const oldPicks=new Map((u.picks||[]).map(x=>[x.id,x]))
  const bySource=new Map(sources.map(x=>[x.id,x]))
  const attached=x=>oldPicks.has(x.id)&&same(x,oldPicks.get(x.id))
@@ -31,7 +31,15 @@ P.register('assistant',(root,s)=>{
  // included turn, even if the user detaches its original sources.
  const invalid=context=>context && (context.evidence.some(changed)||context.memories.some(m=>
   !(s.memory||[]).some(n=>n.id===m.id&&n.label===m.label&&n.kind===m.kind&&n.body===m.body)))
+ // Derived memories retain support in this session. Only a review flag
+ // travels with the project, without duplicating the source text.
+ u.origins??=new Map()
  function prune(){
+  const current=new Map((s.memory||[]).map(m=>[m.id,m]))
+  for(const [id,origin] of u.origins){
+   if(!current.get(id)?.linked||invalid(origin))u.origins.delete(id)
+  }
+  u.chosen=(u.chosen||[]).filter(id=>current.has(id)&&(!current.get(id).linked||u.origins.has(id)))
   const turns=u.recent||[]
   u.recent=turns.filter(t=>!invalid(t.context))
   if(u.recent.length!==turns.length)u.depth=0
@@ -40,8 +48,10 @@ P.register('assistant',(root,s)=>{
  function snapshot(refs){
   const past=u.depth?u.recent.slice(-u.depth):[]
   const unique=items=>[...new Map(items.map(x=>[x.id,x])).values()]
-  return {evidence:unique([...refs,...past.flatMap(t=>t.context.evidence)]),
-   memories:unique([...(s.memory||[]).filter(m=>u.chosen.includes(m.id)).map(m=>({...m})),...past.flatMap(t=>t.context.memories)])}
+  const selected=(s.memory||[]).filter(m=>u.chosen.includes(m.id))
+  const support=[...past.map(t=>t.context),...selected.map(m=>u.origins.get(m.id)).filter(Boolean)]
+  return {evidence:unique([...refs,...support.flatMap(c=>c.evidence)]),
+   memories:unique([...selected.map(m=>({...m})),...support.flatMap(c=>c.memories)])}
  }
  prune()
  root.innerHTML=`<div class="stack"><section class="lab-connect"><div><span class="kicker">Model connection</span><div class="row"><strong id="aiProviderTitle"></strong><span id="aiSecretState" class="pill"></span></div></div><div class="row"><button id="aiSetup">${i('settings-2')} Connection settings</button><button id="aiConnect" class="primary">${i('key-round')} <span>Add API key</span></button></div></section>
@@ -88,7 +98,7 @@ P.register('assistant',(root,s)=>{
  el('aiPin').disabled=stale||u.incomplete||!!u.busy
  el('aiPin').onclick=()=>P.pin({title:u.label,parents:evidence.map(x=>x.parent).filter(Boolean),refs:[...new Set(evidence.flatMap(r=>r.refs||[]))],body:[u.answer,u.refs.map(x=>'['+x.key+'] '+x.label).join('\n')].filter(Boolean).join('\n\n'),source:u.retModel+' · '+u.stamp})
  el('aiRemember').disabled=stale||u.incomplete||!!u.busy
- el('aiRemember').onclick=()=>memory.edit(null,u.answer)
+ el('aiRemember').onclick=()=>memory.edit(null,u.answer,u.context)
  el('aiRecord').onclick=()=>download('Model-run.json',JSON.stringify({provider:u.retVendor,model:u.retModel,when:u.stamp,request:u.request,response:u.answer,tokens:u.tokens,unknownIDs:bad,incomplete:u.incomplete,stale},null,2),'application/json')
  }
  el('aiTask').onchange=x=>{u.task=+x.target.value;el('aiInstruction').value=tasks[u.task][1];update()}

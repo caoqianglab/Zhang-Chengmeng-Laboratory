@@ -50,6 +50,8 @@ P.connection=(u,update)=>{
    <p role="alert" id="cxError"></p>
    <div class="row"><button type="button" data-cancel>Cancel</button><button class="primary" id="cxApply">Apply connection</button></div></form>`)
   const field=id=>el('cx'+id),val=id=>field(id).value.trim()
+  const keyInput=field('Key')
+  d.addEventListener('close',()=>{keyInput.value=''},{once:true})
   const target=()=>val('Provider')==='custom'?val('Url'):vendors[val('Provider')][2]
   function sync(reset=false){
    const v=val('Provider'),remote=v==='custom',auth=val('Auth')
@@ -99,12 +101,14 @@ P.memoryPanel=(s,u,update,review)=>{
  u.recent??=[];u.chosen??=[];u.depth??=0
  const root=el('aiMemory')
  const reset=()=>{review();draw();update()}
- function edit(item=null,seed=''){
+ const blocked=m=>m?.linked&&!u.origins.has(m.id)
+ function edit(item=null,seed='',origin=null){
   const d=P.show(`<form class="stack" id="memForm"><h2>${item?'Edit memory':'New project memory'}</h2>
     <label class="field">Category<select name="kind">${opts({Terminology:'Terminology',Methods:'Methods',Writing:'Writing preference',Context:'Study context'},item?.kind||'Context')}</select></label>
     <label class="field">Name<input name="label" maxlength="90" required value="${e(item?.label||'')}" placeholder="Short name for this choice"></label>
     <label class="field">What should the assistant remember?<textarea name="body" rows="6" maxlength="3000" required placeholder="Describe the terminology, assumptions or reporting conventions to use.">${e(item?.body||seed.slice(0,3000))}</textarea></label>
     <p class="small muted">${seed.length>3000?'Only the first 3,000 characters are shown. ':''}Review for sensitive details and remove names and identifiers. Saved memories travel with this project. Select each memory before use.</p>
+    ${blocked(item)?'<label><input type="checkbox" id="memReviewed" required> I reviewed the text against current evidence and approve it as a new, independent memory.</label>':''}
     <p id="memError" role="alert"></p><div class="row"><button type="button" data-cancel>Cancel</button><button class="primary">Save memory</button></div></form>`)
   el('memForm').onsubmit=ev=>{
    ev.preventDefault()
@@ -113,8 +117,20 @@ P.memoryPanel=(s,u,update,review)=>{
    const text=fields.label+'\n'+fields.body,key=el('aiKey').value.trim()
    if(!fields.label||!fields.body||sensitive(text)||key.length>=8&&text.includes(key)){el('memError').textContent='Use a name and text without credentials or email addresses.';return}
    if(!item&&all().length>=80){el('memError').textContent='Review or remove a memory before adding another. Maximum 80 per project.';return}
-   if(item){Object.assign(item,fields);u.chosen=u.chosen.filter(x=>x!==item.id)}
-   else (s.memory??=[]).push({...fields,id:P.uid()})
+   if(item){
+    if(blocked(item)){
+     if(!el('memReviewed')?.checked)return
+     delete item.linked
+    }
+    Object.assign(item,fields);u.chosen=u.chosen.filter(x=>x!==item.id)
+   }else{
+    const m={...fields,id:P.uid()}
+    if(origin&&(origin.evidence.length||origin.memories.length)){
+     m.linked=true
+     u.origins.set(m.id,origin)
+    }
+    ;(s.memory??=[]).push(m)
+   }
    P.save(item?'Revised a project memory':'Added a project memory')
    d.close();reset()
   }
@@ -122,7 +138,7 @@ P.memoryPanel=(s,u,update,review)=>{
  function draw(){
   root.innerHTML=`<div class="between"><h3>Project memory</h3><button id="memAdd">${i('plus')} Add memory</button></div>
    <p class="small muted">Choose saved preferences for this request. The preview shows exactly what will be sent.</p>
-   ${all().map((m,j)=>`<div class="lab-memo"><label><input type="checkbox" data-memory="${j}" ${u.chosen.includes(m.id)?'checked':''}><strong>${e(m.label)}</strong></label><span class="pill">${e(m.kind)}</span><div class="row"><button class="ghost" data-medit="${j}">Edit</button><button class="ghost" data-mdelete="${j}">Remove</button></div><p>${e(m.body)}</p></div>`).join('')}
+   ${all().map((m,j)=>`<div class="lab-memo"><label><input type="checkbox" data-memory="${j}" ${blocked(m)?'disabled':u.chosen.includes(m.id)?'checked':''}><strong>${e(m.label)}</strong></label><span class="pill">${e(m.kind)}</span><div class="row"><button class="ghost" data-medit="${j}">Edit</button><button class="ghost" data-mdelete="${j}">Remove</button></div><p>${e(m.body)}</p>${blocked(m)?'<p class="callout pw-note">Review required. The supporting context changed or the project was reopened. Choose Edit to review this memory before reuse.</p>':''}</div>`).join('')}
    <div class="between"><h4>Recent conversation</h4><span class="pill pink">This session · ${u.recent.length}</span></div>
    <select id="memDepth" aria-label="Use previous turns">${opts({'0':'Do not include previous turns','1':'Include last turn','3':'Include up to 3 turns','5':'Include up to 5 turns'},String(u.depth))}</select>
    ${u.recent.length?`<details><summary>Inspect previous turns</summary>${u.recent.slice().reverse().map(t=>'<div class="lab-turn"><b>'+e(t.model)+'</b><pre>'+e(t.question)+'\n\n'+e(t.answer)+'</pre></div>').join('')}</details>`:''}
@@ -144,7 +160,7 @@ P.memoryPanel=(s,u,update,review)=>{
   }
  }
  const context=()=>{
-  const blocks=all().filter(m=>u.chosen.includes(m.id)).map(m=>m.kind+' · '+m.label+'\n'+m.body)
+  const blocks=all().filter(m=>!blocked(m)&&u.chosen.includes(m.id)).map(m=>m.kind+' · '+m.label+'\n'+m.body)
   const prev=u.depth?u.recent.slice(-u.depth).map(t=>'Earlier request\n'+t.question+'\nEarlier response\n'+t.answer):[]
   return [blocks.length?'Project memory · context only\n'+blocks.join('\n\n'):'',prev.length?'Earlier conversation · context only. Source labels here belong to earlier requests.\n'+prev.join('\n\n'):''].filter(Boolean).join('\n\n')
  }

@@ -100,37 +100,63 @@ def prepare(d,system):
 
 def parse(obj,wire,path,model,key):
     def blocks(items):
-        return '\n'.join(v['text'] for v in items if isinstance(v,dict) and not v.get('thought') and v.get('type') in ('text','output_text',None) and isinstance(v.get('text'),str))
-    usage=obj.get('usage') or obj.get('usageMetadata') or {}
+        if not isinstance(items,list):raise ValueError()
+        visible=[]
+        for item in items:
+            if not isinstance(item,dict):raise ValueError()
+            if item.get('thought') or item.get('type') not in ('text','output_text',None):continue
+            if 'text' not in item and 'type' not in item:continue
+            if not isinstance(item.get('text'),str):raise ValueError()
+            visible.append(item['text'])
+        return '\n'.join(visible)
+    # Some compatible servers omit the reason. An explicit pending, failed
+    # or unknown result must never become a completed conversation turn.
+    def unfinished(row,field,complete):
+        if field not in row:return False
+        value=row[field]
+        return not isinstance(value,str) or value.strip().lower() not in complete
+    if not isinstance(obj,dict) and not (wire=='json' and isinstance(obj,list)):raise ValueError()
+    envelope=obj if isinstance(obj,dict) else {}
+    if envelope.get('error'):raise ValueError()
+    usage=envelope.get('usage') or envelope.get('usageMetadata') or {}
     if not isinstance(usage,dict):usage={}
     count=usage.get('total_tokens',usage.get('totalTokenCount'))
-    if all(type(usage.get(x)) is int for x in ('input_tokens','output_tokens')):count=usage['input_tokens']+usage['output_tokens']
+    if all(type(usage.get(x)) is int and usage[x]>=0 for x in ('input_tokens','output_tokens')):count=usage['input_tokens']+usage['output_tokens']
     incomplete=False
     if wire=='ollama':
         text=obj['message']['content']
-        incomplete=obj.get('done') is False or obj.get('done_reason') in ('length','max_tokens')
+        incomplete=obj.get('done',True) is not True or unfinished(obj,'done_reason',('stop',))
     elif wire=='gemini':
         candidate=obj['candidates'][0]
         text=blocks(candidate['content']['parts'])
-        incomplete=candidate.get('finishReason') not in (None,'STOP')
+        incomplete=unfinished(candidate,'finishReason',('stop',))
     elif wire=='anthropic':
         text=blocks(obj['content'])
-        incomplete=obj.get('stop_reason') not in (None,'end_turn','stop_sequence')
+        incomplete=unfinished(obj,'stop_reason',('end_turn','stop_sequence'))
     elif wire=='responses':
         messages=[row for row in obj['output'] if row.get('type')=='message']
         text='\n'.join(blocks(row.get('content',[])) for row in messages)
-        incomplete=any(row.get('status') not in (None,'completed') for row in [obj,*messages])
+        incomplete=bool(obj.get('incomplete_details')) or any(unfinished(row,'status',('completed',)) for row in [obj,*messages])
     elif wire=='json':
         text=obj
-        for part in path.split('.'):text=text[int(part)] if isinstance(text,list) else text[part]
+        for part in path.split('.'):
+            if isinstance(text,list) and part.isdecimal():text=text[int(part)]
+            elif isinstance(text,dict):text=text[part]
+            else:raise ValueError()
+        incomplete=envelope.get('incomplete') is True or envelope.get('status') in ('incomplete','failed','cancelled','error')
     else:
-        text=obj['choices'][0]['message']['content']
-        incomplete=obj['choices'][0].get('finish_reason') in ('length','max_tokens','content_filter','insufficient_system_resource','tool_calls','function_call')
+        choice=obj['choices'][0]
+        text=choice['message']['content']
+        incomplete=unfinished(choice,'finish_reason',('stop','end_turn','stop_sequence','completed','eos','eos_token'))
+        if choice['message'].get('tool_calls') or choice['message'].get('function_call'):incomplete=True
         if isinstance(text,list):text=blocks(text)
     if not isinstance(text,str) or not text.strip():raise ValueError()
-    name=obj.get('model') or obj.get('modelVersion')
+    name=envelope.get('model') or envelope.get('modelVersion')
     if not isinstance(name,str) or not name.strip():name=model
     if key and (key in text or key in name):raise ValueError()
+    # Reject unpaired Unicode surrogates before returning a UTF-8 response.
+    text.encode('utf-8')
+    name.encode('utf-8')
     result=dict(answer=text.strip(),model=name,usage=count if type(count) is int and count>=0 else None)
     if incomplete:result['incomplete']=True
     return result

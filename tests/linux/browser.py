@@ -26,7 +26,7 @@ from smoke import ROOT, check, serve, test_bundle
 SUITES = (
     "workflow", "paired", "demand", "toolkit", "model-memory", "memory-121",
     "provenance-121", "review-state", "guide", "voices.spec", "analytics-patch",
-    "return-report", "session-patch",
+    "return-report", "session-patch", "memory-withdrawal",
 )
 
 
@@ -47,6 +47,7 @@ def verify_exports(output):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archive", type=Path, help="Built Linux .tar.gz")
+    parser.add_argument("--windows-exe", type=Path, help="Locally built Windows executable")
     parser.add_argument("--channel", choices=("chromium", "chrome"), default="chromium")
     args = parser.parse_args()
     node = shutil.which("node")
@@ -71,7 +72,9 @@ def main():
         env.update(CHANNEL=args.channel, VOICES_BROWSER=args.channel,
                    TEST_OUTPUT=str(output), XDG_DATA_HOME=str(folder / "user data"),
                    http_proxy=proxy, https_proxy=proxy, no_proxy="127.0.0.1,localhost")
-        if args.archive:
+        if args.windows_exe:
+            command = [str(args.windows_exe.resolve(strict=True))]
+        elif args.archive:
             command = test_bundle(args.archive.resolve(), folder, env)
         else:
             command = [sys.executable, "-I", "-B", str(ROOT / "platforms/linux/host.py")]

@@ -5,9 +5,9 @@ title: "Zhang Chengmeng’s Laboratory"
 authors:
   - name: "caoqianglab"
     website: "https://github.com/caoqianglab"
-version: "1.6.0"
-date-released: "2026-12-28"
+version: "1.6.1"
+date-released: "2026-12-30"
 license: MIT
 repository-code: "https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory"
-url: "https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/tag/v1.6.0"
+url: "https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/tag/v1.6.1"
 abstract: "A workbench for participatory transgender health research that links source tables, denominators, statistical analysis and reporting."

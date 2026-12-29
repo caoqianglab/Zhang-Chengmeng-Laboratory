@@ -1,6 +1,7 @@
 """No external traffic. The application only sees synthetic fixtures."""
 import unittest
 import json,io
+from http.client import BadStatusLine, IncompleteRead
 from unittest.mock import patch
 import main
 import gateway
@@ -36,6 +37,59 @@ class AdapterTest(unittest.TestCase):
     def test_custom(self):
         r,q,p=self.call({'data':[{'answer':'Answer'}]},wire='json',auth='header',header='X-Access',template='{"modelName":"{model}","parts":["{system}","{message}"]}',responsePath='data.0.answer')
         self.assertEqual((r['answer'],p['parts'][1],q.get_header('X-access')),('Answer',self.base['message'],self.base['key']))
+    def test_custom_root_list(self):
+        config=dict(wire='json',template='{"parts":["{system}","{message}"]}',responsePath='0.items.0.text')
+        result,_,_=self.call([{'items':[{'text':'Consistent α'}]}],**config)
+        self.assertEqual(result,dict(answer='Consistent α',model='lab-1',usage=None))
+        for rows in ([],[{}],[{'items':[]}],[{'items':[{'text':self.base['key']}]}]):
+            with self.subTest(rows=rows),self.assertRaisesRegex(ValueError,'No usable response'):
+                self.call(rows,**config)
+    def test_deepseek_only_complete_answers_enter_history(self):
+        for reason in ('length','error','cancelled','insufficient_system_resource','unknown',None,''):
+            with self.subTest(reason=reason):
+                choice=dict(finish_reason=reason,message=dict(content='Draft',reasoning_content='hidden'))
+                r,_,_=self.call({'choices':[choice]},provider='deepseek')
+                self.assertEqual(r,dict(model='lab-1',answer='Draft',incomplete=True,usage=None))
+        complete={'choices':[dict(finish_reason='stop',message=dict(content='Final',reasoning_content='hidden'))]}
+        r,_,_=self.call(complete,provider='deepseek')
+        self.assertEqual(r,dict(model='lab-1',answer='Final',usage=None))
+    def test_nonfinal_provider_markers(self):
+        cases=[
+            ('ollama',dict(done_reason='error',message=dict(content='Draft'))),
+            ('openai',dict(choices=[dict(message=dict(content='Draft',tool_calls=[{}]))])),
+            ('responses',dict(output=[dict(type='message',content=[dict(text='Draft')])],
+                              incomplete_details=dict(reason='max_output_tokens'))),
+            ('gemini',dict(candidates=[dict(finishReason=None,content=dict(parts=[dict(text='Draft')]))])),
+            ('anthropic',dict(stop_reason=None,content=[dict(text='Draft')]))]
+        for provider,body in cases:
+            with self.subTest(provider=provider):
+                result,_,_=self.call(body,provider=provider)
+                self.assertTrue(result['incomplete'])
+        result,_,_=self.call(dict(status='incomplete',answer='Draft'),wire='json',
+                             template='{"parts":["{system}","{message}"]}',responsePath='answer')
+        self.assertTrue(result['incomplete'])
+    def test_malformed_provider_content(self):
+        answer=dict(choices=[dict(message=dict(content='Valid'))])
+        for body in (None,[],{**answer,'error':{'message':'private diagnostics'}},
+                     {**answer,'model':'\ud800'},dict(choices=[dict(message=dict(content='\ud800'))]),
+                     dict(choices=[dict(message=dict(content=[{'text':'First'},{'type':'text','text':None}]))]),
+                     dict(choices=[dict(message=dict(content=[{'text':'First'},None]))])):
+            with self.subTest(body=body),self.assertRaisesRegex(ValueError,'No usable response'):
+                self.call(body,provider='deepseek')
+    def test_interrupted_transport(self):
+        for failure in (IncompleteRead(b'private diagnostics'),BadStatusLine('private diagnostics')):
+            with self.subTest(failure=type(failure).__name__),patch('main.request.build_opener') as op:
+                op.return_value.open.side_effect=failure
+                with self.assertRaisesRegex(ValueError,'connection was interrupted') as raised:
+                    main.model(self.base)
+                self.assertNotIn('private diagnostics',str(raised.exception))
+                self.assertEqual(op.return_value.open.call_count,1)
+        with patch('main.request.build_opener') as op:
+            body=io.BytesIO(b'{"choices":[{"message":{"content":"Draft"}}]}')
+            body.length=10
+            op.return_value.open.return_value=body
+            with self.assertRaisesRegex(ValueError,'connection was interrupted'):
+                main.model(self.base)
     def test_loopback_without_auth(self):
         r,q,p=self.call({'choices':[{'message':{'content':[{'type':'text','text':'Ready'}]}}]},endpoint='http://127.0.0.1:19861/v1/chat/completions',auth='none')
         self.assertIsNone(q.get_header('Authorization'))
