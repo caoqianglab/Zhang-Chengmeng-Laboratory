@@ -57,6 +57,7 @@ def stage(root, scratch):
         "--name", "zcl-host", "--console", "--distpath", str(scratch / "dist"),
         "--specpath", str(scratch), "--workpath", str(scratch / "work"),
         "--paths", str(ROOT / "app"), "--add-data", f"{ROOT / 'app/web'}:web",
+        "--collect-all", "docx", "--copy-metadata", "python-docx",
         "--copy-metadata", "scipy", "--copy-metadata", "numpy",
         *[arg for mod in EXCLUDE for arg in ("--exclude-module", mod)],
         str(HERE / "host.py"),

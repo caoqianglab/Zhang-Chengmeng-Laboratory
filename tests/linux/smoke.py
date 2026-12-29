@@ -62,7 +62,7 @@ def serve(command, folder, env):
         port = sock.getsockname()[1]
     url = f"http://127.0.0.1:{port}"
     process = subprocess.Popen(
-        [*command, "--no-browser", "--port", str(port)], cwd=folder, env=env)
+        [*command, "--no-browser", "--port", str(port), *(["--dev"] if os.environ.get("ZCL_TEST_TRACE") == "1" else [])], cwd=folder, env=env)
     try:
         deadline = time.monotonic() + 60
         while process.poll() is None:

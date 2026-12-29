@@ -1,0 +1,1653 @@
+{
+  "source": "Windows x64",
+  "version": "1.6.0",
+  "sha256": "06a68b14ffc5494b30a342094f66deff1777cc00deb76b430a2dc5f010c8c0f0",
+  "results": {
+    "meta_regression": {
+      "title": "Random-effects meta-regression",
+      "method": "10 studies. REML residual τ² = 0. Moderator mean = 4.5. Modified Knapp–Hartung factor = 1, t with 8 df. Residual Q at τ² = 0 is 0.60606 (p = 0.99972).",
+      "table": [
+        [
+          "Term",
+          "Estimate",
+          "SE",
+          "Lower 95%",
+          "Upper 95%",
+          "Two-sided p"
+        ],
+        [
+          "Effect at mean moderator",
+          "0.5",
+          "0.063246",
+          "0.35416",
+          "0.64584",
+          "4.7555e-05"
+        ],
+        [
+          "Moderator slope",
+          "0.10303",
+          "0.022019",
+          "0.052254",
+          "0.15381",
+          "0.0015837"
+        ]
+      ],
+      "note": "Each row represents one independent study on a common effect scale. The slope describes a one-unit contrast across studies. Study-level associations cannot identify individual effects. Check influential studies and overlapping samples.",
+      "metrics": {
+        "tau2": 0.0,
+        "df": 8,
+        "inflation": 1.0,
+        "slope": 0.10303030303030301,
+        "q": 0.6060606060606054
+      }
+    },
+    "prediction_interval": {
+      "title": "Prediction intervals for ratios",
+      "method": "Pooled natural log ratios and standard errors transformed back to ratios. The mean uses t with k − 1 df. The predicted true effect uses t with k − 2 df and √(SE² + τ²).",
+      "table": [
+        [
+          "Scenario",
+          "Studies",
+          "τ",
+          "Ratio",
+          "Mean low",
+          "Mean high",
+          "PI low",
+          "PI high"
+        ],
+        [
+          1,
+          12,
+          "0.15",
+          "1.2214",
+          "0.9801",
+          "1.5221",
+          "0.81735",
+          "1.8252"
+        ]
+      ],
+      "note": "Both intervals are 95%. Enter τ as a log-scale standard deviation. The prediction interval concerns a comparable new setting. It excludes the sampling error of a new estimate. With few studies, treat the interval as a sensitivity calculation."
+    },
+    "paired_tost": {
+      "title": "Paired equivalence test",
+      "method": "30 complete pairs. SD of change = 1.5492. Limits ±1. Equivalence supported by two one-sided t tests at α = 0.05.",
+      "table": [
+        [
+          "Contrast",
+          "Change",
+          "SE",
+          "Lower 90%",
+          "Upper 90%",
+          "Lower test p",
+          "Upper test p"
+        ],
+        [
+          "After − before",
+          "0.2",
+          "0.28284",
+          "-0.28059",
+          "0.68059",
+          "0.00010314",
+          "0.0041985"
+        ]
+      ],
+      "note": "Use means, sample SDs and correlation from the same people. Prespecify the acceptable change in original units. Both one-sided tests must pass. Inspect the distribution of paired differences before relying on the t approximation."
+    },
+    "reliability_icc": {
+      "title": "Two-way intraclass correlation",
+      "method": "10 targets rated by the same 2 raters. A denotes absolute agreement and C consistency. 1 denotes a single rating and k the mean across raters. Intervals use 2,000 whole-row bootstrap draws.",
+      "table": [
+        [
+          "Form",
+          "ICC",
+          "Lower 95%",
+          "Upper 95%",
+          "Valid draws"
+        ],
+        [
+          "ICC(A,1)",
+          "1",
+          "1",
+          "1",
+          2000
+        ],
+        [
+          "ICC(C,1)",
+          "1",
+          "1",
+          "1",
+          2000
+        ],
+        [
+          "ICC(A,k)",
+          "1",
+          "1",
+          "1",
+          2000
+        ],
+        [
+          "ICC(C,k)",
+          "1",
+          "1",
+          "1",
+          2000
+        ]
+      ],
+      "note": "Rater columns stay fixed during resampling. Report the intended rater population and whether decisions use one rating or their mean. Negative estimates are retained. A dash indicates an undefined estimate or fewer than 1,800 valid draws."
+    },
+    "auc": {
+      "title": "ROC discrimination",
+      "method": "5 events and 5 non-events. Higher scores indicate the event. Pairwise ranking gives half credit for ties. DeLong variance with a normal interval clipped to [0, 1].",
+      "table": [
+        [
+          "Measure",
+          "Estimate",
+          "SE",
+          "Lower 95%",
+          "Upper 95%"
+        ],
+        [
+          "AUC",
+          "0.84",
+          "0.13115",
+          "0.58295",
+          "1"
+        ],
+        [
+          "TPR at FPR ≤ 0%",
+          "0.6",
+          "—",
+          "—",
+          "—"
+        ],
+        [
+          "TPR at FPR ≤ 5%",
+          "0.6",
+          "—",
+          "—",
+          "—"
+        ],
+        [
+          "TPR at FPR ≤ 10%",
+          "0.6",
+          "—",
+          "—",
+          "—"
+        ],
+        [
+          "TPR at FPR ≤ 20%",
+          "0.6",
+          "—",
+          "—",
+          "—"
+        ],
+        [
+          "TPR at FPR ≤ 50%",
+          "0.8",
+          "—",
+          "—",
+          "—"
+        ],
+        [
+          "TPR at FPR ≤ 100%",
+          "1",
+          "—",
+          "—",
+          "—"
+        ]
+      ],
+      "note": "Each ROC row gives the largest observed true-positive rate under the false-positive rate cap, without splitting ties. ROC points are descriptive. A zero estimated variance leaves the interval undefined. Use independent observations and held-out scores. Do not predict personal identities or infer clinical decisions from this summary."
+    },
+    "clustered": {
+      "title": "Cluster-adjusted event proportion",
+      "method": "Ratio of total events to total people. The cluster sandwich variance uses a G/(G − 1) correction. The 95% limits use a logit transformation and Student t with G − 1 degrees of freedom.",
+      "table": [
+        [
+          "Clusters",
+          "Total",
+          "Events",
+          "Proportion",
+          "Robust SE",
+          "95% low",
+          "95% high",
+          "Design effect"
+        ],
+        [
+          5,
+          100,
+          40,
+          "0.4",
+          "0.061237",
+          "0.24715",
+          "0.57517",
+          "1.5625"
+        ]
+      ],
+      "note": "The design effect compares the variance with an independent binomial sample of the same size. Use independent clusters with equal selection probabilities. Few clusters or dominant cluster sizes make the approximation fragile."
+    },
+    "paired_rates": {
+      "title": "Paired binary change and correlation",
+      "method": "120 independent complete pairs. Baseline and follow-up proportions have Wilson limits. The change interval uses the paired score difference and Student t. The correlation interval uses a multinomial delta variance on the Fisher z scale.",
+      "table": [
+        [
+          "Measure",
+          "Estimate",
+          "95% low",
+          "95% high"
+        ],
+        [
+          "Baseline",
+          "0.41667",
+          "0.33238",
+          "0.50612"
+        ],
+        [
+          "Follow-up",
+          "0.5",
+          "0.41194",
+          "0.58806"
+        ],
+        [
+          "Change in proportion",
+          "0.083333",
+          "-0.006155",
+          "0.17282"
+        ],
+        [
+          "Within-pair φ",
+          "0.50709",
+          "0.3402",
+          "0.64301"
+        ]
+      ],
+      "note": "Change is follow-up minus baseline. Use the same event definition at both times. The correlation quantifies association within a pair, not agreement or stability of group membership."
+    },
+    "trend": {
+      "title": "Cochran–Armitage trend",
+      "method": "3 ordered groups and 150 observations. Scores run from 1 to 3 in input order. The two-sided test uses a fixed-margin variance without continuity correction.",
+      "table": [
+        [
+          "Measure",
+          "Estimate",
+          "95% low",
+          "95% high",
+          "Two-sided p"
+        ],
+        [
+          "Trend z",
+          "4.0689",
+          "—",
+          "—",
+          "4.7245e-05"
+        ],
+        [
+          "Trend χ² (1 df)",
+          "16.556",
+          "—",
+          "—",
+          "—"
+        ],
+        [
+          "Change per step (pp)",
+          "20",
+          "11.146",
+          "28.854",
+          "—"
+        ]
+      ],
+      "note": "The descriptive slope uses group-size weights and independent group variances. A trend test can miss a non-monotone pattern. Use a justified order such as increasing travel time. Never rank identities."
+    },
+    "equity_index": {
+      "title": "Slope and relative indices of inequality",
+      "method": "3 groups, 150 observations. A grouped binomial logit model uses each group's midpoint in the cumulative sample distribution. Intervals condition on group sizes.",
+      "table": [
+        [
+          "Measure",
+          "Estimate",
+          "95% low",
+          "95% high"
+        ],
+        [
+          "At rank 0",
+          "0.11111",
+          "0.052103",
+          "0.22134"
+        ],
+        [
+          "At rank 1",
+          "0.88889",
+          "0.77866",
+          "0.9479"
+        ],
+        [
+          "SII (pp)",
+          "77.778",
+          "63.26",
+          "92.296"
+        ],
+        [
+          "RII",
+          "8",
+          "3.6362",
+          "17.601"
+        ]
+      ],
+      "note": "Rank 1 follows the final row. SII is the fitted high-minus-low difference in percentage points. RII divides the two fitted probabilities. Both boundaries are extrapolated. Use ordered contextual factors only. Never rank identities."
+    },
+    "agreement_limits": {
+      "title": "Equivalence of independent proportions",
+      "method": "A minus B. The Newcombe hybrid Wilson interval has 90% two-sided coverage. Each bound is a one-sided 95% limit. Equivalence requires both strict comparisons.",
+      "table": [
+        [
+          "Difference",
+          "90% low",
+          "90% high",
+          "Margin",
+          "Low > −margin",
+          "High < margin",
+          "Equivalent"
+        ],
+        [
+          "0.02",
+          "-0.094325758727460912",
+          "0.13359141692727600",
+          "0.15",
+          "Yes",
+          "Yes",
+          "Yes"
+        ]
+      ],
+      "note": "All values are fractions. Choose the margin before seeing results. Failure to establish equivalence does not demonstrate a difference."
+    },
+    "logistic": {
+      "title": "Binary logistic regression",
+      "method": "Logit link with inverse-information standard errors. 40 independent observations, 22 events and 1 predictor. Converged in 5 iterations. Maximum leverage 0.05. Predictor order follows the input. The model includes an intercept. The table reports slopes, two-sided Wald p-values and 95% intervals for exponentiated slopes.",
+      "table": [
+        [
+          "Predictor",
+          "Coefficient",
+          "SE",
+          "Odds ratio",
+          "95% low",
+          "95% high",
+          "Wald p"
+        ],
+        [
+          "X1",
+          "1.2528",
+          "0.66815",
+          "3.5",
+          "0.94479",
+          "12.966",
+          "0.060798"
+        ]
+      ],
+      "note": "Ratios compare adjusted odds for a one-unit increase at fixed values of the remaining predictors. Review outcome coding, overlap and the meaning of each unit. For a binary contrast use 0 and 1. Account for clustered observations separately."
+    },
+    "modified_poisson": {
+      "title": "Modified Poisson regression",
+      "method": "Log link with an independent-row HC0 sandwich covariance. 40 independent observations, 22 events and 1 predictor. Converged in 5 iterations. Maximum leverage 0.05. Predictor order follows the input. The model includes an intercept. The table reports slopes, two-sided Wald p-values and 95% intervals for exponentiated slopes.",
+      "table": [
+        [
+          "Predictor",
+          "Coefficient",
+          "HC0 SE",
+          "Prevalence ratio",
+          "95% low",
+          "95% high",
+          "Wald p"
+        ],
+        [
+          "X1",
+          "0.55962",
+          "0.31053",
+          "1.75",
+          "0.95217",
+          "3.2163",
+          "0.071524"
+        ]
+      ],
+      "note": "Ratios compare adjusted prevalences for a one-unit increase at fixed values of the remaining predictors. Review outcome coding, overlap and the meaning of each unit. For a binary contrast use 0 and 1. Account for clustered observations separately."
+    },
+    "welch": {
+      "title": "Welch difference and Hedges g",
+      "method": "A (n = 30) minus B (n = 25). Welch t = 4.1193, Satterthwaite df = 52.927. The raw difference uses a two-sided 95% t interval. The small-sample correction uses 53 pooled degrees of freedom.",
+      "table": [
+        [
+          "Measure",
+          "Estimate",
+          "SE",
+          "95% low",
+          "95% high",
+          "Two-sided p"
+        ],
+        [
+          "Mean difference",
+          "5",
+          "1.2138",
+          "2.5653",
+          "7.4347",
+          "0.00013411"
+        ],
+        [
+          "Hedges g",
+          "1.0775",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "Cohen d",
+          "1.0931",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "Correction J",
+          "0.98577",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "Pooled SD",
+          "4.5743",
+          "",
+          "",
+          "",
+          ""
+        ]
+      ],
+      "note": "Use independent groups and the same outcome units. Welch inference allows unequal variances. Hedges g uses the pooled within-group SD and an exact gamma-ratio correction. Its usual bias correction assumes a common population SD. Review small groups before sharing."
+    },
+    "rank_sum": {
+      "title": "Independent rank-sum comparison",
+      "method": "A (n = 5) and B (n = 5). Exact two-sided allocation test over 252 assignments, including ties. Extremeness uses absolute distance from the null mean.",
+      "table": [
+        [
+          "Quantity",
+          "Value"
+        ],
+        [
+          "Mann–Whitney U for A",
+          18
+        ],
+        [
+          "Two-sided p",
+          "0.30952"
+        ],
+        [
+          "A above B, half credit for ties",
+          "0.72"
+        ],
+        [
+          "Rank-biserial correlation",
+          "0.44"
+        ],
+        [
+          "Tied cross-group pairs (%)",
+          "0"
+        ]
+      ],
+      "note": "The probability compares one draw from each group. A positive rank-biserial correlation favors higher values in A. The test assumes independent observations and exchangeable labels under the null. A median-shift interpretation additionally needs similarly shaped distributions."
+    },
+    "fisher": {
+      "title": "Two-group exact comparison",
+      "method": "Independent groups. Observed event rates A < B. Risk difference A − B is -68.571 percentage points. Wilson 95% intervals for risks and a conditional maximum-likelihood odds ratio with a central exact 95% interval.",
+      "table": [
+        [
+          "Measure",
+          "Estimate",
+          "95% low",
+          "95% high",
+          "Two-sided p"
+        ],
+        [
+          "Risk A (%)",
+          "10",
+          "1.7876",
+          "40.415",
+          "—"
+        ],
+        [
+          "Risk B (%)",
+          "78.571",
+          "52.411",
+          "92.429",
+          "—"
+        ],
+        [
+          "Difference (pp)",
+          "-68.571",
+          "—",
+          "—",
+          "—"
+        ],
+        [
+          "Conditional OR A / B",
+          "0.037209",
+          "0.000636",
+          "0.42587",
+          "—"
+        ],
+        [
+          "Fisher exact",
+          "—",
+          "—",
+          "—",
+          "0.0027595"
+        ],
+        [
+          "Pearson χ² (1 df)",
+          "10.971",
+          "—",
+          "—",
+          "0.00092527"
+        ]
+      ],
+      "note": "Fisher’s test sums tables at least as unlikely under fixed margins. Pearson’s test uses no continuity correction. The interval inverts equal tails, so its endpoints need not coincide with the probability-ordered test. Review small cells before release."
+    },
+    "mh": {
+      "title": "Stratified odds comparison",
+      "method": "2 of 2 strata contribute information. Mantel–Haenszel common event odds ratio A / B. Robins–Breslow–Greenland log-scale variance. Cochran–Mantel–Haenszel score test with one degree of freedom and no continuity correction.",
+      "table": [
+        [
+          "Measure",
+          "Estimate",
+          "95% low",
+          "95% high",
+          "Two-sided p"
+        ],
+        [
+          "Common OR A / B",
+          "2.0248",
+          "0.91386",
+          "4.4864",
+          "—"
+        ],
+        [
+          "SE of log OR",
+          "0.40591",
+          "—",
+          "—",
+          "—"
+        ],
+        [
+          "CMH χ² (1 df)",
+          "3.0394",
+          "—",
+          "—",
+          "0.081267"
+        ],
+        [
+          "Score",
+          "4.4",
+          "—",
+          "—",
+          "—"
+        ],
+        [
+          "Score variance",
+          "6.3697",
+          "—",
+          "—",
+          "—"
+        ]
+      ],
+      "note": "Use independent observations and disjoint strata. Check for differing directions across strata before interpreting a common odds ratio. Strata with constant outcomes provide no information. The test and interval are asymptotic."
+    },
+    "composition_gap": {
+      "title": "Rate and composition differences",
+      "method": "Symmetric Kitagawa decomposition of the observed A − B gap over 2 shared strata. Each row gives the stratum’s contribution in percentage points. The overall row gives the group rates and total contributions.",
+      "table": [
+        [
+          "Stratum",
+          "A share %",
+          "B share %",
+          "A rate %",
+          "B rate %",
+          "Within (pp)",
+          "Mix (pp)",
+          "Gap (pp)"
+        ],
+        [
+          "Overall",
+          "100",
+          "100",
+          "38.333",
+          "48",
+          "1.6667",
+          "-11.333",
+          "-9.6667"
+        ],
+        [
+          1,
+          "33.333",
+          "60",
+          "75",
+          "60",
+          "7",
+          "-18",
+          "-11"
+        ],
+        [
+          2,
+          "66.667",
+          "40",
+          "20",
+          "30",
+          "-5.3333",
+          "6.6667",
+          "1.3333"
+        ]
+      ],
+      "note": "The within component weights rate differences by average stratum shares. The mix component weights share differences by average rates. Use mutually exclusive and exhaustive strata defined with participants. These descriptive components carry no causal interpretation. Check for disclosive cells before sharing stratum results."
+    },
+    "cascade": {
+      "title": "Service reach by step",
+      "method": "Nested counts in a single eligible cohort. Retention and loss use the preceding step as denominator. Cumulative reach uses everyone eligible. Both 95% intervals use Wilson scores.",
+      "table": [
+        [
+          "Step",
+          "Reached",
+          "Loss (n)",
+          "Loss %",
+          "Retained %",
+          "Step 95% CI",
+          "Cumulative %",
+          "Cumulative 95% CI"
+        ],
+        [
+          "Eligible",
+          100,
+          "—",
+          "—",
+          "—",
+          "—",
+          "100",
+          "—"
+        ],
+        [
+          1,
+          75,
+          25,
+          "25",
+          "75",
+          "65.696 to 82.455",
+          "75",
+          "65.696 to 82.455"
+        ],
+        [
+          2,
+          55,
+          20,
+          "26.667",
+          "73.333",
+          "62.369 to 82.024",
+          "55",
+          "45.245 to 64.385"
+        ],
+        [
+          3,
+          40,
+          15,
+          "27.273",
+          "72.727",
+          "59.768 to 82.719",
+          "40",
+          "30.94 to 49.8"
+        ]
+      ],
+      "note": "Count each person once per step within the same observation window. A missed contact can reflect service barriers or personal choice. Intervals are pointwise and assume independent people. A zero denominator leaves the transition undefined. Review linked releases as well as small cells."
+    },
+    "selection": {
+      "title": "Two-group nonresponse sensitivity",
+      "method": "Missing outcomes in A = 20 and B = 25. Sharp bounds for the full eligible A − B difference are -22.5 to 35.833 percentage points. Added events refer to hypothetical positive outcomes among people without an observed outcome.",
+      "table": [
+        [
+          "Scenario",
+          "Added A",
+          "Added B",
+          "A %",
+          "B %",
+          "Gap (pp)",
+          "Ordering"
+        ],
+        [
+          "Respondents",
+          "—",
+          "—",
+          "50",
+          "40",
+          "10",
+          "A > B"
+        ],
+        [
+          "Lower bound",
+          0,
+          25,
+          "37.5",
+          "60",
+          "-22.5",
+          "A < B"
+        ],
+        [
+          "Upper bound",
+          20,
+          0,
+          "62.5",
+          "26.667",
+          "35.833",
+          "A > B"
+        ],
+        [
+          "No additional events",
+          0,
+          0,
+          "37.5",
+          "26.667",
+          "10.833",
+          "A > B"
+        ],
+        [
+          "All additional events",
+          20,
+          25,
+          "62.5",
+          "60",
+          "2.5",
+          "A > B"
+        ],
+        [
+          "First A > B",
+          0,
+          0,
+          "37.5",
+          "26.667",
+          "10.833",
+          "A > B"
+        ],
+        [
+          "First A > B",
+          5,
+          12,
+          "43.75",
+          "42.667",
+          "1.0833",
+          "A > B"
+        ],
+        [
+          "First A > B",
+          19,
+          25,
+          "61.25",
+          "60",
+          "1.25",
+          "A > B"
+        ],
+        [
+          "First B > A",
+          0,
+          9,
+          "37.5",
+          "38.667",
+          "-1.1667",
+          "A < B"
+        ],
+        [
+          "First B > A",
+          10,
+          18,
+          "50",
+          "50.667",
+          "-0.66667",
+          "A < B"
+        ],
+        [
+          "First B > A",
+          20,
+          27,
+          "—",
+          "—",
+          "—",
+          "Unattainable"
+        ]
+      ],
+      "note": "Rows marked ‘First’ give the minimum additional events for the named strict ordering. The comparison group adds events for zero, half rounded down or all of its missing outcomes. Unattainable means the required count exceeds available missing outcomes. These bounds describe uncertainty about missing binary outcomes. They are not confidence intervals. Preserve responses as supplied and never impute an identity."
+    },
+    "care": {
+      "title": "Service preference and receipt",
+      "method": "One service and one recall window. The same four response counts contribute to different denominators. Proportions use Wilson 95% intervals.",
+      "table": [
+        [
+          "Measure",
+          "Count",
+          "Base",
+          "Proportion",
+          "Lower 95%",
+          "Upper 95%"
+        ],
+        [
+          "Unmet / all answers",
+          20,
+          95,
+          "0.21053",
+          "0.14062",
+          "0.30293"
+        ],
+        [
+          "Unmet / wanted",
+          20,
+          65,
+          "0.30769",
+          "0.20887",
+          "0.42798"
+        ],
+        [
+          "Received / wanted",
+          45,
+          65,
+          "0.69231",
+          "0.57202",
+          "0.79113"
+        ],
+        [
+          "Received / did not want",
+          5,
+          30,
+          "0.16667",
+          "0.073365",
+          "0.33564"
+        ],
+        [
+          "Wanted / all answers",
+          65,
+          95,
+          "0.68421",
+          "0.58513",
+          "0.76897"
+        ]
+      ],
+      "note": "Keep undecided, skipped and unasked responses separate. Receiving a service that was not wanted does not establish coercion. These estimates overlap and must not be pooled."
+    },
+    "rounding": {
+      "title": "Reported denominator check",
+      "method": "Compatible integer denominators for unweighted percentages rounded half up. The last decimal place, including a trailing zero, fixes the tolerance.",
+      "table": [
+        [
+          "Row",
+          "Count",
+          "Reported %",
+          "Maximum n",
+          "Matches",
+          "Min n",
+          "Max n",
+          "Status"
+        ],
+        [
+          1,
+          30,
+          "50.0",
+          110,
+          1,
+          60,
+          60,
+          "Unique"
+        ]
+      ],
+      "note": "A match describes arithmetic compatibility. Check weighting, suppression, changing item eligibility and the original table before using any candidate denominator."
+    },
+    "omnibus": {
+      "title": "Independent group proportions",
+      "method": "Pearson χ² = 3.0698, df = 2, p = 0.21547. Cramér’s V = 0.15994. 120 observations. No continuity correction.",
+      "table": [
+        [
+          "Group",
+          "Events",
+          "Total",
+          "Proportion",
+          "Expected",
+          "Adjusted z",
+          "Holm p"
+        ],
+        [
+          1,
+          10,
+          20,
+          "0.5",
+          "11.833",
+          "-0.91363",
+          "0.70618"
+        ],
+        [
+          2,
+          28,
+          40,
+          "0.7",
+          "23.667",
+          "1.7072",
+          "0.26334"
+        ],
+        [
+          3,
+          33,
+          60,
+          "0.55",
+          "35.5",
+          "-0.92861",
+          "0.70618"
+        ]
+      ],
+      "note": "Each row is an independent group. Adjusted Pearson residuals compare the observed count to the common-rate expectation. Two-sided normal tails use Holm adjustment across groups. These are not pairwise tests. Do not interpret a group label as a cause.",
+      "metrics": {
+        "chi2": 3.069847657372808,
+        "df": 2,
+        "p": 0.21547210333782044,
+        "v": 0.15994393958959516,
+        "n": 120,
+        "events": 71
+      }
+    },
+    "power": {
+      "title": "Study power · two groups",
+      "method": "Two-sided noncentral t. Standardized difference 0.001, α = 1e-05, target power 0.9999, anticipated loss 0.0%.",
+      "table": [
+        [
+          "Design",
+          "Complete per group",
+          "Recruit per group",
+          "Power"
+        ],
+        [
+          "Smaller",
+          105916142,
+          105916142,
+          "0.99788"
+        ],
+        [
+          "Minimum",
+          132395178,
+          132395178,
+          "0.9999"
+        ],
+        [
+          "Larger",
+          158874214,
+          158874214,
+          "0.999996530909"
+        ]
+      ],
+      "note": "For paired data use the SD of the differences. For independent groups use a common SD and equal group sizes. Select the smallest meaningful effect with community partners."
+    },
+    "precision": {
+      "title": "Survey precision",
+      "method": "Normal approximation at 95% confidence. Expected proportion 0.5, half-width 0.05, design effect 1.0, nonresponse 0.0%.",
+      "table": [
+        [
+          "Completed",
+          "Invite",
+          "Conservative completed at p = 0.5"
+        ],
+        [
+          385,
+          385,
+          385
+        ]
+      ],
+      "note": "A planning approximation. Allow extra observations for rare responses, subgroup analyses and non-probability designs."
+    },
+    "adjust": {
+      "title": "Multiple comparisons",
+      "method": "4 hypotheses in one family. Benjamini–Hochberg and Holm adjustments, in input order.",
+      "table": [
+        [
+          "Test",
+          "Raw p",
+          "BH",
+          "Holm",
+          "Bonferroni"
+        ],
+        [
+          1,
+          "0.04",
+          "0.053333",
+          "0.09",
+          "0.16"
+        ],
+        [
+          2,
+          "0.01",
+          "0.04",
+          "0.04",
+          "0.04"
+        ],
+        [
+          3,
+          "0.4",
+          "0.4",
+          "0.4",
+          "1"
+        ],
+        [
+          4,
+          "0.03",
+          "0.053333",
+          "0.09",
+          "0.12"
+        ]
+      ],
+      "note": "Define the hypothesis family before looking at results. BH controls the false discovery rate under independence or suitable positive dependence. Holm controls family-wise error."
+    },
+    "missing": {
+      "title": "Missing outcome bounds",
+      "method": "8 events in 20 responses among 32 eligible observations. Missing outcomes vary from all negative to all positive.",
+      "table": [
+        [
+          "Complete cases",
+          "Lower bound",
+          "Upper bound",
+          "Missing fraction"
+        ],
+        [
+          "0.4",
+          "0.25",
+          "0.625",
+          "0.375"
+        ]
+      ],
+      "note": "These are identification bounds for a binary outcome. Never assign identities to nonrespondents. Keep declined answers distinct from missing fields."
+    },
+    "binary": {
+      "title": "Two-group effects",
+      "method": "Independent groups A (9/10) and B (3/10). Newcombe difference with Wilson limits. Log-scale ratio intervals. Correction for ratios = 0 per cell.",
+      "table": [
+        [
+          "Measure",
+          "Estimate",
+          "95% low",
+          "95% high"
+        ],
+        [
+          "Risk difference A − B",
+          "0.6",
+          "0.17052",
+          "0.80902"
+        ],
+        [
+          "Risk ratio A / B",
+          "3",
+          "1.1384",
+          "7.9062"
+        ],
+        [
+          "Odds ratio",
+          "21",
+          "1.7775",
+          "248.1"
+        ]
+      ],
+      "note": "Use independent observations and a common outcome definition. Check sparse cells before sharing."
+    },
+    "scale": {
+      "title": "Scale reliability",
+      "method": "Cronbach α = 1. Percentile 95% interval 1 to 1. 5 complete observations, 3 items, 500/500 valid bootstrap draws, seed 7129.",
+      "table": [
+        [
+          "Item",
+          "Mean",
+          "Corrected item–total r",
+          "α if dropped"
+        ],
+        [
+          1,
+          "3",
+          "1",
+          "1"
+        ],
+        [
+          2,
+          "4",
+          "1",
+          "1"
+        ],
+        [
+          3,
+          "5",
+          "1",
+          "1"
+        ]
+      ],
+      "note": "Align item directions first. Internal consistency does not establish construct validity or measurement equivalence across languages or communities."
+    },
+    "policy": {
+      "title": "Policy difference in differences",
+      "method": "Two populations, two periods, independent repeated cross-sections. Unpooled binomial variance. All changes are in percentage points.",
+      "table": [
+        [
+          "Contrast",
+          "Change",
+          "95% low",
+          "95% high"
+        ],
+        [
+          "Policy area",
+          "10",
+          "-1.922",
+          "21.922"
+        ],
+        [
+          "Comparison",
+          "3",
+          "-7.28",
+          "13.28"
+        ],
+        [
+          "Difference in differences",
+          "7",
+          "-8.7421",
+          "22.742"
+        ]
+      ],
+      "note": "This comparison is descriptive. Assess parallel trends, implementation dates, compositional shifts, serial correlation and clustering with additional data."
+    },
+    "weights": {
+      "title": "Weight sensitivity",
+      "method": "5 independent observations. Ratio mean, Kish effective n and linearized standard error. Weights capped at the sample 95th percentile for sensitivity.",
+      "table": [
+        [
+          "Weights",
+          "Mean",
+          "Effective n",
+          "SE",
+          "95% low",
+          "95% high"
+        ],
+        [
+          "Equal",
+          "3",
+          "5",
+          "0.70711",
+          "1.6141",
+          "4.3859"
+        ],
+        [
+          "Supplied",
+          "3.3333",
+          "4.5",
+          "0.80985",
+          "1.746",
+          "4.9206"
+        ],
+        [
+          "Capped",
+          "3.2759",
+          "4.6464",
+          "0.79571",
+          "1.7163",
+          "4.8354"
+        ]
+      ],
+      "note": "This diagnostic assumes independent rows. Use survey-design software for stratified, clustered or replicate-weight inference."
+    },
+    "agreement": {
+      "title": "Measurement agreement",
+      "method": "5 complete pairs. Bland–Altman differences B − A, t interval for the mean difference and approximate normal limits of agreement.",
+      "table": [
+        [
+          "Mean bias",
+          "95% low",
+          "95% high",
+          "Lower LoA",
+          "Upper LoA"
+        ],
+        [
+          "1",
+          "-0.96324",
+          "2.9632",
+          "-2.099",
+          "4.099"
+        ]
+      ],
+      "note": "Assess proportional bias, normality and changing variance before interpreting the limits. Each person should contribute one pair."
+    },
+    "equivalence": {
+      "title": "Equivalence test",
+      "method": "Two one-sided t tests, α = 0.05 each. Estimate 0.0, SE 1.0, df 1.0, symmetric margin ±1.0.",
+      "table": [
+        [
+          "90% low",
+          "90% high",
+          "Lower p",
+          "Upper p",
+          "TOST p"
+        ],
+        [
+          "-6.3138",
+          "6.3138",
+          "0.25",
+          "0.25",
+          "0.25"
+        ]
+      ],
+      "note": "Define meaningful bounds with the community before examining estimates. A small conventional difference test p-value answers a different question."
+    },
+    "intersection": {
+      "title": "Intersectional disclosure review",
+      "method": "Explicit user-supplied categories. Cells below 5 observations are flagged. No category labels are returned.",
+      "table": [
+        [
+          "Grouping",
+          "Distinct cells",
+          "Small cell fraction",
+          "Rows in small cells"
+        ],
+        [
+          "Field A",
+          "2",
+          "0",
+          "0"
+        ],
+        [
+          "Field B",
+          "2",
+          "0",
+          "0"
+        ],
+        [
+          "Joint",
+          "4",
+          "0.5",
+          "0.33333"
+        ]
+      ],
+      "note": "This is a private planning diagnostic. Rare combinations and linked releases can identify individuals. Review aggregation with partners and avoid deriving identity from other attributes."
+    },
+    "standardize": {
+      "title": "Direct standardization",
+      "method": "2 independent strata. Group A has 150 observations and B has 150. Observed percentages use each group’s own mix. Standardized percentages use one normalized target. Differences, standard errors and normal 95% limits are in percentage points.",
+      "table": [
+        [
+          "Weights",
+          "A",
+          "B",
+          "A − B",
+          "SE",
+          "95% low",
+          "95% high"
+        ],
+        [
+          "Observed mix",
+          "43.333",
+          "56.667",
+          "-13.333",
+          "4.2687",
+          "-21.7",
+          "-4.9667"
+        ],
+        [
+          "Common target",
+          "55",
+          "45",
+          "10",
+          "4.1231",
+          "1.9189",
+          "18.081"
+        ],
+        [
+          "Target minus observed",
+          "11.667",
+          "-11.667",
+          "23.333",
+          "1.3744",
+          "20.64",
+          "26.027"
+        ]
+      ],
+      "note": "The final row measures the change under reweighting. Its variance accounts for the reuse of the same observations. Inference conditions on fixed stratum totals and target weights. Check overlap and the relevance of the chosen target."
+    },
+    "rubin": {
+      "title": "Rubin pooling",
+      "method": "3 completed datasets. Scalar estimate 2 with a 95% interval from -2.5519 to 6.5519. Rubin’s large-sample degrees of freedom determine the t critical value. Zero added variance gives the normal limit.",
+      "table": [
+        [
+          "Quantity",
+          "Value"
+        ],
+        [
+          "Pooled estimate",
+          "2"
+        ],
+        [
+          "Pooled standard error",
+          "1.1958"
+        ],
+        [
+          "95% lower limit",
+          "-2.5519"
+        ],
+        [
+          "95% upper limit",
+          "6.5519"
+        ],
+        [
+          "Within-imputation variance W",
+          "0.096667"
+        ],
+        [
+          "Between-imputation variance B",
+          "1"
+        ],
+        [
+          "Added variance (1 + 1/m) B",
+          "1.3333"
+        ],
+        [
+          "Total variance T",
+          "1.43"
+        ],
+        [
+          "Relative variance increase",
+          "13.793"
+        ],
+        [
+          "Added variance share (%)",
+          "93.24"
+        ],
+        [
+          "Rubin degrees of freedom",
+          "2.3005"
+        ],
+        [
+          "Monte Carlo SE of pooled estimate",
+          "0.57735"
+        ]
+      ],
+      "note": "Supply the same estimand on the same scale from each proper imputation. The Monte Carlo SE reflects finite imputation draws. For small complete-data samples, use a finite-sample degrees-of-freedom correction in the analysis software."
+    },
+    "mcnemar": {
+      "title": "Paired binary change",
+      "method": "Exact two-sided McNemar test on 16 discordant pairs out of 100 complete pairs. The null assigns probability 0.5 to each discordant direction.",
+      "table": [
+        [
+          "Quantity",
+          "Value"
+        ],
+        [
+          "Complete pairs",
+          100
+        ],
+        [
+          "Initial yes (%)",
+          "58"
+        ],
+        [
+          "Follow-up yes (%)",
+          "66"
+        ],
+        [
+          "Follow-up minus initial (pp)",
+          "8"
+        ],
+        [
+          "No to yes",
+          12
+        ],
+        [
+          "Yes to no",
+          4
+        ],
+        [
+          "Discordance (%)",
+          "16"
+        ],
+        [
+          "No to yes among discordant (%)",
+          "75"
+        ],
+        [
+          "Directional 95% lower (%)",
+          "47.623"
+        ],
+        [
+          "Directional 95% upper (%)",
+          "92.734"
+        ],
+        [
+          "Exact two-sided p",
+          "0.076813"
+        ]
+      ],
+      "note": "The Clopper–Pearson interval describes the no-to-yes share among discordant pairs. With no discordant pairs the shift is zero, the directional share is undefined and p is set to one. Review small counts before sharing. Use one independent pair per person."
+    },
+    "ordinal": {
+      "title": "Ordinal agreement · weighted Cohen’s κ",
+      "method": "6 paired items on 1 to 5. Exact agreement 50.0%. Item bootstrap, seed 28413. 1000/1000 valid draws. Percentile 95% intervals resample whole items and keep raters fixed.",
+      "table": [
+        [
+          "Weights",
+          "κ",
+          "95% low",
+          "95% high",
+          "Observed disagreement",
+          "Expected disagreement"
+        ],
+        [
+          "Linear",
+          "0.53125",
+          "-0.034483",
+          "0.90625",
+          "0.20833",
+          "0.44444"
+        ],
+        [
+          "Quadratic",
+          "0.62921",
+          "-0.24138",
+          "0.9697",
+          "0.11458",
+          "0.30903"
+        ]
+      ],
+      "note": "Use common ordered instrument scores with equally spaced steps. Never rank identity labels. Independent items are required. Disagreements use the score gap divided by the scale span or its square."
+    },
+    "multi_rater": {
+      "title": "Multi-rater agreement · nominal Krippendorff’s α",
+      "method": "5 items with at least two ratings. Omitted 1 singleton rows. 3 contributing coders across 3 columns. 13 pairable ratings. Item bootstrap, seed 28413. 999/1000 valid draws. Percentile 95% intervals resample whole items and keep raters fixed. Draws with zero expected disagreement are undefined.",
+      "table": [
+        [
+          "Metric",
+          "α",
+          "95% low",
+          "95% high",
+          "Observed disagreement",
+          "Expected disagreement"
+        ],
+        [
+          "Nominal",
+          "0.14286",
+          "-0.42857",
+          "0.7",
+          "0.46154",
+          "0.53846"
+        ]
+      ],
+      "note": "One nominal judgment per coder per item. Blanks indicate missing ratings. Only ratings with a partner enter either disagreement calculation. Assess independent sampling of items and patterns of coder availability."
+    },
+    "screening": {
+      "title": "Screening agreement",
+      "method": "100 paired binary decisions. Both reviewers included 12 and excluded 78. Rates are proportions. Coefficients use different chance terms.",
+      "table": [
+        [
+          "Measure",
+          "Value",
+          "Basis"
+        ],
+        [
+          "Records screened",
+          100,
+          "Both reviewers decided"
+        ],
+        [
+          "Observed agreement",
+          "0.9",
+          "90 of 100 records"
+        ],
+        [
+          "Positive agreement",
+          "0.70588",
+          "24 of 34 include decisions"
+        ],
+        [
+          "Negative agreement",
+          "0.93976",
+          "156 of 166 exclude decisions"
+        ],
+        [
+          "Cohen’s κ",
+          "0.64789",
+          "Separate reviewer margins"
+        ],
+        [
+          "Gwet’s AC1",
+          "0.86069",
+          "Pooled binary margins"
+        ],
+        [
+          "Records to reconcile",
+          10,
+          "8 included by A alone, 2 by B alone"
+        ],
+        [
+          "Fraction to reconcile",
+          "0.1",
+          "10 of 100 records"
+        ],
+        [
+          "Reviewer A inclusion",
+          "0.2",
+          "20 of 100 records"
+        ],
+        [
+          "Reviewer B inclusion",
+          "0.14",
+          "14 of 100 records"
+        ],
+        [
+          "Chance term for κ",
+          "0.716",
+          "Product of margins for each decision, summed"
+        ],
+        [
+          "Chance term for AC1",
+          "0.2822",
+          "Twice the product of pooled decision proportions"
+        ]
+      ],
+      "note": "Use independent, pre-consensus decisions at one review stage. Agreement describes consistency between reviewers. Accuracy requires a reference decision. Resolve discordant records individually.",
+      "metrics": {
+        "records": 100,
+        "observed": 0.9,
+        "positive": 0.7058823529411765,
+        "negative": 0.9397590361445783,
+        "kappa": 0.647887323943662,
+        "ac1": 0.860685427695737,
+        "disagreements": 10,
+        "disagreement_rate": 0.1,
+        "include_a": 0.2,
+        "include_b": 0.14,
+        "kappa_expected": 0.716,
+        "ac1_expected": 0.2822
+      }
+    },
+    "overlap": {
+      "title": "Two-database overlap",
+      "method": "140 records across the two lists before cross-database matching. Removing 40 duplicate copies leaves 100 distinct records. Rates are proportions.",
+      "table": [
+        [
+          "Measure",
+          "Value",
+          "Basis"
+        ],
+        [
+          "Observed union",
+          100,
+          "Distinct records in either database"
+        ],
+        [
+          "Database A",
+          80,
+          "A alone plus shared records"
+        ],
+        [
+          "Database B",
+          60,
+          "B alone plus shared records"
+        ],
+        [
+          "Shared records",
+          40,
+          "One match per distinct record"
+        ],
+        [
+          "Jaccard similarity",
+          "0.4",
+          "40 shared / 100 distinct"
+        ],
+        [
+          "Records added by A",
+          40,
+          "A alone after searching B"
+        ],
+        [
+          "Records added by B",
+          20,
+          "B alone after searching A"
+        ],
+        [
+          "A contribution",
+          "0.4",
+          "40 A-only / 100 distinct"
+        ],
+        [
+          "B contribution",
+          "0.2",
+          "20 B-only / 100 distinct"
+        ],
+        [
+          "Growth from A to union",
+          "0.25",
+          "20 added by B / 80 from A"
+        ],
+        [
+          "Growth from B to union",
+          "0.66667",
+          "40 added by A / 60 from B"
+        ],
+        [
+          "Redundant fraction",
+          "0.28571",
+          "40 excess copies / 140 retrieved"
+        ]
+      ],
+      "note": "Deduplicate each source first. Count the same unit in both lists, such as a report or a study. Growth is relative to the starting list and can exceed 1. These counts describe the retrieved records. Unseen publications and overall recall remain unknown.",
+      "metrics": {
+        "union": 100,
+        "count_a": 80,
+        "count_b": 60,
+        "shared": 40,
+        "jaccard": 0.4,
+        "unique_a": 40,
+        "unique_b": 20,
+        "contribution_a": 0.4,
+        "contribution_b": 0.2,
+        "growth_from_a": 0.25,
+        "growth_from_b": 0.6666666666666666,
+        "redundancy": 0.2857142857142857
+      }
+    }
+  }
+}
