@@ -1,0 +1,92 @@
+name: Linux 1.6.0 public download and interface checks
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [linux-interface-review]
+    paths: [".github/workflows/linux-download.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  public-download:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            arch: x86_64
+            digest: '755a85d99a3298f9d94cdfd59dc17fcd89414d7493494e216c9f57d6217ffd76'
+          - runner: ubuntu-24.04-arm
+            arch: aarch64
+            digest: '41bf83a36a96b7d463f4478f32f05be8a1d9ebfde3a6bae0e8ba7f6285d29566'
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    env:
+      PYTHONUTF8: "1"
+      CHANNEL: chromium
+      VOICES_BROWSER: chromium
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 5a5927870cc1e83feafcd14099c28f0caf713e9e
+          persist-credentials: false
+      - name: Retrieve and verify the public distribution
+        run: |
+          set -eu
+          test "$(uname -m)" = "${{ matrix.arch }}"
+          mkdir dist
+          cd dist
+          url="https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.6.0"
+          folder="ZCL-1.6.0-Linux-$(uname -m)"
+          for file in "$folder.tar.gz" "$folder.tar.gz.sha256"
+          do
+            curl -fsSL --retry 3 --retry-all-errors "$url/$file" -o "$file"
+          done
+          echo "${{ matrix.digest }}  $folder.tar.gz" | cmp - "$folder.tar.gz.sha256"
+          sha256sum -c "$folder.tar.gz.sha256"
+          tar -xzf "$folder.tar.gz"
+          cd "$folder"
+          sha256sum --quiet -c CONTENTS.sha256
+          ./ZCL --version
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+          cache: pip
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: Prepare the test environment
+        run: |
+          python -m venv .venv
+          echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
+          .venv/bin/python -m pip install --only-binary=:all: -r requirements.txt
+          npm install --no-save --package-lock=false playwright@1.58.2
+          npx playwright install --with-deps chromium
+      - name: Exercise the packaged workspace and Norwegian service mapping
+        run: |
+          python -B - <<'PY'
+          import os, subprocess, sys
+          from pathlib import Path
+          sys.path.insert(0, "tests/linux")
+          from smoke import serve
+          root = Path("dist/ZCL-1.6.0-Linux-${{ matrix.arch }}").resolve()
+          with serve([str(root / "ZCL")], Path.cwd(), os.environ.copy()) as (url, *_):
+              for suite in ("visual", "service-map"):
+                  subprocess.run(["node", "tests/" + suite + ".cjs", url + "/"], check=True, timeout=150)
+          PY
+      - name: Check identity tables, evidence, article parsing, labelling and qualitative coding
+        run: |
+          for suite in identity.test evidence-patch lab-audit library-detail lit-121 voices.integrity
+          do
+            echo "Checking $suite"
+            node "tests/$suite.cjs"
+          done
+      - name: Recheck the published Methods tables and encrypted test study
+        run: |
+          python -B tests/linux/parity.py --archive dist/*.tar.gz
+          python -B tests/linux/transfer.py --archive dist/*.tar.gz
+      - name: Repeat all thirteen workflow suites and five Word export checks
+        run: python -B tests/linux/browser.py --archive dist/*.tar.gz
