@@ -25,6 +25,19 @@ The packages were built separately on native x86_64 and aarch64 Ubuntu 22.04 run
 
 The [comparison](../../tests/linux/parity.py) requires exact agreement for displayed cells. For unrounded floating-point metrics the relative tolerance is 10⁻¹¹ and the absolute tolerance is 10⁻¹³. The equivalence test checks a margin at the upper bound of the Windows interval and at one unit of 10⁻¹⁷ on either side. The browser tests exercise model requests with local fixtures. They require no provider credentials and measure application behavior independently of changes at remote services.
 
+## Checks on the public downloads
+
+The [public download tests](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/actions/runs/52564509726) retrieved each archive and its checksum without signing in on Ubuntu 24.04. Both archives matched the digests of the tested builds. These checks repeated the 40 calculator comparisons, Windows fixture import and editing, 13 Chromium suites and five document checks.
+
+A separate layout check opened 15 workspaces at 390, 1024 and 1440 pixels and measured horizontal overflow and rendered text. The Norwegian example tested article import, selection of distinct service rows, rejection of incompatible sections and removal of the original source link when a value was manually changed. Six further tests exercised the shared components for multiple-response identity tables, evidence review, plot labels, article details, table parsing and qualitative coding.
+
+The [download workflow](../../.github/workflows/linux-download.yml) pins the tested source commit and the following release digests.
+
+| Linux build | SHA-256 of the complete archive |
+| --- | --- |
+| x86_64 | `755a85d99a3298f9d94cdfd59dc17fcd89414d7493494e216c9f57d6217ffd76` |
+| aarch64 | `41bf83a36a96b7d463f4478f32f05be8a1d9ebfde3a6bae0e8ba7f6285d29566` |
+
 ## Repeat the distribution checks
 
 Use the [build instructions](../../platforms/linux/README.md#from-a-source-checkout) or place the matching archive and checksum in `dist/` in the Linux source tree. With the pinned Python requirements, Node.js 22 and Playwright 1.58.2 with Chromium installed, run the following commands from the repository root.
