@@ -38,9 +38,17 @@ def test(root):
         entry = user / "Desktop use/applications/org.caoqianglab.ZCL.desktop"
         check(str(root / "ZCL") in entry.read_text(), "Desktop location")
         check(invoke("--remove-desktop").returncode == 0 and not entry.exists(), "Desktop removal")
-        # A stand-in for the desktop browser captures the handed-off URL.
+        # A synchronous browser command must be able to read the entire
+        # workspace while the launcher is still waiting for it to return.
         capture = user / "open-browser"
-        capture.write_text('#!/bin/sh\nprintf "%s" "$1" > "$HOME/url"\n')
+        capture.write_text("""#!/usr/bin/env python3
+import pathlib, sys, urllib.request
+url = sys.argv[1]
+with urllib.request.urlopen(url, timeout=8) as response:
+    if b'name="prism"' not in response.read():
+        raise SystemExit(1)
+pathlib.Path.home().joinpath("url").write_text(url)
+""")
         capture.chmod(0o755)
         env["BROWSER"] = '"' + str(capture) + '" %s'
         process = subprocess.Popen([exe, "--port=0"], cwd=user, env=env, stdout=subprocess.PIPE,

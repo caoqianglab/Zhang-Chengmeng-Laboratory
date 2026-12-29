@@ -3,6 +3,7 @@ import argparse
 import os
 from pathlib import Path
 import sys
+import threading
 import webbrowser
 
 FROZEN = getattr(sys, "frozen", False)
@@ -75,25 +76,32 @@ def main_linux():
         # Normalise --port=NNNN and --port NNNN for the shared launcher.
         sys.argv[1:] = ["--port", port] + [f for f in ("--no-browser", "--dev") if f in args]
     configure_tls()
-    if FROZEN:
-        # The host uses bundled libraries. Launch desktop browsers with their own.
-        original = webbrowser.open
+    # A custom BROWSER command may wait for the page to load before it
+    # returns. Start serving requests independently of that command.
+    original = webbrowser.open
 
-        def open_browser(url):
-            saved = os.environ.pop("LD_LIBRARY_PATH", None)
-            if "LD_LIBRARY_PATH_ORIG" in os.environ:
-                os.environ["LD_LIBRARY_PATH"] = os.environ["LD_LIBRARY_PATH_ORIG"]
-            try:
-                return original(url)
-            except (webbrowser.Error, OSError):
-                return False  # The terminal also displays the loopback URL.
-            finally:
+    def open_browser(url):
+        saved = os.environ.get("LD_LIBRARY_PATH")
+        try:
+            if FROZEN:
+                # Desktop browsers need their own libraries.
+                os.environ.pop("LD_LIBRARY_PATH", None)
+                if "LD_LIBRARY_PATH_ORIG" in os.environ:
+                    os.environ["LD_LIBRARY_PATH"] = os.environ["LD_LIBRARY_PATH_ORIG"]
+            original(url)
+        except (webbrowser.Error, OSError, ValueError):
+            print("Open the local address printed above in your browser.", file=sys.stderr)
+        finally:
+            if FROZEN:
                 if saved is None:
                     os.environ.pop("LD_LIBRARY_PATH", None)
                 else:
                     os.environ["LD_LIBRARY_PATH"] = saved
 
-        webbrowser.open = open_browser
+    def handoff(url):
+        threading.Thread(target=open_browser, args=(url,), daemon=True).start()
+
+    webbrowser.open = handoff
     try:
         main.launch()
     except KeyboardInterrupt:

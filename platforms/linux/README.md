@@ -4,7 +4,7 @@ The Linux bundle runs the same local research host, statistical routines and bro
 
 ## Start the workspace
 
-Choose the archive matching `uname -m` on a glibc desktop. The x86_64 build is for Intel or AMD 64-bit computers. The aarch64 build, when available, is for 64-bit ARM computers. Download the matching `.sha256` file into the same directory. In that directory, with just the selected archive for this architecture, run
+Choose the archive matching `uname -m` on a glibc desktop. The x86_64 build is for Intel or AMD 64-bit computers. The aarch64 build is for 64-bit ARM computers. Download the matching `.sha256` file into the same directory. In that directory, with just the selected archive for this architecture, run
 
 ```sh
 sha256sum -c ZCL-*-Linux-$(uname -m).tar.gz.sha256
