@@ -68,12 +68,32 @@ def stage(root, scratch):
     launcher.write_text((HERE / "ZCL").read_text(encoding="utf-8"), encoding="utf-8", newline="\n")
     launcher.chmod(0o755)
     shutil.copyfile(HERE / "README.md", root / "README.md")
-    for name in ("LICENSE", "Guide.html", "CITATION.cff"):
-        shutil.copyfile(ROOT / name, root / name)
+    # On POSIX, python-docx opens headers relative to an actual parts/ directory.
+    docx = root / "runtime/_internal/docx"
+    for name in ("default-header.xml", "default-footer.xml"):
+        if not (docx / "parts" / ".." / "templates" / name).is_file():
+            raise RuntimeError("Missing document resources in the frozen application.")
+    # Allow-list the same 53 public examples, figures, notices and references as Windows.
+    manifest = (HERE / "public-files.sha256").read_text(encoding="utf-8")
+    for line in manifest.splitlines():
+        digest, name = line.split("  ", 1)
+        src = (ROOT / name).resolve()
+        if not src.is_relative_to(ROOT) or src != ROOT / name or name.startswith("/"):
+            raise ValueError("Invalid asset path.")
+        if hashlib.sha256(src.read_bytes()).hexdigest() != digest:
+            raise RuntimeError("Public resource differs from the release copy: " + name)
+        dest = root / name
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(src, dest)
     shutil.copyfile(ROOT / "app/web/mark.svg", root / "mark.svg")
-    for name in ("docs", "examples", "figures"):
-        shutil.copytree(ROOT / name, root / name, ignore=shutil.ignore_patterns("__pycache__", ".*"))
     package_notices(root)
+    rows = []
+    for item in sorted(root.rglob("*")):
+        if item.is_file():
+            with item.open("rb") as f:
+                digest = hashlib.file_digest(f, "sha256").hexdigest()
+            rows.append(digest + "  " + item.relative_to(root).as_posix())
+    (root / "CONTENTS.sha256").write_text("\n".join(rows) + "\n", encoding="utf-8")
 
 
 def release_info(info):

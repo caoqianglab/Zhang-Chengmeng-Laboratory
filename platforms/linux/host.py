@@ -1,4 +1,5 @@
 """Linux process integration for the shared research host."""
+import argparse
 import os
 from pathlib import Path
 import sys
@@ -60,14 +61,19 @@ def main_linux():
     if args == ["--version"]:
         print(main.VERSION)
         return
-    if args == ["--help"]:
-        print("ZCL [--no-browser] [--port 1024..65535] | --version | "
-              "--install-desktop | --remove-desktop")
-        return
-    if "--port" in args:
-        i = args.index("--port") + 1
-        if i >= len(args) or not args[i].isascii() or not args[i].isdigit() or len(args[i]) > 5 or not 0 <= int(args[i]) <= 65535:
-            raise SystemExit("Specify a port from 0 to 65535. Use 0 for automatic selection.")
+    parser = argparse.ArgumentParser(prog="ZCL", allow_abbrev=False,
+        description="Zhang Chengmeng’s Laboratory · Linux",
+        epilog="Other commands: --version, --install-desktop, --remove-desktop")
+    parser.add_argument("--no-browser", action="store_true", help="Print the local URL without launching a browser")
+    parser.add_argument("--port", action="append", help="Loopback port (0 for automatic selection)")
+    parser.add_argument("--dev", action="store_true", help=argparse.SUPPRESS)
+    parsed = parser.parse_args(args)
+    if parsed.port:
+        port = parsed.port[0]
+        if len(parsed.port) != 1 or not port.isascii() or not port.isdigit() or len(port) > 5 or int(port) > 65535:
+            parser.error("Specify one port from 0 to 65535. Use 0 for automatic selection.")
+        # Normalise --port=NNNN and --port NNNN for the shared launcher.
+        sys.argv[1:] = ["--port", port] + [f for f in ("--no-browser", "--dev") if f in args]
     configure_tls()
     if FROZEN:
         # The host uses bundled libraries. Launch desktop browsers with their own.

@@ -49,12 +49,20 @@ jobs:
       - name: Test the shared engine and public worked example
         run: |
           PYTHONPATH="$PWD/app" python -B -m unittest discover -s tests -v
-          python -B tests/verify_canada.py
+          mkdir -p "$RUNNER_TEMP/verification/tests"
+          cp tests/verify_canada.py "$RUNNER_TEMP/verification/tests/"
+          cp -r validation "$RUNNER_TEMP/verification/"
+          python -B "$RUNNER_TEMP/verification/tests/verify_canada.py"
           python -B tests/linux/smoke.py
       - name: Build and test a fresh extraction
         run: |
           python -B platforms/linux/build.py
           ( cd dist && sha256sum -c *.sha256 )
+      - name: Verify a clean environment and default browser handoff
+        run: |
+          mkdir -p "$RUNNER_TEMP/clean"
+          tar -xzf dist/*.tar.gz -C "$RUNNER_TEMP/clean"
+          python -B tests/linux/lifecycle.py "$RUNNER_TEMP"/clean/ZCL-*
       - name: Compare all Methods outputs to the Windows release
         id: parity
         continue-on-error: true
@@ -67,6 +75,8 @@ jobs:
           npm install --no-save --package-lock=false playwright@1.58.2
           npx playwright install --with-deps chromium
           python -B tests/linux/browser.py --archive dist/*.tar.gz
+      - name: Exchange an encrypted Windows project through the Linux application
+        run: python -B tests/linux/transfer.py --archive dist/*.tar.gz
       - name: Require successful cross-platform checks
         if: steps.parity.outcome != 'success'
         run: exit 1
@@ -79,3 +89,33 @@ jobs:
           path: |
             dist/*.tar.gz
             dist/*.tar.gz.sha256
+            dist/transfer.json
+
+  clean-desktop:
+    name: ${{ matrix.arch }} Ubuntu 24.04
+    needs: linux
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x86_64
+            runner: ubuntu-24.04
+          - arch: aarch64
+            runner: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v7
+        with:
+          name: ZCL-Linux-${{ matrix.arch }}
+          path: dist
+      - name: Verify the delivered files without installing Python packages
+        run: |
+          cd dist
+          sha256sum -c *.sha256
+          tar -xzf *.tar.gz
+          ( cd ZCL-*/ && sha256sum --quiet -c CONTENTS.sha256 )
+          python3 -B ../tests/linux/lifecycle.py ZCL-*/

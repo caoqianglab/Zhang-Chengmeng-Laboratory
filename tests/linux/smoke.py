@@ -164,6 +164,21 @@ def test_bundle(archive, folder, env):
     check(len(roots) == 1, "Archive must contain one directory")
     bundle = roots[0]
     command = [str(bundle / "ZCL")]
+    import hashlib
+    rows = (bundle / "CONTENTS.sha256").read_text(encoding="utf-8").splitlines()
+    recorded = {}
+    for row in rows:
+        ref, name = row.split("  ", 1)
+        item = bundle / name
+        check(item.resolve().is_relative_to(bundle) and item.is_file(), "Bad file: " + name)
+        with item.open("rb") as stream:
+            check(hashlib.file_digest(stream, "sha256").hexdigest() == ref, "Damaged file: " + name)
+        recorded[name] = ref
+    check(set(recorded) == {f.relative_to(bundle).as_posix() for f in bundle.rglob("*")
+                            if f.is_file() and f.name != "CONTENTS.sha256"}, "Incomplete manifest")
+    for row in (ROOT / "platforms/linux/public-files.sha256").read_text().splitlines():
+        ref, name = row.split("  ", 1)
+        check(recorded.get(name) == ref, "Windows example or resource differs: " + name)
     check(os.access(command[0], os.X_OK), "Launcher is not executable")
     check((bundle / "runtime/zcl-host").is_file(), "Private runtime missing")
     check(all(p.resolve().is_relative_to(bundle) and p.exists()

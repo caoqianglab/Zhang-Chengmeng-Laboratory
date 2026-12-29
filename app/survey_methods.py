@@ -203,7 +203,10 @@ def _equivalence(text):
     # around 1 can otherwise change the decision when the event is recoded.
     with localcontext() as ctx:
         ctx.prec = 40
-        z = Decimal(str(stats.norm.ppf(.95)))
+        # Preserve the 1.6.0 Windows/SciPy one-sided 95% critical value.
+        # Re-evaluating this quantile in a native math library can change
+        # the last printed decimal and hence a strict boundary comparison.
+        z = Decimal("1.6448536269514722")
         def distances(y, total):
             denom = total + z*z
             centre_shift = z*z*(total-2*y)/(2*total*denom)
@@ -243,4 +246,3 @@ def handle(action,d):
         raise ValueError("Use at most 100 prespecified groups.")
     data=_groups([tuple(map(_count,r)) for r in rows])
     return {"clustered":_cluster,"trend":_trend,"equity_index":_equity}[action](data)
-

@@ -49,6 +49,14 @@ def exercise(command, folder, env, cases, reference, label):
             check(math.isclose(observed, case["expected"], rel_tol=5e-5, abs_tol=1e-12),
                   f"{key}: outside five-significant-figure accuracy")
             results[key] = result
+        # Repeat the bound as a strict equivalence margin, then move one
+        # decimal unit either side of it. The Windows interval anchors the test.
+        from decimal import Decimal
+        upper = Decimal(reference["results"]["agreement_limits"]["table"][1][2])
+        for delta, decision in ((-1, "Not established"), (0, "Not established"), (1, "Yes")):
+            margin = upper + delta * Decimal("1e-17")
+            output = post("methods/agreement_limits", {"text": f"45,100,43,100,{margin}"})
+            check(output["table"][1][-1] == decision, f"Boundary mismatch at {margin}")
     compare(reference["results"], results, label)
     cells = sum(len(row) for result in results.values() for row in result["table"])
     print(f"{label} {version}: {len(results)} Windows responses matched, "

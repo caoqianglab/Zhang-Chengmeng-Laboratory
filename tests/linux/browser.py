@@ -1,4 +1,4 @@
-"""Synthetic browser regressions for the unpacked Linux distribution.
+"""Browser regressions for the unpacked Linux distribution.
 
 From the repository root with Python 3.11+, Node 22 and the full Chromium build:
 
@@ -6,8 +6,8 @@ From the repository root with Python 3.11+, Node 22 and the full Chromium build:
     npx playwright install --with-deps chromium
     python -B tests/linux/browser.py --archive dist/*.tar.gz
 
-Omit --archive to exercise the source tree with the same tests. No remote model,
-literature, or human research data are needed. Artifacts stay in a temporary folder.
+Omit --archive to exercise the source tree with the same tests. The suite uses
+synthetic inputs and the published Canadian example. Exports remain temporary.
 """
 import argparse
 import os
@@ -22,17 +22,17 @@ import zipfile
 
 from smoke import ROOT, check, serve, test_bundle
 
-# Explicit allow-list. Other legacy suites may load published survey fixtures,
-# start their own source host or depend on a particular workstation.
+# Each test uses the indicated host and synthetic or published inputs.
 SUITES = (
     "workflow", "paired", "demand", "toolkit", "model-memory", "memory-121",
     "provenance-121", "review-state", "guide", "voices.spec", "analytics-patch",
+    "return-report", "session-patch",
 )
 
 
 def verify_exports(output):
     ns = {"w": "http://schemas.openxmlformats.org/wordprocessingml/2006/main"}
-    for name in ("practice", "community", "toolkit"):
+    for name in ("practice", "community", "toolkit", "Canada-analysis", "Canada-community"):
         with zipfile.ZipFile(output / (name + ".docx")) as archive:
             check(archive.testzip() is None, "Corrupt " + name + " export")
             root = ET.fromstring(archive.read("word/document.xml"))
@@ -75,6 +75,9 @@ def main():
             command = test_bundle(args.archive.resolve(), folder, env)
         else:
             command = [sys.executable, "-I", "-B", str(ROOT / "platforms/linux/host.py")]
+        canada = (Path(command[0]).parent if args.archive else ROOT) / "validation/canada"
+        (output / "canada").mkdir()
+        shutil.copyfile(canada / "Canada-public.prism", output / "canada/Canada-public.prism")
         with serve(command, folder, env) as (url, _, _, post):
             print("Testing", post("status", {})["version"], args.channel, flush=True)
             for name in SUITES:
@@ -83,9 +86,8 @@ def main():
                 subprocess.run([node, str(script), url + "/"], cwd=folder,
                                env=env, check=True, timeout=240)
             verify_exports(output)
-    print(f"Passed {len(SUITES)} synthetic browser suites and 3 Word export checks.")
+    print(f"Passed {len(SUITES)} browser suites and 5 Word export checks.")
 
 
 if __name__ == "__main__":
     main()
-
