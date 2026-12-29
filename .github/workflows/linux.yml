@@ -1,0 +1,66 @@
+name: Linux release checks
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [platform-verification]
+    paths:
+      - ".github/workflows/linux.yml"
+      - "platforms/linux/**"
+      - "tests/linux/**"
+      - "app/**"
+      - "requirements.txt"
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    name: ${{ matrix.arch }} Ubuntu 22.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x86_64
+            runner: ubuntu-22.04
+          - arch: aarch64
+            runner: ubuntu-22.04-arm
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    env:
+      PYTHONUTF8: "1"
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Prepare an isolated build
+        run: |
+          test "$(uname -m)" = "${{ matrix.arch }}"
+          python -m venv .venv
+          echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
+          .venv/bin/python -m pip install --only-binary=:all: -r requirements.txt
+          .venv/bin/python -m pip check
+      - name: Test the shared engine and public worked example
+        run: |
+          PYTHONPATH="$PWD/app" python -B -m unittest discover -s tests -v
+          python -B tests/verify_canada.py
+          python -B tests/linux/smoke.py
+      - name: Build and test a fresh extraction
+        run: |
+          python -B platforms/linux/build.py
+          ( cd dist && sha256sum -c *.sha256 )
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ZCL-Linux-${{ matrix.arch }}
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 5
+          path: |
+            dist/*.tar.gz
+            dist/*.tar.gz.sha256
+

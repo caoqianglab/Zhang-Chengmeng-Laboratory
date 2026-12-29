@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+# Resolve symlinks before locating the private, relocatable runtime.
+here=$(dirname -- "$(readlink -f -- "$0")")
+exec "$here/runtime/zcl-host" "$@"
