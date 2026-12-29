@@ -1,21 +1,43 @@
 # Zhang Chengmeng’s Laboratory · 张橙萌的实验室
 
-**A Windows research workspace for transgender and gender-diverse health**
+**A research workspace for transgender and gender-diverse health on Windows and Linux**
 
-[**Download for Windows x64**](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.6.0/ZCL-1.6.0-Windows-x64.zip)　·　[Source code](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.6.0/ZCL-1.6.0-Source.zip)　·　[Worked study](validation/canada/README.md)　·　[Methods](docs/Methods.md)　·　[Release and checksums](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/tag/v1.6.0)
+| System | Portable download | Verify |
+| --- | --- | --- |
+| Windows · Intel or AMD 64-bit | [**Windows x64**](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.6.0/ZCL-1.6.0-Windows-x64.zip) | [SHA-256](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.6.0/SHA256SUMS.txt) |
+| Linux · Intel or AMD 64-bit | [**Linux x86_64**](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.6.0/ZCL-1.6.0-Linux-x86_64.tar.gz) | [SHA-256](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.6.0/ZCL-1.6.0-Linux-x86_64.tar.gz.sha256) |
+| Linux · ARM 64-bit | [**Linux aarch64**](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.6.0/ZCL-1.6.0-Linux-aarch64.tar.gz) | [SHA-256](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.6.0/ZCL-1.6.0-Linux-aarch64.tar.gz.sha256) |
+
+[Start on Linux](#start-on-linux) · [Worked study](validation/canada/README.md) · [Methods](docs/Methods.md) · [Source and verification](#verification-and-source) · [All downloads](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/tag/v1.6.0)
 
 ![Participatory research workflow from joint study planning through evidence review, analysis and the return of findings to communities.](figures/workflow.png)
 
 Who had an opportunity to receive care? Who wanted it? Who answered the question? Each choice of denominator changes what a study can say about access. The distinction becomes particularly important when respondents may describe themselves in several ways, when survey tables combine counts with weighted estimates, or when a service was received without having been requested.
 
-Zhang Chengmeng’s Laboratory brings these decisions into the same research record as the estimates they produce. A team can agree on a question with community partners, retrieve the published evidence, check the cells underlying an estimate, examine alternative interpretations and prepare separate reports for researchers and community readers. The statistical and qualitative workspaces run locally. **No account, model subscription or Python installation is required to use the Windows application.**
+Zhang Chengmeng’s Laboratory brings these decisions into the same research record as the estimates they produce. A team can agree on a question with community partners, retrieve the published evidence, check the cells underlying an estimate, examine alternative interpretations and prepare separate reports for researchers and community readers. The statistical and qualitative workspaces run locally. **No account, model subscription or Python installation is required to use either portable edition.**
 
 ## Start with a study
 
-1. Download the [Windows archive](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.6.0/ZCL-1.6.0-Windows-x64.zip) and extract the entire folder. Open **Zhang Chengmeng's Laboratory.exe**. The application opens a local workspace in the default browser. The accompanying **Guide.html** is an illustrated guide for offline reading.
+1. Extract the entire folder. On Windows, open **Zhang Chengmeng's Laboratory.exe**. On Linux, [start **ZCL**](#start-on-linux). The application opens a local workspace in the default browser. The accompanying **Guide.html** is an illustrated guide for offline reading.
 2. Choose **New study** to begin with an empty project. To explore a completed analysis, choose **Open** and select [Canada-public.prism](validation/canada/Canada-public.prism) in the `validation/canada` folder. It contains published aggregate counts and seven linked findings.
 3. Select **Save project** before refreshing or closing the tab. Save a new `.prism` file after each substantive revision. Passphrase protection is selected by default. Keep the passphrase and the original statistical inputs separately.
 4. Reopen a saved file with **Open**. When the session is complete, select **Local session** and stop the service. Each browser tab has its own working copy.
+
+## Start on Linux
+
+Run `uname -m` to identify your architecture. Download the matching archive and its SHA-256 file from the same row above. Open a terminal in your download directory and run
+
+```sh
+folder="ZCL-1.6.0-Linux-$(uname -m)"
+sha256sum -c "$folder.tar.gz.sha256" &&
+  tar -xzf "$folder.tar.gz" &&
+  cd "$folder" &&
+  ./ZCL
+```
+
+The application runs as a regular user on a glibc desktop with a current browser. Both architectures were tested on Ubuntu 22.04 and 24.04. For manual launch, run `./ZCL --no-browser` from the extracted folder and open the printed local address. To add an application menu entry, move the folder to its permanent location and run `./ZCL --install-desktop` there.
+
+Save the project before stopping the local service. To continue across operating systems, transfer your saved `.prism` file and open it in the other edition. Keep the passphrase separately. [Linux guide](platforms/linux/README.md) · [Windows and Linux verification](validation/linux/README.md)
 
 ## Contact and barriers can coexist
 
@@ -100,7 +122,9 @@ Open **Model assistant → Add API key**. Choose a provider and model, configure
 
 The 1.6.0 source passes **253 Python tests**. Browser checks cover paired reports, project reopening, community outputs and changes to linked evidence. In the Canadian example, independent calculations check **304 table cells and 138 numerical values**. [Verification and replication instructions](validation/README.md)
 
-To run from the [source archive](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.6.0/ZCL-1.6.0-Source.zip), use Python 3.11 on Windows and open PowerShell in the extracted directory.
+The [Linux source archive](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/archive/5a5927870cc1e83feafcd14099c28f0caf713e9e.zip) includes the shared research engine and browser interface, the native launcher and the [build instructions](platforms/linux/README.md#from-a-source-checkout). For an isolated source installation with Python 3.11, run `sh platforms/linux/start-source.sh` in the extracted directory. The [Linux verification record](validation/linux/README.md) covers both architectures and project exchange with Windows.
+
+To run from the [Windows source archive](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.6.0/ZCL-1.6.0-Source.zip), use Python 3.11 on Windows and open PowerShell in the extracted directory.
 
 ```powershell
 python -m venv build/venv
@@ -111,7 +135,7 @@ $env:PYTHONPATH = Join-Path $pwd 'app'
 & build/venv/Scripts/python.exe -B app/main.py
 ```
 
-The source includes [the Windows build script](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/blob/main/build/release.ps1). The portable application, public examples and source archive are available from [Releases](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases). The example directories identify the publications, adaptations and licenses for the material they contain. [Third-party notices](docs/Third-party-notices.txt) · [Lucide license](docs/Lucide-LICENSE.txt)
+The Windows source includes [the Windows build script](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/blob/main/build/release.ps1). The portable application, public examples and source archive are available from [Releases](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases). The example directories identify the publications, adaptations and licenses for the material they contain. [Third-party notices](docs/Third-party-notices.txt) · [Lucide license](docs/Lucide-LICENSE.txt)
 
 ## License and citation
 
