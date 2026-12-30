@@ -1,6 +1,8 @@
+<a name="en"></a>
+
 # Zhang Chengmeng’s Laboratory · 张橙萌的实验室
 
-**A research workspace for transgender and gender-diverse health on Windows and Linux**
+**A research workspace for transgender and gender-diverse health on Windows and Linux**　[简体中文 ↓](#zh-cn)
 
 | System | English edition | Simplified Chinese edition |
 | --- | --- | --- |
@@ -155,6 +157,170 @@ If you use Zhang Chengmeng’s Laboratory in research, we welcome a citation to 
 
 ---
 
-<sub>Zhang Chengmeng (formerly Zhang Chengyue) was a trans woman and methodologist. She completed her doctorate in her early twenties, and died of leukaemia. This workbench was built by her husband and her group members in her memory, and carries her name.</sub>
+<a name="zh-cn"></a>
 
-<sub>张橙萌（原名张澄悦），跨性别女性、方法学家，二十岁出头获博士学位，后因白血病离世。她的丈夫和课题组成员为纪念她，共同创建了这个以她命名的工作台。</sub>
+# 张橙萌的实验室 · Zhang Chengmeng’s Laboratory
+
+**面向跨性别与多元性别健康研究的工作台，支持 Windows 和 Linux**　[English ↑](#en)
+
+| 操作系统 | 英文版 | 简体中文版 |
+| --- | --- | --- |
+| Windows · Intel 或 AMD 64 位 | [**英文版**](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.7.0/ZCL-1.7.0-Windows-x64.zip) · [SHA-256](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.7.0/ZCL-1.7.0-Windows-x64.zip.sha256) | [**简体中文版**](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.7.0/ZCL-1.7.0-Windows-x64-zh-CN.zip) · [SHA-256](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.7.0/ZCL-1.7.0-Windows-x64-zh-CN.zip.sha256) |
+| Linux · Intel 或 AMD 64 位 | [**英文版**](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.7.0/ZCL-1.7.0-Linux-x86_64.tar.gz) · [SHA-256](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.7.0/ZCL-1.7.0-Linux-x86_64.tar.gz.sha256) | [**简体中文版**](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.7.0/ZCL-1.7.0-Linux-x86_64-zh-CN.tar.gz) · [SHA-256](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.7.0/ZCL-1.7.0-Linux-x86_64-zh-CN.tar.gz.sha256) |
+| Linux · ARM 64 位 | [**英文版**](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.7.0/ZCL-1.7.0-Linux-aarch64.tar.gz) · [SHA-256](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.7.0/ZCL-1.7.0-Linux-aarch64.tar.gz.sha256) | [**简体中文版**](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.7.0/ZCL-1.7.0-Linux-aarch64-zh-CN.tar.gz) · [SHA-256](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.7.0/ZCL-1.7.0-Linux-aarch64-zh-CN.tar.gz.sha256) |
+
+[在 Linux 上启动](#在-linux-上启动) · [分析实例](validation/canada/README.md) · [分析方法](docs/Methods.md) · [验证与源代码](#验证与源代码) · [全部下载](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/tag/v1.7.0)
+
+![参与式研究流程。从与社群伙伴共同规划研究，到评阅证据、分析数据，再到向社群反馈研究结果。](figures/workflow-zh-CN.png)
+
+谁有机会获得医疗服务？谁希望获得这些服务？又有谁回答了问卷中的这道题？分母选得不同，研究能说明的医疗服务可及性问题也随之改变。当受访者可以从多个角度描述自己的身份、调查表同时列出实际人数与加权估计值，或有人虽未提出需求却已获得服务时，区分这些人群尤其重要。
+
+张橙萌的实验室将每一项分析决策与由此得出的估计值保存在同一份研究记录中。研究团队可以与社群伙伴共同确定研究问题，检索已发表的证据，逐格核对估计值所依据的原始表格，考察其他可能的解释，并分别为研究者和社群读者编写报告。统计分析和质性研究都在本机完成。**使用任一语言的便携版均无需注册账号、订阅模型或安装 Python。**
+
+## 开始一项研究
+
+1. 将压缩包完整解压。在 Windows 上，打开 **Zhang Chengmeng's Laboratory.exe** 或 **张橙萌的实验室.exe**。请将中文版启动程序与 `zh-CN.txt` 保存在同一目录。在 Linux 上，请按说明[启动 **ZCL**](#在-linux-上启动)。程序会在默认浏览器中打开本地工作区。随附的 **Guide.html** 是可离线阅读的图文指南。两个语言版本共用项目格式和计算程序，切换版本后，研究者撰写的文字、导入的记录和数值结果都会保留。
+2. 选择 **新建研究**，从空白项目开始。若想查看一项已经完成的分析，请选择 **打开**，载入 `validation/canada` 目录中的 [Canada-public.prism](validation/canada/Canada-public.prism)。该项目包含已发表的汇总计数及与之关联的七项研究发现。
+3. 刷新或关闭浏览器标签页前，请选择 **保存项目**。每次进行实质性修改后，请另存一份 `.prism` 文件。工作台默认启用口令加密，请将口令与原始统计输入数据分开保管。
+4. 选择 **打开** 可重新载入已保存的文件。结束本次工作时，请在 **本地会话** 中选择 **停止本地服务**。各浏览器标签页中的工作副本彼此独立。
+
+## 在 Linux 上启动
+
+运行 `uname -m` 查看处理器架构。在上方下载表中，找到对应的架构和语言版本，下载同一单元格内的压缩包和 SHA-256 校验文件。使用[简体中文版](tools/locale/README.zh-CN.md)时，请在下方第一行的目录名末尾、右引号之前加上 `-zh-CN`。在下载目录打开终端，依次执行以下命令。
+
+```sh
+folder="ZCL-1.7.0-Linux-$(uname -m)"
+sha256sum -c "$folder.tar.gz.sha256" &&
+  tar -xzf "$folder.tar.gz" &&
+  cd "$folder" &&
+  ./ZCL
+```
+
+在使用 glibc 且装有较新版本浏览器的 Linux 桌面系统上，普通用户即可运行工作台。两种处理器架构均已在 Ubuntu 22.04 和 24.04 上通过测试。如需手动打开工作区，请在解压目录中运行 `./ZCL --no-browser`，再用浏览器访问终端显示的本地地址。若要将工作台加入应用程序菜单，请先将解压后的文件夹移至准备长期使用的位置，再在该目录中运行 `./ZCL --install-desktop`。
+
+停止本地服务前，请先保存项目。如需在另一种操作系统上继续工作，将已保存的 `.prism` 文件传到目标设备，再用相应版本打开即可。请单独保管口令。[Linux 使用指南](platforms/linux/README.md) · [Windows 与 Linux 验证记录](validation/linux/README.md)
+
+## 使用过服务，也可能遇到障碍
+
+**配对应答** 关注的是，在同一时期，有多少人既接触过某项服务，又在获取该服务时遇到过障碍？可以输入人数、按原文精度报告的百分比，或美国家庭脉搏调查（Household Pulse Survey）中按重复权重编号一一配对的 80 组汇总结果。若原文未报告两种经历的重叠情况，工作台会列出与已知数据相容的各项取值范围，并判断现有信息能否确定两组的高低次序。反映抽样不确定性的区间会单独列示。[实例、输入格式与计算公式](docs/Paired-reports.md)
+
+**当问卷将“需求未满足”和“已获得服务”列为互斥选项时**，请在 **配对应答** 中选择 **未满足与已获得为互斥选项**。由此，同一行已发表的数据就能回答两个问题。这道题的全部有效回答中，有多少比例表示需求尚未得到满足？在有需求的人中，又有多少比例尚未获得服务？比较两项服务时，换一个分母，次序就可能颠倒。工作台会检验计入四舍五入的影响后，次序是否仍会改变，以及需求总量的计算方式是否影响这一判断。[如何理解两个分母](docs/Demand.md)
+
+对于表格中缺失的信息，工作台还提供两项核查。如果两道题的有效应答者不同，只要能核实配对样本所保留的权重占比下限，就可以据此限定相应百分比的取值范围。比较两个互不重叠的群体时，如果只能向数据持有方多申请一个数字，应该选哪一组同时报告两种经历的比例？工作台可以比较这两种选择分别能把组间差异的取值范围缩小多少。若百分比经过四舍五入，工作台会考虑按相同精度可能得到的每一种答复，分别列出两种选择下剩余区间的最大宽度。研究团队可据此判断是否值得再向数据持有方申请信息，同时遵守对方的数据披露规则。
+
+## 分析实例：回避初级医疗服务
+
+在加拿大的一项调查中，689 位跨性别及非二元性别受访者均有为其提供初级医疗服务的医务人员。其中，**185 位受访者表示曾回避初级医疗服务**。论文报告的加权估计值为 **25.7%**，而用表中人数直接相除得到的比例为 **26.85%**。原表脚注解释了两者为何不同。表中的人数是实际应答人数，百分比则经过加权，以反映前一次调查的样本构成。[Tami 等，*Preventive Medicine Reports*，2022 年](https://doi.org/10.1016/j.pmedr.2022.101789)。
+
+[![Trans PULSE Canada 调查。核对原表计数，比较论文报告的加权估计值与未加权比例，并展示三个教育程度组的观察比例及 Wilson 置信区间。](figures/evidence-zh-CN.png)](validation/canada/README.md)
+
+下面的分析采用未加权计数。这个例子说明了为何在解释模型拟合出的趋势之前，应先看一看各组实际观察到的比例。
+
+| 教育程度（按本次分析分组） | 回避就医人数 / 总人数 | 样本比例 | Wilson 95% 置信区间 |
+|---|---:|---:|---:|
+| 高中及以下 | 18 / 80 | 22.50% | 14.73–32.79% |
+| 接受过部分高等教育 | 63 / 176 | 35.80% | 29.09–43.11% |
+| 取得高等教育学历 | 104 / 433 | 24.02% | 20.23–28.26% |
+
+三组总体比较显示，回避就医的比例存在组间差异（Pearson χ² = 9.709，自由度为 2，*p* = 0.00779）。按教育程度从低到高赋予等间距分值后，趋势检验得到 *z* = −1.087，*p* = 0.277。**观察比例最高的是中间组。** 如果只考察线性趋势，便会忽略样本的这一特征。以上比较是对已发表计数的二次分析。原论文另行报告了采用调查权重的分析结果。
+
+### 复现分析结果
+
+1. 在 **证据评阅** 中选中已纳入的文章，展开 **核对合计**。选择表 1 的第 1 个表格区域，将 C2 设为总数列，C4 和 C6 分别设为两个组成部分的计数列。核实两组互不重叠且合起来覆盖全部样本，确认选择后点击 **比较计数**。在 41 行数据中，30 行的分项之和与总数相符，2 行不符，另有 9 行因计数不全而无法核对。示例保留了原表中的数值，计算时排除了两行不相符的数据。
+2. 在 **数据分析** 中打开 [groups.csv](validation/canada/groups.csv)，选择 **分组事件计数**。将 **事件数**（分子）设为 `Avoided`，**总数**（分母）设为 `Total`，**组别标签** 设为 `Group`。点击 **运行分析**。将组别标签改回 **全部行 · 合并估计值** 后重新运行，即可得到合并结果 185/689。
+3. 打开 **方法工具箱**，将下面三行数据分别用于 **独立组比例比较**、**有序趋势检验** 和 **斜率不平等指数与相对不平等指数**。各行按教育程度从低到高排列，每行的第一个数为事件数，第二个数为该组总人数。
+
+   ```text
+   18,80
+   63,176
+   104,433
+   ```
+
+4. 选择 **添加研究发现**。在 **研究发现** 中补充背景信息，关联原始文献并审核结果解读。请保留 **观察或结果** 栏的原文，以便在导出的 Word 报告中保留可编辑的结果表。随后在 **报告与审计** 中对照查看研究记录和社群摘要。
+
+[研究资料与原始表格](validation/canada/README.md) · [研究记录（Word）](validation/canada/Canada-analysis.docx) · [社群摘要（Word）](validation/canada/Canada-community.docx) · [独立数值核验](validation/canada/numeric-check.csv)
+
+## 工作台记录了哪些研究决策
+
+### 哪些人计入分母
+
+**应答核查** 保留受访者对自身身份的多种描述，并区分未作答、明确拒答和未被问及三种情形。同一行中重复选择的同一选项只计一次。研究者可以保留受访者自己的表述，同时考察更换分母对比例的影响。[应答核查指南](docs/Response-audit.md)
+
+在服务研究中，**服务意愿与获得情况** 将希望获得服务与实际获得服务区分开来。在[挪威 TransNor 调查](validation/norway/README.md)中，161 位受访者表示希望获得咨询服务却未能获得。以 **回答该题的 567 人** 为分母，这一比例为 **28.40%**。以 **希望获得咨询服务的 442 人** 为分母，则为 **36.43%**。同样是这 161 人，两个分母分别揭示了服务可及性的不同侧面。[分母的选择与计算](docs/Denominators.md)
+
+### 哪些证据支持一项估计
+
+**研究指南** 为八个研究方向提供了可编辑的检索式与相应的研究方法。**文献检索** 支持检索 Europe PMC 和 Crossref，也可导入本地书目。**证据评阅** 将纳入资格与质量评价分开记录。研究者可以定位原文段落，查阅可获取的全文，导出结构化 JATS 表格，逐行核对合计数，再选取用于分析的单元格。基础证据一经修订，依赖该证据的研究发现便会重新进入审核流程。[文献检索与数据提取](docs/Evidence.md) · [研究指南](docs/Research-guide.md)
+
+### 受访者的叙述与定量估计如何相互印证，又有何分歧
+
+在 **研究设计** 中，合作伙伴可以记录研究的优先事项、决策权的分配以及向社群反馈结果的计划。**研究方案** 保存历次版本和修订理由。在 **质性研究** 中，两位评阅者可以独立编码经授权使用的文本片段，比对各自的编码，并将主题与定量结果联系起来。联合展示将不同意见与相应的估计值并列呈现，让读者看到这些分歧如何影响结果的解读。是否获准引用原文另行记录。[社群参与与质性研究方法](docs/Community.md)
+
+### 不同读者会收到哪些内容
+
+**研究发现** 将观察结果、证据来源和研究者的解读分别记录。在 **报告与审计** 中，面向社群的每一项陈述都附有研究问题、适用人群、计算方法、通俗解读，以及可私下提出更正请求的渠道。信息不完整的条目不会进入社群报告。读者可自愿填写反馈栏，通过纸质表格或交谈反馈意见。工作台不会自动发送任何内容。分享前，请检查多个数字结合起来是否可能泄露个人信息。
+
+## 分析方法
+
+方法工具箱收录了 **40 个计算工具**，另有六个入口通往相应的专题工作区。各指南列明了数据输入顺序、方法假设和计算实例。如需导入表格，可选择 **加载 CSV 或 TSV**。若首行为列名，请在加载前勾选 **将首行视为表头并跳过**。[模拟数据练习](examples/README.md)涵盖配对测量、服务可及性、荟萃分析和质性编码。
+
+| 研究任务 | 方法与文档 |
+|---|---|
+| 估计服务可及性的差异 | [结局缺失时的估计界限、服务路径、差异分解、分层比较与精确检验](docs/Advanced-access.md) |
+| 考察参与情况与调查设计 | [经聚类校正的比例、配对结局、有序趋势、不平等指数与等效性](docs/Survey-methods.md) |
+| 拟合模型并比较结局 | [连续结局、配对结局与分组结局](docs/Quantitative.md) · [二分类回归、效应量与秩比较](docs/Advanced-models.md) |
+| 评价测量与编码 | [有序分类的一致性与多名编码者之间的一致性](docs/Concordance.md) · [组内相关系数、配对等效性与 ROC 分析](docs/Research-methods.md) |
+| 评估稳健性 | [标准化、多重插补估计值合并与配对二分类结局的变化](docs/Composition.md) · [研究筛选与检索结果重叠](docs/Diagnostics.md) |
+| 综合多项独立研究 | [荟萃分析与影响分析](docs/Quantitative.md) · [随机效应荟萃回归与预测区间](docs/Research-methods.md) |
+
+## 模型辅助评阅（可选）
+
+打开 **模型助手 → 添加 API 密钥**。可以选择服务商和模型，配置获准使用的自定义接口，也可以连接受支持的本地模型服务。点击 **应用连接**，选择要附上的证据，核对接收地址和即将发送的完整消息，确认已获授权后再点击 **运行分析**。使用托管模型时，所选内容会发送给相应的服务商。
+
+**项目记忆** 可保存团队商定的术语、分析选择和报告偏好。每次请求时，请逐项勾选本次需要的记忆。**近期对话** 最多可附加此前五轮问答。重新打开项目时，已保存的记忆会恢复，默认均未勾选。若某条记忆来自结合所附材料生成的模型回答，在来源发生变化或重新打开项目后，需要再次审核。项目文件不保存密钥、连接设置或临时对话记录。只有主动选择 **添加为研究发现草稿**，回答才会以草稿形式写入研究发现。[模型连接与数据处理指南](docs/Models-and-data.md)
+
+## 验证与源代码
+
+1.7.0 版源代码通过了 **265 项 Python 测试**。浏览器测试涵盖配对应答、重新打开项目、生成面向社群的材料及关联证据的变更。加拿大调查实例还通过独立计算核对了 **304 个表格单元格和 138 个数值**。[验证记录与复现说明](validation/linux/README.md)
+
+[1.6.1 版跨平台测试](validation/linux/README.md#what-travels-with-a-project)在 Windows x64、Linux x86_64 和 Linux aarch64 上使用模拟研究数据测试了两个托管模型。全部 24 次请求均通过了相应检查，涵盖选定上下文、连续追问、清除对话，以及修改分母后再次使用该定义。
+
+[Linux 源码包](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.7.0/ZCL-1.7.0-Source.zip)包含共用的研究计算程序与浏览器界面、原生启动器及[构建说明](platforms/linux/README.md#from-a-source-checkout)。若要使用 Python 3.11 在独立环境中安装源码版，请在解压目录内运行 `sh platforms/linux/start-source.sh`。[Linux 验证记录](validation/linux/README.md)涵盖两种处理器架构以及与 Windows 之间的项目互通。
+
+如需从 [Windows 源码包](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.7.0/ZCL-1.7.0-Source.zip)运行程序，请在 Windows 上使用 Python 3.11，并在解压目录打开 PowerShell，依次执行以下命令。
+
+```powershell
+python -m venv build/venv
+& build/venv/Scripts/python.exe -m pip install -r requirements.txt
+$env:PYTHONPATH = Join-Path $pwd 'app'
+& build/venv/Scripts/python.exe -B -m unittest discover -s tests -v
+& build/venv/Scripts/python.exe -B tests/verify_canada.py
+& build/venv/Scripts/python.exe -B app/main.py
+```
+
+Windows 源码中包含 [Windows 构建脚本](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/blob/main/build/release.ps1)。便携版程序、公开示例与源码包均可从[发布页](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases)下载。各示例目录列明了原始出版物、对材料所作的改编及相应的许可协议。[第三方声明](docs/Third-party-notices.txt) · [Lucide 许可协议](docs/Lucide-LICENSE.txt)
+
+### 语言与字体
+
+启动时的界面语言由下载的软件包决定。如需在同一次会话中使用另一种语言，请新建浏览器标签页，在本地地址末尾加上 `zh/` 或 `en/`，然后打开已保存的项目。从源码启动时，在启动命令末尾加上 `--zh` 即可使用简体中文。更新翻译词条后，运行 `python -B tools/locale/build.py` 重新生成中文界面。
+
+中文界面、离线指南和可打印表单均使用仿宋。系统未安装仿宋时，程序会加载软件包随附的[朱雀仿宋](https://github.com/TrionesType/zhuque/releases/tag/v0.212)。该字体采用 [SIL 开放字体许可证](app/web/Zhuque-OFL.txt)。编辑 Word 报告时，若文字处理软件中没有仿宋，可安装软件包 `fonts/` 目录内的字体。英文版保留原有排版。
+
+## 许可与引用
+
+张橙萌的实验室采用 [MIT 许可证](LICENSE)发布，允许商业使用、修改和再分发。凡复制本软件的全部或实质性部分，均须保留版权声明和许可声明。[第三方组件](docs/Third-party-notices.txt)、[Lucide 图标](docs/Lucide-LICENSE.txt)及[已发表的研究材料](validation/README.md)分别沿用各自的许可协议。
+
+若您在研究中使用了张橙萌的实验室，欢迎引用实际使用的版本。引用完全自愿。文献管理软件可读取[引用元数据](CITATION.cff)。
+
+> caoqianglab. (2026). *Zhang Chengmeng’s Laboratory* (Version 1.7.0) [Computer software]. GitHub. https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/tag/v1.7.0
+
+---
+
+<p align="center">
+  <picture>
+    <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="figures/dedication-compact-dark.png">
+    <source media="(max-width: 700px)" srcset="figures/dedication-compact.png">
+    <source media="(prefers-color-scheme: dark)" srcset="figures/dedication-dark.png">
+    <img src="figures/dedication.png" width="760" alt="Zhang Chengmeng (formerly Zhang Chengyue) was a trans woman and methodologist. She completed her doctorate in her early twenties, and died of leukaemia. This workbench was built by her husband and her group members in her memory, and carries her name. 张橙萌（原名张澄悦），跨性别女性、方法学家，二十岁出头获博士学位，后因白血病离世。她的丈夫和课题组成员为纪念她，共同创建了这个以她命名的工作台。">
+  </picture>
+</p>
