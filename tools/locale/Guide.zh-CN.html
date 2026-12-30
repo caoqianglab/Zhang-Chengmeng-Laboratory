@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="张橙萌的实验室 1.7.0 操作指南。通过实际示例学习核对已发表的计数、运行分析、审阅并分享研究发现。">
+<title>快速入门 · 张橙萌的实验室 1.7.0</title>
+<style>
+:root{--navy:#142e4e;--ink:#234664;--blue:#155d93;--rose:#94365f;--sky:#d7efff;--pink:#ffdeec;--line:#b8d1e2;--paper:#fff}
+*{box-sizing:border-box;font-family:"Times New Roman",serif}
+body{margin:0;color:var(--ink);background:#eff7fd;font-size:clamp(1.05rem,1.6vw,1.19rem);line-height:1.49;overflow-wrap:anywhere}
+main{max-width:59rem;margin:auto;background:var(--paper);box-shadow:0 0 48px #22456c0d}
+section{padding:clamp(1.1rem,5vw,3.75rem);position:relative}
+section:before{content:"";position:absolute;inset:0 0 auto;height:6px;background:linear-gradient(90deg,#91cff5 0 32%,#ffbfd9 32% 45%,#fafcff 45% 55%,#ffbfd9 55% 68%,#91cff5 68%)}
+header,.label,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:.6rem 1.2rem;flex-wrap:wrap}
+header,.label{font-size:.8em;letter-spacing:.11em;text-transform:uppercase;color:var(--blue);font-weight:bold}
+header span:last-child,.label span{color:var(--rose)}
+h1,h2,h3,strong,th{color:var(--navy)}
+h1,h2,h3,p,figure,ol,pre,table,aside{margin:0}
+h1,h2{font-size:clamp(2rem,4vw,2.75rem);line-height:1.09;letter-spacing:-.018em;margin:.4em 0}
+h1{font-size:clamp(1.8rem,3.58vw,2.45rem)}
+h1 span{display:inline-block;font-size:.82em;letter-spacing:.015em}
+h3{font-size:1.3em;line-height:1.14;margin:1.18em 0 .33em}
+p+p{margin-top:.55em}
+.lead{font-size:1.14em;line-height:1.4}
+a{color:var(--blue);text-underline-offset:.16em;text-decoration-thickness:1px}
+a:hover{color:var(--rose)}
+a:focus-visible{outline:3px solid var(--rose);outline-offset:4px}
+nav,footer{font-size:.94em;margin-top:1.3em;padding:.72em 0;border-block:1px solid var(--line)}
+nav a{font-weight:bold;text-decoration:none}
+img{display:block;width:100%;height:auto;border:1px solid var(--line)}
+figure{margin:1.25em 0}
+figcaption,.source{font-size:.9em;line-height:1.38;margin-top:.58em}
+ol{padding-left:1.4em}
+li{padding-left:.26em}
+li+li{margin-top:.48em}
+li::marker{font-weight:bold;color:var(--rose)}
+code{font-size:1em;color:var(--blue);font-weight:bold}
+aside{margin-top:1.1em;padding:.84em 1.08em;background:#eff8ff;border-left:4px solid #78bbe7}
+.privacy{background:#fff3f8;border-color:#ec92b6}
+.privacy strong{color:var(--rose)}
+.split,.entry{display:grid;grid-template-columns:1fr 1fr;gap:1.55em}
+.split>div{border-top:3px solid #a5d9fb}
+.split>div+div{border-color:#ffc3dd}
+.split{margin-top:1.2em}
+.split h3{margin-top:.55em}
+.entry{grid-template-columns:1fr 9em;align-items:center;margin:.75em 0}
+pre{border-left:4px solid #78bbe7;background:#eff8ff;font-size:1.06em;line-height:1.35;padding:.52em 1em;font-variant-numeric:tabular-nums;user-select:all}
+table{width:100%;border-collapse:collapse;margin:1em 0;font-variant-numeric:tabular-nums;text-align:left}
+th,td{padding:.5em .65em;border-bottom:1px solid var(--line);vertical-align:top}
+thead{background:var(--sky)}
+tbody tr:nth-child(2){background:#fff3f8}
+tbody th{font-weight:normal}
+td:last-child,thead th:last-child{text-align:right}
+footer{border-bottom:0;margin-top:1.6em;justify-content:flex-start}
+footer a:last-child{margin-left:auto}
+@media screen and (max-width:650px){
+section{padding-block:1.75rem}
+.split,.entry{grid-template-columns:1fr;gap:.8em}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:.6em}
+h1 span{line-height:1.38}
+th,td{padding:.48em .32em}
+figure a{display:block}
+footer a:last-child{margin-left:0}
+}
+@page{margin:14mm 15mm}
+@media print{
+body{font-size:11.5pt;background:white;line-height:1.31;color:var(--navy)}
+main{max-width:none;box-shadow:none}
+section{padding:3.7mm 0 0}
+section+section{break-before:page}
+section:before{height:2pt;background:var(--navy);print-color-adjust:exact}
+nav,footer a:last-child{display:none}
+h1,h2{font-size:23pt}
+h3{margin-top:.86em}
+h1,h2,h3{break-after:avoid}
+figure,li,aside,table,.split,.entry,footer{break-inside:avoid}
+figure{margin:.85em 0}
+#canada img{max-height:102mm;object-fit:contain;width:auto;max-width:100%;margin:auto}
+a{color:inherit;text-decoration:none}
+aside,.split,footer{margin-top:.92em}
+p,li{orphans:2;widows:2}
+}
+</style>
+</head>
+<body>
+<main>
+<section id="start" aria-labelledby="title">
+<header><span>快速入门</span><span>Windows 和 Linux · 1.7.0 版</span></header>
+<h1 id="title">Zhang Chengmeng’s Laboratory · <span lang="zh-Hans">张橙萌的实验室</span></h1>
+<p class="lead">有多少受访者曾回避初级医疗服务？从一张已发表的表格出发，逐步核对计数、分析结果，再向社群伙伴解释这些数字的含义。</p>
+<nav aria-label="指南目录">
+<a href="#start">01 &nbsp; 首次使用</a><a href="#canada">02 &nbsp; 加拿大研究</a><a href="#compare">03 &nbsp; 数据分析</a><a href="#share">04 &nbsp; 审阅与分享</a>
+</nav>
+<figure>
+<a href="figures/workflow.png"><img src="figures/workflow.png" alt="与社群伙伴共同规划、评阅证据、分析数据并分享经审阅的研究发现。点击查看完整流程图。"></a>
+</figure>
+<h2>打开第一项研究</h2>
+<ol>
+<li>将程序完整解压至可信文件夹。保留各文件夹的原有位置，以便找到示例。在 Linux 上，进入解压目录并运行 <strong>./ZCL</strong>。在 Windows 上，打开 <strong>张橙萌的实验室.exe</strong>。默认浏览器将打开一项空白研究。两项练习均可离线完成，无需安装 Python、注册账户或连接模型。</li>
+<li>在软件中选择<strong>打开</strong>，选择 <code>validation/canada/Canada-public.prism</code>。该练习项目未经加密，包含公开发表的资料和汇总结果。请保留原文件，以供比较。</li>
+<li>开展自己的研究时，点击研究标题可编辑标题和研究问题。请使用不含个人信息的标题。通过<strong>研究设计</strong>与伙伴商定测量指标，并在分析前打开<strong>研究方案</strong>，记录纳入条件及报告方式。</li>
+</ol>
+<aside class="privacy"><strong>刷新页面、切换研究或关闭窗口前，请先保存。</strong>当前工作保存在标签页的内存中。选择<strong>保存项目</strong>，保持勾选<strong>使用口令加密</strong>，两次输入相同的口令，长度至少为十个字符。选择<strong>下载项目</strong>，确认新的 <code>.prism</code> 文件已保存。请将口令另行妥善保管，遗失后无法找回。</aside>
+<p class="source">继续研究时，选择<strong>打开</strong>并解锁已保存的副本。请另外保存原始统计文件。项目文件包含分析设置和结果，不含输入的原始表格。</p>
+</section>
+<section id="canada" aria-labelledby="check">
+<div class="label">02 &nbsp; 加拿大研究 <span>来源核查</span></div>
+<h2 id="check">追溯已发表的计数</h2>
+<p>本分析涉及 2020 年 9 至 10 月参加 Trans PULSE Canada 调查的 689 位跨性别及非二元性别受访者。所有受访者均有为其提供初级医疗服务的医务人员。其中有多少人报告曾回避初级医疗服务？</p>
+<h3>计算前先核对来源</h3>
+<ol>
+<li>在<strong>证据评阅</strong>中选择已纳入的文章。在<strong>原文阅读区</strong>展开<strong>核对合计</strong>。选择<strong>表 1</strong>、<strong>区域 1</strong>。将报告总数设为第 <strong>2</strong> 列，两组计数分别设为第 <strong>4</strong> 列和第 <strong>6</strong> 列。</li>
+<li>阅读表头及脚注。确认两组互不重叠、合并后覆盖全部样本，并且都使用未加权计数。选择<strong>比较计数</strong>。</li>
+<li>共 41 行数据，其中 30 行计数相符，9 行计数不完整。第 12 和 13 行报告的总数分别为 50 和 73，两组之和却分别为 41 和 82。请在笔记中同时保留两种计数，并在本次计算中排除这两行。</li>
+</ol>
+<figure>
+<a href="figures/evidence.png"><img src="figures/evidence.png" alt="加拿大调查表格核查、加权与原始百分比对照、三个教育程度组的比例及 95% 置信区间。点击查看大图。"></a>
+<figcaption>点表示各组观察到的比例，线段表示相应的 95% Wilson 置信区间。中间组的观察比例最高。</figcaption>
+</figure>
+<p><strong>为什么两个百分比不同？</strong>原文按 2019 年调查进行加权，估计值为 <strong>25.7%</strong>。用 185 除以 689，得到当前样本的未加权比例 <strong>26.85%</strong>。原表没有列出个人权重，因此仅凭计数无法重现已发表的加权百分比。</p>
+<p class="source">来源 · Trans PULSE Canada，<cite>Preventive Medicine Reports</cite>（2022 年），表 1。DOI 10.1016/j.pmedr.2022.101789 · PMC8979617 · CC BY 4.0。本练习对教育程度的组别名称作了简化。</p>
+</section>
+<section id="compare" aria-labelledby="groups">
+<div class="label">03 &nbsp; 数据分析 <span>分组事件计数</span></div>
+<h2 id="groups">比较三个组别</h2>
+<p>在<strong>数据分析</strong>中点击<strong>选择文件</strong>，载入 <code>validation/canada/groups.csv</code>。每行对应一个教育程度组。三组合计覆盖上述 689 位受访者，每人只计入一次。</p>
+<ol style="margin-top:.75em">
+<li>选择<strong>分组事件计数</strong>。将<strong>事件数</strong>设为 <code>Avoided</code>，<strong>总数</strong>设为 <code>Total</code>。<strong>组别标签</strong>保留为<strong>全部行</strong>。选择<strong>运行分析</strong>。预期结果为 185/689，95% Wilson 置信区间为 23.68% 至 30.28%。</li>
+<li>再次分析前，选择<strong>固定摘要</strong>，将草稿保存在<strong>研究发现</strong>中。如需每行的结果，请导出完整结果。将<strong>组别标签</strong>设为 <code>Group</code>，再次运行。请将所得结果与下表对照。</li>
+</ol>
+<table aria-label="按教育程度分组的回避初级医疗服务比例（未加权）">
+<thead><tr><th scope="col">教育程度</th><th scope="col">回避人数 / 总人数</th><th scope="col">比例</th></tr></thead>
+<tbody>
+<tr><th scope="row">高中及以下</th><td>18 / 80</td><td>22.50%</td></tr>
+<tr><th scope="row">接受过部分高等教育</th><td>63 / 176</td><td>35.80%</td></tr>
+<tr><th scope="row">取得高等教育学历</th><td>104 / 433</td><td>24.02%</td></tr>
+</tbody></table>
+<h3>组间有差异，是否就意味着存在稳定的趋势？</h3>
+<div class="entry"><p>在<strong>方法工具箱</strong>中分别试用下列两种方法。按原顺序把这三行数字粘贴到各自的计算器中，不加表头。每行依次为事件数和总数。选择<strong>计算</strong>。</p><pre aria-label="待粘贴的计数">18,80
+63,176
+104,433</pre></div>
+<div class="split">
+<div><h3>组间差异</h3><p><strong>独立组比例比较</strong>检验三个总体比例是否相等。Pearson χ²(2) = 9.709，<i>p</i> = 0.00779。观察结果支持组间存在差异。</p></div>
+<div><h3>线性趋势</h3><p><strong>有序趋势检验</strong>将三个教育程度等级视为等距。各组比例先升后降。检验结果为 <i>z</i> = −1.087，<i>p</i> = 0.277。支持线性趋势的证据较弱。</p></div>
+</div>
+<aside><strong>可参考以下方式报告结果</strong><p>“在本样本中，接受过部分高等教育的受访者报告回避初级医疗服务的比例最高。三个组别的比例未呈现明确的持续上升或下降趋势。”这些比较无法确定组间差异的原因。</p></aside>
+</section>
+<section id="share" aria-labelledby="report">
+<div class="label">04 &nbsp; 审阅与分享 <span>从结果到报告</span></div>
+<h2 id="report">让读者看清分母</h2>
+<p>开始第二项练习前，请保存加拿大研究项目。点击研究标题，选择<strong>新建研究</strong>并为练习命名。选择<strong>创建研究</strong>。在<strong>数据分析</strong>中载入 <code>examples/synthetic-paired.csv</code>，保持选中<strong>全部行</strong>。分别运行以下两项分析。</p>
+<div class="split">
+<div><h3>随时间发生的变化</h3><p>选择<strong>配对变化</strong>。将<strong>结局</strong>设为 <code>wellbeing_week8</code>，<strong>基线测量值</strong>设为 <code>wellbeing_initial</code>。120 对完整记录的平均变化为 +0.2333 分。</p></div>
+<div><h3>截至第八周的服务获得情况</h3><p>选择<strong>事件比例</strong>。将<strong>结局</strong>设为 <code>access_outcome</code>，<strong>事件取值</strong>设为 <code>Yes</code>。预期结果为 144 份回答中有 74 份肯定回答。全部 144 份记录均有服务获得数据，其中 24 份缺少随访评分。</p></div>
+</div>
+<h3>一个人能否既获得过服务，也遇到过障碍？</h3>
+<p>如果一项调查将“想获得但未获得服务”与“已经获得服务”分开计数，请打开<strong>配对应答</strong>，选择<strong>未满足与已获得为互斥选项</strong>。输入一项服务的公开百分比，也可输入两项适用条件相同的服务数据。工作台会对比两种未满足需求比例，一种以该题全部回答为分母，另一种以报告有需求的人为分母。<a href="docs/Demand.md">计算示例及解读</a></p>
+<p>对于两道可能同时回答“是”的问题，请打开<strong>配对应答</strong>。输入调查所指的时间范围、目标人群以及基于同一分母的边际值。如不清楚重叠情况，请留空。通过比较，判断表中缺失的信息是否会改变差异方向。若两题分母不同，请先取得每题保留在配对记录中的权重，再选择<strong>分母不同</strong>。已有两组配对边际值时，可选定指标，比较再获知一个重叠数能带来多少信息。如果输入的是经过舍入的数字，结果将显示以相同精度补充一次答复后，区间仍可能有多宽。<a href="docs/Paired-reports.md">计算示例与公式</a></p>
+<h3>为目标读者准备报告</h3>
+<ol>
+<li>请单独保存使用合成数据得到的练习结果。重新打开已保存的加拿大研究副本，在<strong>研究发现</strong>中编辑已固定的草稿。核实来源、分母和不确定性。准备社群报告时，填写五项内容，分别为具体问题、符合条件的人群、计算方法、结果解读及私密反馈渠道。批准发布前，与目标读者共同审阅措辞。</li>
+<li>在<strong>报告与审计</strong>中，选择<strong>研究记录</strong>可查看技术细节，选择<strong>社群摘要</strong>可查看已获批准的通俗解读。选好章节，与伙伴核对预览，然后选择<strong>导出 Word</strong>或<strong>导出文本</strong>。</li>
+</ol>
+<aside class="privacy"><strong>分享前请逐一检查文件。</strong>报告、CSV 文件、图表及模型运行记录均未加密。请检查可能暴露身份的引文、人数较少的分组，以及通过合并表格可能反推出的计数。与伙伴商定每个文件可分享给哪些人。</aside>
+<h3>按需使用模型助手</h3>
+<p>在线检索会将检索词发送至数据库。远程模型请求会将获准发送的内容交给服务商，并可能产生费用。在<strong>模型助手</strong>中，选择获准使用的本地服务器，或通过<strong>添加 API 密钥</strong>连接服务商。输入模型名称，选择<strong>应用连接</strong>。仅在密钥专用输入框中填写密钥。提交后该输入框会清空。</p>
+<p>仅选择获准使用的资料。核对发送目标、指令和消息全文，确认授权后再选择<strong>运行分析</strong>。请对照原文核实各项回复。</p>
+<p>通过<strong>添加记忆</strong>可记录项目偏好。勾选记忆以启用，并保存项目以保留记忆。重新打开项目时，记忆默认未勾选。<strong>近期对话</strong>最多可包含本次会话中的五轮问答。<strong>清空对话</strong>不会删除项目记忆。已保存的项目不含密钥、连接设置或临时对话。</p>
+<footer aria-label="本地阅读材料"><strong>延伸阅读</strong><a href="docs/Evidence.md">证据评阅</a><a href="docs/Quantitative.md">数据分析</a><a href="docs/Models-and-data.md">模型与隐私</a><a href="#start">返回顶部 ↑</a></footer>
+</section>
+</main>
+</body>
+</html>

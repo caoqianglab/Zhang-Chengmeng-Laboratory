@@ -15,7 +15,7 @@ def main():
     cases = json.loads((ROOT / "tests/methods_reference.json").read_text("utf-8"))["methods"]
     with tempfile.TemporaryDirectory(prefix="Windows parity ") as tmp:
         version, _ = exercise([str(exe)], Path(tmp), os.environ.copy(), cases, reference, "Windows build")
-    check(version == "1.6.1", "Unexpected release")
+    check(version == "1.7.0", "Unexpected release")
     dest = ROOT / "dist"
     dest.mkdir(exist_ok=True)
     folder = f"ZCL-{version}-Windows-x64"

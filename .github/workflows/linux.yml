@@ -3,12 +3,13 @@ name: Linux release checks
 on:
   workflow_dispatch:
   push:
-    branches: [platform-verification, zcl-fixes-161]
+    branches: [platform-verification, zcl-language-170]
     paths:
       - ".github/workflows/linux.yml"
       - "platforms/linux/**"
       - "tests/**"
       - "app/**"
+      - "tools/locale/**"
       - "requirements.txt"
 
 permissions:
@@ -48,6 +49,7 @@ jobs:
           .venv/bin/python -m pip check
       - name: Test the shared engine and public worked example
         run: |
+          python -B tools/locale/build.py --check
           PYTHONPATH="$PWD/app" python -B -m unittest discover -s tests -v
           mkdir -p "$RUNNER_TEMP/verification/tests"
           cp tests/verify_canada.py "$RUNNER_TEMP/verification/tests/"
@@ -87,6 +89,11 @@ jobs:
           path: |
             dist/transfer.json
             dist/*.tar.gz.sha256
+      - name: Package and verify the Simplified Chinese edition
+        run: |
+          python -B tools/locale/package.py dist/*.tar.gz
+          python -B tests/linux/chinese.py --archive dist/*-zh-CN.tar.gz
+          (cd dist && sha256sum -c *.sha256)
       - uses: actions/upload-artifact@v6
         with:
           name: ZCL-Linux-${{ matrix.arch }}
@@ -122,9 +129,10 @@ jobs:
         run: |
           cd dist
           sha256sum -c *.sha256
-          tar -xzf *.tar.gz
+          tar -xzf ZCL-*-Linux-$(uname -m).tar.gz
           ( cd ZCL-*/ && sha256sum --quiet -c CONTENTS.sha256 )
           python3 -B ../tests/linux/lifecycle.py ZCL-*/
+          python3 -B ../tests/linux/chinese.py --no-browser-tests --archive *-zh-CN.tar.gz
 
   windows-baseline:
     name: Windows x64 parity build
@@ -165,6 +173,10 @@ jobs:
           if ($LASTEXITCODE) { throw 'Windows browser checks' }
           & $py -B tests/linux/windows_package.py
           if ($LASTEXITCODE) { throw 'Windows package' }
+          & $py -B tools/locale/package.py (Get-Item dist/*.zip).FullName
+          if ($LASTEXITCODE) { throw 'Chinese package' }
+          & $py -B tests/linux/chinese.py --archive (Get-Item dist/*-zh-CN.zip).FullName
+          if ($LASTEXITCODE) { throw 'Chinese application' }
       - uses: actions/upload-artifact@v6
         with:
           name: ZCL-Windows-x64

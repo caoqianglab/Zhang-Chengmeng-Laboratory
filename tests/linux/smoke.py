@@ -80,9 +80,9 @@ def serve(command, folder, env):
             raise RuntimeError(f"Workspace exited with status {process.returncode}")
         token = re.search(r'<meta name="prism" content="([^"]+)">', page).group(1)
 
-        def post(path, data, *, origin=url, secret=token, expected=200):
+        def post(path, data, *, origin=url, secret=token, expected=200, zh=False):
             req = urllib.request.Request(url + "/api/" + path, json.dumps(data).encode(), {
-                "Content-Type": "application/json", "X-Prism": secret, "Origin": origin})
+                "Content-Type": "application/json", "X-Prism": secret, "Origin": origin, **({"X-ZCL-Language": "zh-CN"} if zh else {})})
             try:
                 res = CLIENT.open(req, timeout=60)
             except urllib.error.HTTPError as exc:

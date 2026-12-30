@@ -63,7 +63,7 @@ const cases={
   }
   await p.evaluate(()=>P.go('home'))
   await sel('#heroStart').waitFor()
-  assert.equal((await sel('#heroStart').innerText()).trim(),'Edit study')
+  assert.equal((await sel('#heroStart').innerText()).trim(),process.env.ZCL_CHINESE==='1'?'编辑研究':'Edit study')
   await p.evaluate(()=>{P.state().title='Methods · synthetic calculations';P.state().notes.forEach(n=>n.reviewed=true);P.go('reports')})
   await sel('#pwPreview table').first().waitFor()
   assert.equal(await sel('#pwPreview table').count(),40)

@@ -24,7 +24,7 @@ if(!/^http:\/\/127\.0\.0\.1:\d+\/$/.test(url))throw Error('Use a local test work
  try{
   await p.goto(url+'#assistant')
   await $('#aiConnect').waitFor()
-  assert((await p.title()).includes("Zhang Chengmeng's Laboratory"))
+  assert((await p.title()).includes(process.env.ZCL_CHINESE==='1'?'张橙萌的实验室':"Zhang Chengmeng's Laboratory"))
   await $('#aiConnect').click()
   assert.equal(await $('#cxProvider').inputValue(),'custom')
   await $('#cxFormat').selectOption('json');await $('#cxAuth').selectOption('header')

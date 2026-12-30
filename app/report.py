@@ -25,9 +25,10 @@ def table_widths(values,n):
     if not transfer:return [equal]*n
     return [equal+transfer*(up/sum(grow)-down/sum(room)) for up,down in zip(grow,room)]
 
-def render(data):
+def render(data,chinese=False):
+    brand='张橙萌的实验室' if chinese else "Zhang Chengmeng's Laboratory"
     doc=Document()
-    t=clean(data.get('title','Study record'))
+    t=clean(data.get('title','研究记录' if chinese else 'Study record'))
     sections=data.get('sections',[])
     if not isinstance(sections,list) or not sections or len(sections)>120 or sum(len(str({k:v for k,v in sec.items() if k!='png'})) for sec in sections if isinstance(sec,dict))>1750000 or sum(1 for sec in sections if isinstance(sec,dict) and sec.get('png'))>2:raise ValueError('Choose at least one section and keep the report below 1.75 million characters.')
     meta=doc.core_properties;meta.title=t[:200];meta.author='';meta.last_modified_by='';meta.comments=''
@@ -35,15 +36,16 @@ def render(data):
     page.left_margin=page.right_margin=Inches(.85);page.top_margin=page.bottom_margin=Inches(.82)
     def typ(r,size=11,b=False,col='162E4B'):
         r.font.name='Times New Roman';r.font.size=Pt(size);r.bold=b;r.font.color.rgb=RGBColor.from_string(col)
+        if chinese:r._r.get_or_add_rPr().rFonts.set(qn('w:eastAsia'),'宋体')
         return r
     base=doc.styles['Normal'];base.font.name='Times New Roman';base.font.size=Pt(11);base.paragraph_format.space_after=Pt(6)
     def caption(line,level):
         p=doc.add_paragraph(style='Title' if level==0 else 'Heading 1')
         p.paragraph_format.keep_with_next=True;p.paragraph_format.space_before=Pt(12)
         typ(p.add_run(clean(line)),16 if level else 23,True);return p
-    typ(page.header.paragraphs[0].add_run('Zhang Chengmeng\'s Laboratory     /     '+clean(data.get('kind','RESEARCH RECORD')).upper()),9,True,'346B90')
+    typ(page.header.paragraphs[0].add_run(brand+'     /     '+clean(data.get('kind','研究记录' if chinese else 'RESEARCH RECORD')).upper()),9,True,'346B90')
     f=page.footer.paragraphs[0];f.alignment=WD_ALIGN_PARAGRAPH.RIGHT
-    typ(f.add_run('Zhang Chengmeng\'s Laboratory    ·    1.6.1       /       '),9,False,'445B76')
+    typ(f.add_run(brand+'    ·    1.7.0       /       '),9,False,'445B76')
     num=OxmlElement('w:fldSimple');num.set(qn('w:instr'),'PAGE');f._p.append(num)
     caption(t,0)
     cells=0
@@ -63,7 +65,7 @@ def render(data):
                 if not raw.startswith(b'\x89PNG\r\n\x1a\n') or w!=2580 or h>2600 or h<400 or len(raw)>1500000:raise ValueError()
                 g=doc.add_picture(BytesIO(raw),width=Inches(6.45))
                 if h<=1800:doc.paragraphs[-1].paragraph_format.keep_with_next=True
-                g._inline.docPr.set('descr',clean(s.get('heading',''))+' interval estimates. Numerical values follow in the table.')
+                g._inline.docPr.set('descr',clean(s.get('heading',''))+('区间估计。具体数值见下表。' if chinese else ' interval estimates. Numerical values follow in the table.'))
             except Exception:raise ValueError('Could not embed the interval graphic.')
         values=s.get('rows')
         if values is None or values==[]:continue
