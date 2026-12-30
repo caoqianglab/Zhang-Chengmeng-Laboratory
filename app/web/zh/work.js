@@ -117,7 +117,7 @@ const pretty=r=>[r.summary,r.methods,r.digest?'源文件 SHA-256 '+r.digest:''].
 async function wordSections(selected){
  return Promise.all(selected.map(async({chart,heading,text,rows})=>{
  const section={heading,text,rows};if(!chart)return section
- const url=URL.createObjectURL(new Blob([chart],{type:'image/svg+xml;charset=utf-8'}))
+ const url=URL.createObjectURL(new Blob([await P.withFangSong(chart)],{type:'image/svg+xml;charset=utf-8'}))
  try{
   let img=new Image();img.src=url;await img.decode()
   let canvas=document.createElement('canvas');canvas.width=img.naturalWidth*3;canvas.height=img.naturalHeight*3

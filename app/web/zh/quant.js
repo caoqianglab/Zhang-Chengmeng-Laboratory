@@ -41,7 +41,7 @@ function chart(r, omit=false) {
   const axis=height-53;
   const clean=x=>text(String(x??'').replace(/[\x00-\x1F]/g,' '));
   const tr=(x,y,str,len,b=false,color='#233d57',align='start')=>`<text x="${x}" y="${y}" fill="${color}" font-size="14" font-weight="${b?650:400}" text-anchor="${align}" ${len?`textLength="${len}" lengthAdjust="spacingAndGlyphs"`:''}>${clean(str)}</text>`;
-  let svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img" aria-label="${clean(r.title)}" font-family="Segoe UI, Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif"><title>${clean(r.title)} · ${omit?'逐项剔除':'区间估计'}</title><rect width="100%" height="100%" fill="white"/>`;
+  let svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img" aria-label="${clean(r.title)}" font-family="FangSong, 仿宋, fangsong, serif"><title>${clean(r.title)} · ${omit?'逐项剔除':'区间估计'}</title><rect width="100%" height="100%" fill="white"/>`;
   const line=(x,y,a,b,c='#d5e2ed',w=1,dash='')=>`<line x1="${x}" y1="${y}" x2="${a}" y2="${b}" stroke="${c}" stroke-width="${w}" ${dash?'stroke-dasharray="'+dash+'"':''}/>`;
   const headline=Array.from(String(r.title)).slice(0,54).join("")+(Array.from(String(r.title)).length>54?'…':'');
   svg+=tr(12,22,headline,0,true)+tr(12,52,omit?'剔除的研究':r.meta?'研究':r.axis==='Coefficient'?'模型项':'分层',0,true)+tr(619,52,'估计值 [95% 区间]',0,true);
@@ -119,8 +119,8 @@ function output(el,s,mode,r){
     delete s.quant[mode];P.save('已移除定量分析结果');P.refresh();
   }});
   click('pin',()=>P.pin({title:r.title,body:[r.summary,r.methods,'源文件 SHA-256 '+String(r.digest)].join('\n'),source:model?'证据综合':'数据分析'}));
-  click('svg',()=>P.download(mode+'-intervals.svg',chart(r),'image/svg+xml'));
-  click('omission',()=>P.download(mode+'-influence.svg',chart(r,true),'image/svg+xml'));
+  click('svg',()=>P.fontDownload(mode+'-intervals.svg',chart(r),'image/svg+xml'));
+  click('omission',()=>P.fontDownload(mode+'-influence.svg',chart(r,true),'image/svg+xml'));
   click('csv',()=>downloadCSV(mode+'-estimates.csv',r.table));
   click('contrasts',()=>downloadCSV(mode+'-contrasts.csv',r.contrast));
   click('infcsv',()=>downloadCSV(mode+'-refits.csv',r.sensitivity));

@@ -4,4 +4,5 @@
 *.prism -text
 *.svg -text
 *.png binary
+*.ttf binary
 *.docx binary

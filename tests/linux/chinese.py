@@ -87,5 +87,6 @@ if __name__ == "__main__":
         folder = Path(tmp).resolve()
         (folder / "validation").mkdir()
         env = {k: v for k, v in os.environ.items() if not k.upper().endswith(("_KEY", "_TOKEN", "_SECRET"))}
+        env.setdefault("CHANNEL", "chromium")
         env.update(ZCL_CHINESE="1", XDG_DATA_HOME=str(folder / "menu"), PYTHONUTF8="1")
         test(launch(args.archive, folder, env), folder, env, not args.no_browser_tests)

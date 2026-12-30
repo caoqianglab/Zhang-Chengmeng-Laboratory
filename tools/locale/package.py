@@ -21,6 +21,13 @@ WIN_EXE = "Zhang Chengmeng's Laboratory.exe"
 ZH_EXE = "张橙萌的实验室.exe"
 MARKER = "zh-CN.txt"
 MANIFEST = "CONTENTS.sha256"
+FONT = "ZhuqueFangsong-Regular.ttf"
+
+
+def additions():
+    """Resources beside the launcher, accessible offline outside the runtime."""
+    yield MARKER, b"zh-CN\n"
+    yield f"fonts/{FONT}", (HERE.parents[1] / "app" / "web" / FONT).read_bytes()
 
 
 def checksum(path):
@@ -68,9 +75,11 @@ def windows(source, target, root, dest, docs):
             hashes[name] = digest.hexdigest()
         if not {ZH_EXE, *docs}.issubset(hashes):
             raise ValueError("Missing Windows executable or guide")
-        marker = b"zh-CN\n"
-        out.writestr(f"{dest}/{MARKER}", marker)
-        hashes[MARKER] = hashlib.sha256(marker).hexdigest()
+        for name, data in additions():
+            if name in seen:
+                raise ValueError(f"Duplicate bundle resource: {name}")
+            out.writestr(f"{dest}/{name}", data)
+            hashes[name] = hashlib.sha256(data).hexdigest()
         out.writestr(f"{dest}/{MANIFEST}", manifest(hashes))
     with zipfile.ZipFile(target) as check:
         if check.read(f"{dest}/{MANIFEST}") != manifest(hashes):
@@ -144,12 +153,18 @@ def linux(source, target, root, dest, docs):
                 if link not in hashes:
                     raise ValueError(f"Missing link target: {name}")
                 hashes[name] = hashes[link]
-        for name in (MARKER, MANIFEST):
-            data = b"zh-CN\n" if name == MARKER else manifest(hashes)
+        for name, data in additions():
+            if name in seen:
+                raise ValueError(f"Duplicate bundle resource: {name}")
             info = tarfile.TarInfo(f"{dest}/{name}")
             info.mode, info.size = 0o644, len(data)
             out.addfile(info, io.BytesIO(data))
             hashes[name] = hashlib.sha256(data).hexdigest()
+        data = manifest(hashes)
+        info = tarfile.TarInfo(f"{dest}/{MANIFEST}")
+        info.mode, info.size = 0o644, len(data)
+        out.addfile(info, io.BytesIO(data))
+        hashes[MANIFEST] = hashlib.sha256(data).hexdigest()
     with tarfile.open(target, "r:gz") as check:
         remaining = set(hashes)
         for info in check:

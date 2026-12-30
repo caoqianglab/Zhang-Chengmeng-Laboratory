@@ -13,11 +13,23 @@ assert(/^http:\/\/127\.0\.0\.1:\d+\/$/.test(url))
     page.on('dialog', d=>d.accept())
     page.setDefaultTimeout(8000)
     const $ = sel=>page.locator(sel)
+    // Emulate a machine without a locally installed Chinese font.
+    const session=await page.context().newCDPSession(page)
+    await session.send('DOM.enable')
+    await session.send('CSS.enable')
+    await session.send('CSS.setLocalFontsEnabled',{enabled:false})
     await page.goto(url)
     await $('#heroStart').waitFor()
     assert.equal(await $('html').getAttribute('lang'),'zh-CN')
     assert((await $('footer.dedication').textContent()).includes('张橙萌（原名张澄悦）'))
     assert.equal(await $('footer.dedication').evaluate(e=>getComputedStyle(e).color),'rgb(71, 87, 102)')
+    const fangSong = () => page.evaluate(async()=>{
+      await document.fonts.ready
+      const samples=await document.fonts.load('16px FangSong','张橙萌的实验室 Methods 125')
+      return samples.some(f=>f.status==='loaded') &&
+        Array.from(document.querySelectorAll('body,body *')).filter(n=>n.getClientRects().length&&n.textContent.trim())
+          .every(n=>getComputedStyle(n).fontFamily.startsWith('FangSong'))
+    })
     const pages=await $('#nav a').evaluateAll(a=>a.map(x=>x.hash))
     assert.equal(pages.length,15)
     for(const width of [1440,1024,390]) {
@@ -26,6 +38,7 @@ assert(/^http:\/\/127\.0\.0\.1:\d+\/$/.test(url))
         await page.evaluate(hash=>P.go(hash.slice(1)),hash)
         await page.waitForFunction(hash=>document.querySelector('#nav a.active')?.hash===hash,hash)
         assert.deepEqual(errors,[])
+        if(width===1440)assert(await fangSong(),'FangSong '+hash)
         assert(await $('#mount').evaluate(el=>el.innerText.trim().length>0),hash)
         assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),width+' '+hash)
         assert(await page.evaluate(()=>document.querySelector('footer.dedication').getBoundingClientRect().top>=document.querySelector('#main').getBoundingClientRect().bottom-1),hash)
@@ -36,6 +49,37 @@ assert(/^http:\/\/127\.0\.0\.1:\d+\/$/.test(url))
         }
       }
     }
+    const doc=await session.send('DOM.getDocument')
+    const node=await session.send('DOM.querySelector',{nodeId:doc.root.nodeId,selector:'footer.dedication'})
+    const used=await session.send('CSS.getPlatformFontsForNode',{nodeId:node.nodeId})
+    assert(used.fonts.some(f=>f.isCustomFont && f.glyphCount>10),JSON.stringify(used.fonts))
+    await session.send('CSS.setLocalFontsEnabled',{enabled:true})
+    await page.setViewportSize({width:1280,height:800})
+    await page.evaluate(()=>P.go('design'))
+    await $('.v-tabs [data-v-key="items"]').click()
+    await $('.v-shell [name=label]').fill('示例问卷 / Test')
+    await $('.v-shell [name=type]').selectOption('text')
+    await $('.v-shell [type=submit]').click()
+    const [form] = await Promise.all([page.waitForEvent('download'),$('[data-v-act="print"]').click()])
+    const html=fs.readFileSync(await form.path(),'utf8')
+    assert(html.includes('示例问卷')&&html.includes('font/ttf;base64,')&&html.includes('SIL OPEN FONT LICENSE'))
+    const formPage = await browser.newPage()
+    await formPage.setContent(html)
+    assert(await formPage.evaluate(async()=>{
+      await document.fonts.ready
+      return document.fonts.check('16px FangSong','问卷')&&getComputedStyle(document.querySelector('h1')).fontFamily.startsWith('FangSong')
+    }))
+    await formPage.close()
+    assert(await page.evaluate(async()=>{
+      const svg=await P.withFangSong(P.forest({title:'比例复核',points:[['示例',0.5,0.4,0.6]],axis:'Proportion'}))
+      const element=new DOMParser().parseFromString(svg,'image/svg+xml')
+      const image=new Image()
+      image.src=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}))
+      try {
+        await image.decode()
+        return image.naturalWidth===860 && !element.querySelector('parsererror') && svg.includes('font/ttf;base64,')
+      } finally {URL.revokeObjectURL(image.src)}
+    }),'portable chart')
     const title='Study · 研究 · Context / Methods'
     const save=async()=>{
       await $('#save').click()

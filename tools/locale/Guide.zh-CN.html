@@ -7,7 +7,9 @@
 <title>快速入门 · 张橙萌的实验室 1.7.0</title>
 <style>
 :root{--navy:#142e4e;--ink:#234664;--blue:#155d93;--rose:#94365f;--sky:#d7efff;--pink:#ffdeec;--line:#b8d1e2;--paper:#fff}
-*{box-sizing:border-box;font-family:"Times New Roman",serif}
+@font-face{font-family:'ZCL FangSong';src:local('FangSong'),local('仿宋'),url('fonts/ZhuqueFangsong-Regular.ttf') format('truetype');font-display:swap}
+*{box-sizing:border-box}
+*,*::before,*::after,*::marker{font-family:'ZCL FangSong','FangSong','仿宋',serif!important}
 body{margin:0;color:var(--ink);background:#eff7fd;font-size:clamp(1.05rem,1.6vw,1.19rem);line-height:1.49;overflow-wrap:anywhere}
 main{max-width:59rem;margin:auto;background:var(--paper);box-shadow:0 0 48px #22456c0d}
 section{padding:clamp(1.1rem,5vw,3.75rem);position:relative}
@@ -81,6 +83,21 @@ a{color:inherit;text-decoration:none}
 aside,.split,footer{margin-top:.92em}
 p,li{orphans:2;widows:2}
 }
+.cn-diagram{display:block;width:100%;height:auto;overflow:hidden;outline:1px solid var(--line);background:#fff;fill:#142e4e;font-size:20px;font-variant-numeric:tabular-nums}
+.cn-diagram .portrait{display:none}
+.cn-original{display:block;text-align:right;font-size:.82em;margin-top:.4em}
+@media screen and (max-width:770px){
+.cn-diagram .landscape{display:none}
+.cn-diagram .portrait{display:inline}
+.cn-workflow{aspect-ratio:480/754}
+.cn-evidence{aspect-ratio:480/1088}
+}
+@media print{
+.cn-diagram{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.cn-original{display:none}
+.cn-workflow{max-width:175mm;margin:auto}
+.cn-evidence{max-width:149mm;margin:auto}
+}
 </style>
 </head>
 <body>
@@ -93,7 +110,108 @@ p,li{orphans:2;widows:2}
 <a href="#start">01 &nbsp; 首次使用</a><a href="#canada">02 &nbsp; 加拿大研究</a><a href="#compare">03 &nbsp; 数据分析</a><a href="#share">04 &nbsp; 审阅与分享</a>
 </nav>
 <figure>
-<a href="figures/workflow.png"><img src="figures/workflow.png" alt="与社群伙伴共同规划、评阅证据、分析数据并分享经审阅的研究发现。点击查看完整流程图。"></a>
+<svg class="cn-diagram cn-workflow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 408" preserveAspectRatio="xMinYMin meet" role="img" aria-labelledby="flow-name flow-desc">
+<title id="flow-name">跨性别与多元性别健康参与式研究流程</title>
+<desc id="flow-desc">与社群伙伴共同确定研究问题，筛选文献并核查计数，比较各组并报告不确定性，共同审阅通俗解读。可在本地保存项目、导出图表并在 Word 中编辑报告。</desc>
+<defs>
+<linearGradient id="wf-sky" x2="0.95" y2="0.22"><stop offset="0" stop-color="#eaf7ff"/><stop offset=".56" stop-color="#eaf7ff"/><stop offset=".84" stop-color="#d6f0ff"/><stop offset="1" stop-color="#ffe2ed"/></linearGradient>
+<linearGradient id="wf-fade"><stop offset="0" stop-color="#eaf7ff"/><stop offset="1" stop-color="#eaf7ff" stop-opacity="0"/></linearGradient>
+<g id="wf-head">
+<path fill="url(#wf-sky)" d="M0 0H960V102H0Z"/>
+<g aria-hidden="true">
+<circle cx="809" cy="55" r="30" fill="#fffdf6"/><circle cx="809" cy="55" r="33" fill="none" stroke="#fff"/>
+<path d="M604 69L674 44L694 47L723 32L759 61L804 77L853 49L887 34L920 48L960 18V102H604Z" fill="#edafc8"/>
+<path d="M508 80L594 25L630 38L648 36L697 54L773 75L815 80L886 54L920 58L960 37V102H508Z" fill="#91bfdf"/>
+<path d="M672 77H928V102H670Z" fill="#cae9fb"/>
+<path d="M767 82H835M795 86H859M740 89H811M773 95H848M797 100H821" stroke="#fffaf4" stroke-width="2"/>
+<path d="M500 37L612 50L642 59L681 66L730 88H500ZM960 43L910 60L872 67L849 84H960Z" fill="#548bb1"/>
+<path d="M496 69L617 64L697 85L733 102H496ZM960 62L909 75L889 91L855 102H960Z" fill="#22517a"/>
+<path d="M484 0H671V102H484Z" fill="url(#wf-fade)"/>
+<path fill="none" stroke="#294e71" stroke-width="2" stroke-linecap="round" d="M704 15Q710 15 714 20Q716 14 724 13M736 23Q740 22 742 26Q744 21 749 20M866 12Q874 12 877 18Q879 11 886 10"/>
+<path d="M30 37C30 13 48 23 55 35S79 58 79 35" fill="none" stroke="#177ab1" stroke-width="7" stroke-linecap="round"/>
+<path d="M30 37C30 59 46 49 55 35S78 14 79 35" fill="none" stroke="#e779a5" stroke-width="7" stroke-linecap="round"/>
+</g>
+<text x="98" y="47" font-size="32" font-weight="bold">张橙萌的实验室</text>
+<text x="27" y="82" font-size="21" fill="#234664">跨性别与多元性别健康的参与式研究</text>
+<path d="M0 102H960" stroke="#a9c9e1"/>
+</g>
+<g id="wf-halo">
+<circle r="58" fill="currentColor" fill-opacity=".11"/><circle r="64" fill="none" stroke="currentColor" stroke-dasharray="1 5" stroke-width="1.6" stroke-linecap="round"/>
+<path fill="currentColor" d="M-48 -46l1.8 5 5 1.8-5 1.8-1.8 5-1.8-5-5-1.8 5-1.8ZM49 24l2 6 5 2-5 2-2 6-2-6-5-2 5-2Z"/>
+</g>
+<path id="wf-next" d="M-35 0H35M24 -7L35 0L24 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" stroke="#497fa5" fill="none"/>
+<g id="wf-plan" text-anchor="middle">
+<use href="#wf-halo" color="#2377af"/>
+<g fill="#fff" stroke="#183e61" stroke-width="2.5" stroke-linejoin="round">
+<path d="M-41 -35H10Q15 -35 15 -30V-11Q15 -6 10 -6H-16L-29 6V-6H-41Q-46 -6 -46 -11V-30Q-46 -35 -41 -35Z" fill="#addeff"/>
+<path d="M0 -20H38Q44 -20 44 -14V6Q44 12 38 12H32L34 20L22 12H0Q-6 12 -6 6V-14Q-6 -20 0 -20Z" fill="#ffdde9"/>
+<path d="M18 5Q1 -6 10 -12Q15 -15 18 -10Q23 -15 28 -12Q36 -6 18 5Z" stroke="#a13f6a" fill="#ed90b1" stroke-width="1.5"/>
+<path d="M-45 40Q-45 26 -31 26Q-17 26 -17 40Z" fill="#83c2eb"/><path d="M12 40Q12 26 26 26Q40 26 40 40Z" fill="#ee9fbc"/><path d="M-18 46Q-18 31 -2 31Q14 31 14 46Z"/>
+<circle cx="-31" cy="18" r="8"/><circle cx="-2" cy="23" r="8"/><circle cx="26" cy="18" r="8"/>
+</g>
+<path d="M-36 -20h.1M-26 -20h.1M-16 -20h.1" stroke="#183e61" stroke-width="5" stroke-linecap="round"/>
+<text y="94" font-size="24" font-weight="bold">共同规划</text>
+<text y="125" fill="#234664">与社群伙伴一起</text><text y="151" fill="#234664">确定研究问题</text>
+</g>
+<g id="wf-review" text-anchor="middle">
+<use href="#wf-halo" color="#bc5681"/>
+<g stroke="#183e61" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+<g transform="rotate(-9)" fill="#fff"><rect x="-39" y="-35" width="55" height="77" rx="3" fill="#eea5bf"/><rect x="-31" y="-42" width="55" height="77" rx="3"/>
+<path d="M-24 -33H16V-25H-24ZM-24 -2H15V24H-24Z" fill="#dcefff" stroke-width="1.5"/>
+<path d="M-24 -18H14M-24 -11H5M-24 7H11M-24 15H11M-11 -2V24" fill="none" stroke-width="1.8"/></g>
+<path d="M29 23L48 42" stroke-width="10"/><path d="M29 23L48 42" stroke-width="5" stroke="#6da8d1"/>
+<circle cx="16" cy="9" r="23" fill="#cceafa"/><circle cx="16" cy="9" r="18" fill="white" stroke-width="1.5"/>
+<path d="M6 9L14 16L26 1" fill="none" stroke="#a13f6a" stroke-width="4"/>
+</g>
+<text y="94" font-size="24" font-weight="bold">评阅证据</text>
+<text y="125" fill="#234664">筛选研究并核对</text><text y="151" fill="#234664">文献中的计数</text>
+</g>
+<g id="wf-chart" text-anchor="middle">
+<use href="#wf-halo" color="#2377af"/>
+<g stroke="#183e61" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="#fff">
+<rect x="-42" y="-37" width="84" height="66" rx="3"/><rect x="-46" y="-42" width="92" height="8" rx="2" fill="#addeff"/>
+<path d="M-30 17V5H-17V17ZM-6 17V-12H7V17ZM18 17V-5H31V17Z" fill="#92cdf1"/>
+<path d="M-6 17V-12H7V17Z" fill="#efa4c0"/>
+<path d="M-34 17H35M0 29V40M-23 -3V9M-27 -3H-19M-27 9H-19M0 -20V-7M-4 -20H4M-4 -7H4M24 -12V1M20 -12H28M20 1H28" fill="none" stroke-width="2"/>
+<circle cy="44" r="4"/>
+</g>
+<text y="94" font-size="24" font-weight="bold">分析数据</text>
+<text y="125" fill="#234664">比较组间差异</text><text y="151" fill="#234664">报告不确定性</text>
+</g>
+<g id="wf-share" text-anchor="middle">
+<use href="#wf-halo" color="#bc5681"/>
+<g stroke="#183e61" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="#fff">
+<g transform="rotate(-10)"><rect x="-40" y="-36" width="51" height="73" rx="2" fill="#cceaff"/><path d="M-31 -21H0M-31 -12H0M-31 -3H0M-31 6H0"/></g>
+<g transform="rotate(6)"><path d="M-18 -42H20L34 -28V33H-18Z"/><path d="M20 -42V-28H34Z" fill="#ffdce7"/>
+<path d="M-9 -23H9" stroke="#a13f6a" stroke-width="4"/><path d="M-9 -11H23M-9 -3H23M-9 5H14M-9 13H9" stroke-width="1.8"/></g>
+<circle cx="27" cy="25" r="19" fill="#ffdeec"/><path d="M17 24L25 31L37 18" stroke="#a13f6a" stroke-width="4" fill="none"/>
+</g>
+<text y="94" font-size="24" font-weight="bold">分享发现</text>
+<text y="125" fill="#234664">与伙伴共同审阅</text><text y="151" fill="#234664">通俗易懂的报告</text>
+</g>
+<g id="wf-save" fill="#fff"><path d="M0 0V-6A7 7 0 0 1 14 -6V0M-3 0H17V14H-3ZM7 5V9" stroke="#ace0ff" stroke-width="2" stroke-linejoin="round" fill="none"/><text x="32" y="7">本地保存 .prism 项目</text></g>
+<g id="wf-export" fill="#fff"><path d="M0 4V13H22V4M11 -12V6M5 0L11 6L17 0" stroke="#ffb8d1" stroke-width="2" stroke-linejoin="round" fill="none"/><text x="35" y="7">导出表格和图形</text></g>
+<g id="wf-word" fill="#fff"><path d="M0 -12H13L20 -5V13H0ZM5 -2H11M5 3H15M5 8H15" stroke="#ace0ff" stroke-width="2" stroke-linejoin="round" fill="none"/><text x="34" y="7">在 Word 中编辑报告</text></g>
+</defs>
+<g class="landscape">
+<use href="#wf-head"/>
+<use href="#wf-plan" x="120" y="183"/><use href="#wf-next" x="240" y="183"/>
+<use href="#wf-review" x="360" y="183"/><use href="#wf-next" x="480" y="183"/>
+<use href="#wf-chart" x="600" y="183"/><use href="#wf-next" x="720" y="183"/>
+<use href="#wf-share" x="840" y="183"/>
+<path d="M0 354H960V408H0Z" fill="#142e4e"/><path d="M330 369V394M614 369V394" stroke="#7da6be"/>
+<use href="#wf-save" x="46" y="381"/><use href="#wf-export" x="380" y="381"/><use href="#wf-word" x="681" y="381"/>
+</g>
+<g class="portrait" transform="scale(2)">
+<use href="#wf-head"/>
+<use href="#wf-plan" x="120" y="183"/><use href="#wf-next" x="240" y="183"/><use href="#wf-review" x="360" y="183"/>
+<path d="M20 355H460" stroke="#c2d7e9"/>
+<use href="#wf-chart" x="120" y="438"/><use href="#wf-next" x="240" y="438"/><use href="#wf-share" x="360" y="438"/>
+<path d="M0 611H480V754H0Z" fill="#142e4e"/>
+<use href="#wf-save" x="120" y="638"/><use href="#wf-export" x="115" y="682"/><use href="#wf-word" x="116" y="726"/>
+</g>
+</svg>
+<a class="cn-original" href="figures/workflow.png">查看英文流程原图</a>
 </figure>
 <h2>打开第一项研究</h2>
 <ol>
@@ -115,7 +233,144 @@ p,li{orphans:2;widows:2}
 <li>共 41 行数据，其中 30 行计数相符，9 行计数不完整。第 12 和 13 行报告的总数分别为 50 和 73，两组之和却分别为 41 和 82。请在笔记中同时保留两种计数，并在本次计算中排除这两行。</li>
 </ol>
 <figure>
-<a href="figures/evidence.png"><img src="figures/evidence.png" alt="加拿大调查表格核查、加权与原始百分比对照、三个教育程度组的比例及 95% 置信区间。点击查看大图。"></a>
+<svg class="cn-diagram cn-evidence" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 654" preserveAspectRatio="xMinYMin meet" role="img" aria-labelledby="ev-name ev-desc">
+<title id="ev-name">Trans PULSE Canada 调查中回避初级医疗服务的比例</title>
+<desc id="ev-desc">2020 年秋季，689 位有初级医疗服务提供者的跨性别及非二元性别受访者中，185 位报告曾回避初级医疗服务。加权比例 25.7%，未加权比例 26.85%。三个教育程度组的未加权比例为 22.50%、35.80% 和 24.02%，组间存在差异，未见明确的线性趋势。</desc>
+<defs>
+<linearGradient id="ev-bg"><stop stop-color="#e8f6ff"/><stop offset=".53" stop-color="#f6f9fe"/><stop offset="1" stop-color="#fff0f5"/></linearGradient>
+<g id="ev-head">
+<path fill="url(#ev-bg)" d="M0 0H960V105H0Z"/>
+<text x="25" y="26" font-size="18" letter-spacing="2.4" font-weight="bold" fill="#1466a2">TRANS PULSE CANADA</text>
+<text x="24" y="66" font-size="32" font-weight="bold">回避初级医疗服务的比例</text>
+<g fill="none" stroke-width="1" opacity=".72" aria-hidden="true">
+<path d="M695 26C776 -8 840 136 960 10" stroke="#e386a9"/><path d="M695 95C800 51 846 -10 960 47" stroke="#69abd5"/>
+<path d="M695 31C776 -2 840 129 960 14" stroke="#e386a9"/><path d="M695 93C800 49 846 -7 960 50" stroke="#69abd5"/>
+<path d="M695 36C776 4 840 122 960 18" stroke="#e386a9"/><path d="M695 91C800 47 846 -4 960 53" stroke="#69abd5"/>
+<path d="M695 41C776 10 840 115 960 22" stroke="#e386a9"/><path d="M695 89C800 45 846 -1 960 56" stroke="#69abd5"/>
+<path d="M695 46C776 16 840 108 960 26" stroke="#e386a9"/><path d="M695 87C800 43 846 2 960 59" stroke="#69abd5"/>
+<path d="M695 51C776 22 840 101 960 30" stroke="#e386a9"/><path d="M695 85C800 41 846 5 960 62" stroke="#69abd5"/>
+<path d="M695 56C776 28 840 94 960 34" stroke="#e386a9"/><path d="M695 83C800 39 846 8 960 65" stroke="#69abd5"/>
+<path d="M695 61C776 34 840 87 960 38" stroke="#e386a9"/><path d="M695 81C800 37 846 11 960 68" stroke="#69abd5"/>
+<path d="M695 66C776 40 840 80 960 42" stroke="#e386a9"/><path d="M695 79C800 35 846 14 960 71" stroke="#69abd5"/>
+<path d="M695 71C776 46 840 73 960 46" stroke="#e386a9"/><path d="M695 77C800 33 846 17 960 74" stroke="#69abd5"/>
+</g>
+</g>
+<g id="ev-count">
+<circle cx="39" cy="29" r="15" fill="#142e4e"/><text x="39" y="36" text-anchor="middle" font-weight="bold" fill="white">1</text>
+<text x="66" y="37" font-weight="bold" font-size="24">核对表 1</text>
+<text x="25" y="71" fill="#234664">共 41 行数据</text>
+<g stroke-width="8" aria-hidden="true"><path d="M25 87v20" stroke="#1767a4"/><path d="M35.5 87v20" stroke="#1767a4"/><path d="M46 87v20" stroke="#1767a4"/><path d="M56.5 87v20" stroke="#1767a4"/><path d="M67 87v20" stroke="#1767a4"/><path d="M77.5 87v20" stroke="#1767a4"/><path d="M88 87v20" stroke="#1767a4"/><path d="M98.5 87v20" stroke="#1767a4"/><path d="M109 87v20" stroke="#1767a4"/><path d="M119.5 87v20" stroke="#1767a4"/><path d="M130 87v20" stroke="#1767a4"/><path d="M140.5 87v20" stroke="#1767a4"/><path d="M151 87v20" stroke="#1767a4"/><path d="M161.5 87v20" stroke="#1767a4"/><path d="M172 87v20" stroke="#1767a4"/><path d="M182.5 87v20" stroke="#1767a4"/><path d="M193 87v20" stroke="#1767a4"/><path d="M203.5 87v20" stroke="#1767a4"/><path d="M214 87v20" stroke="#1767a4"/><path d="M224.5 87v20" stroke="#1767a4"/><path d="M235 87v20" stroke="#1767a4"/><path d="M245.5 87v20" stroke="#1767a4"/><path d="M256 87v20" stroke="#1767a4"/><path d="M266.5 87v20" stroke="#1767a4"/><path d="M277 87v20" stroke="#1767a4"/><path d="M287.5 87v20" stroke="#1767a4"/><path d="M298 87v20" stroke="#1767a4"/><path d="M308.5 87v20" stroke="#1767a4"/><path d="M319 87v20" stroke="#1767a4"/><path d="M329.5 87v20" stroke="#1767a4"/><path d="M340 87v20" stroke="#a13f6a"/><path d="M350.5 87v20" stroke="#a13f6a"/><path d="M361 87v20" stroke="#a3bacd"/><path d="M371.5 87v20" stroke="#a3bacd"/><path d="M382 87v20" stroke="#a3bacd"/><path d="M392.5 87v20" stroke="#a3bacd"/><path d="M403 87v20" stroke="#a3bacd"/><path d="M413.5 87v20" stroke="#a3bacd"/><path d="M424 87v20" stroke="#a3bacd"/><path d="M434.5 87v20" stroke="#a3bacd"/><path d="M445 87v20" stroke="#a3bacd"/></g>
+<g font-weight="bold"><path d="M25 124H37V136H25Z" fill="#1767a4"/><text x="46" y="137">30 行相符</text>
+<path d="M177 124H189V136H177Z" fill="#a13f6a"/><text x="198" y="137">2 行不符</text>
+<path d="M315 124H327V136H315Z" fill="#a3bacd"/><text x="336" y="137">9 行不完整</text></g>
+<text x="25" y="173" fill="#234664">本次计算排除了计数不符的两行。</text>
+</g>
+<g id="ev-compare">
+<circle cx="39" cy="29" r="15" fill="#142e4e"/><text x="39" y="36" text-anchor="middle" font-weight="bold" fill="white">2</text>
+<text x="66" y="37" font-weight="bold" font-size="24">比较估计值</text>
+<text x="24" y="71" fill="#234664">原文加权估计</text><text x="245" y="71" fill="#234664">原始计数 185/689</text>
+<g font-size="36" font-weight="bold"><text x="24" y="111" fill="#993c66">25.7%</text><text x="245" y="111" fill="#1466a2">26.85%</text></g>
+<g font-size="18"><text x="24" y="137">95% CI 22.3–29.2%</text><text x="245" y="137">95% CI 23.68–30.28%</text></g>
+<text x="24" y="173" fill="#234664">原表未列出受访者个人的调查权重。</text>
+</g>
+<g id="ev-groups">
+<circle cx="39" cy="29" r="15" fill="#142e4e"/><text x="39" y="36" text-anchor="middle" font-weight="bold" fill="white">3</text>
+<text x="66" y="37" font-weight="bold" font-size="24">比较教育程度组</text>
+</g>
+<g id="ev-ticks" text-anchor="middle" font-size="18" fill="#234664"><text x="0">0%</text><text x="82">10%</text><text x="164">20%</text><text x="246">30%</text><text x="328">40%</text><text x="410">50%</text></g>
+<g id="ev-ci-0" stroke="#1767a4" stroke-width="2.5" stroke-linecap="round">
+<title>高中及以下，95% Wilson 置信区间 14.73% 至 32.79%</title>
+<path d="M120.81 0H268.85M120.81 -6V6M268.85 -6V6"/>
+<circle cx="184.50" r="7.5" stroke="#fff" stroke-width="2" fill="#1767a4"/>
+</g>
+<g id="ev-ci-1" stroke="#a13f6a" stroke-width="2.5" stroke-linecap="round">
+<title>接受过部分高等教育，95% Wilson 置信区间 29.09% 至 43.11%</title>
+<path d="M238.50 0H353.52M238.50 -6V6M353.52 -6V6"/>
+<circle cx="293.52" r="7.5" stroke="#fff" stroke-width="2" fill="#a13f6a"/>
+</g>
+<g id="ev-ci-2" stroke="#1767a4" stroke-width="2.5" stroke-linecap="round">
+<title>取得高等教育学历，95% Wilson 置信区间 20.23% 至 28.26%</title>
+<path d="M165.92 0H231.73M165.92 -6V6M231.73 -6V6"/>
+<circle cx="196.95" r="7.5" stroke="#fff" stroke-width="2" fill="#1767a4"/>
+</g>
+<g id="ev-test">
+<path d="M0 0H480V122H0Z" fill="#142e4e"/>
+<text x="25" y="33" font-size="23" font-weight="bold" fill="#fff">各组回避比例有差异</text>
+<text x="25" y="68" fill="#e5f4ff">接受过部分高等教育的组别比例最高。</text>
+<text x="25" y="101" fill="#abe0ff">Pearson χ²(2) = 9.709　p = 0.00779</text>
+</g>
+<g id="ev-trend">
+<path d="M0 0H480V122H0Z" fill="#142e4e"/>
+<text x="25" y="33" font-size="23" font-weight="bold" fill="#fff">未见明确的线性趋势</text>
+<text x="25" y="68" fill="#e5f4ff">检验将各教育程度等级视为等距。</text>
+<text x="25" y="101" fill="#ffc9df">趋势检验　z = −1.087　p = 0.277</text>
+</g>
+</defs>
+<g class="landscape">
+<use href="#ev-head"/>
+<text x="25" y="93" font-size="18" fill="#234664">2020 年秋季 · 689 位有初级医疗服务提供者的跨性别及非二元性别受访者</text>
+<use href="#ev-count" y="109"/><use href="#ev-compare" x="480" y="109"/>
+<path d="M0 105H960M480 123V286M24 301H936" stroke="#aacbe0"/>
+<use href="#ev-groups" y="303"/>
+<text x="933" y="339" fill="#234664" text-anchor="end">未加权比例及 95% Wilson 置信区间</text>
+<g class="sky-text heavy"><text x="25" y="380">教育程度</text><text x="293" y="380" text-anchor="middle">回避人数 / 总人数</text><text x="933" y="380" text-anchor="end">比例</text></g>
+<use href="#ev-ticks" x="405" y="380"/>
+<path fill="#f0f8fe" d="M15 395H945V438H15ZM15 481H945V524H15Z"/>
+<g transform="translate(0 395)"><path d="M405 0V129M487 0V129M569 0V129M651 0V129M733 0V129M815 0V129" stroke="#bfd6e6" fill="none"/></g>
+<g transform="translate(0 416)">
+<text x="25" y="7">高中及以下</text><text x="293" text-anchor="middle" y="7">18 / 80</text>
+<text x="933" text-anchor="end" y="7" fill="#1767a4" font-weight="bold">22.50%</text>
+<use href="#ev-ci-0" x="405" y="0"/>
+</g>
+<g transform="translate(0 459)">
+<text x="25" y="7">接受过部分高等教育</text><text x="293" text-anchor="middle" y="7">63 / 176</text>
+<text x="933" text-anchor="end" y="7" fill="#a13f6a" font-weight="bold">35.80%</text>
+<use href="#ev-ci-1" x="405" y="0"/>
+</g>
+<g transform="translate(0 502)">
+<text x="25" y="7">取得高等教育学历</text><text x="293" text-anchor="middle" y="7">104 / 433</text>
+<text x="933" text-anchor="end" y="7" fill="#1767a4" font-weight="bold">24.02%</text>
+<use href="#ev-ci-2" x="405" y="0"/>
+</g>
+<use href="#ev-test" y="532"/><use href="#ev-trend" x="480" y="532"/>
+<path d="M480 549V637" stroke="#86acbd"/>
+</g>
+<g class="portrait" transform="scale(2)">
+<use href="#ev-head"/>
+<path fill="url(#ev-bg)" d="M0 105H960V135H0Z"/>
+<text x="25" y="95" fill="#234664">2020 年秋季 · 有初级医疗服务提供者的</text>
+<text x="25" y="121" fill="#234664">689 位跨性别及非二元性别受访者</text>
+<use href="#ev-count" y="135"/><use href="#ev-compare" y="322"/>
+<path d="M0 135H480M24 322H456M24 509H456" stroke="#aacbe0"/>
+<use href="#ev-groups" y="510"/>
+<text x="25" y="574" fill="#234664">未加权比例及 95% Wilson 置信区间</text>
+<g transform="translate(0 20)">
+<path fill="#f0f8fe" d="M11 589H469V663H11ZM11 743H469V817H11Z"/>
+<use href="#ev-ticks" x="35" y="582"/>
+<g transform="translate(0 634)"><path d="M35 0V24M117 0V24M199 0V24M281 0V24M363 0V24M445 0V24" stroke="#bfd6e6" fill="none"/></g>
+<g transform="translate(0 711)"><path d="M35 0V24M117 0V24M199 0V24M281 0V24M363 0V24M445 0V24" stroke="#bfd6e6" fill="none"/></g>
+<g transform="translate(0 788)"><path d="M35 0V24M117 0V24M199 0V24M281 0V24M363 0V24M445 0V24" stroke="#bfd6e6" fill="none"/></g>
+<g transform="translate(0 612)">
+<text x="25" y="7">高中及以下</text><text x="294" text-anchor="middle" y="7">18 / 80</text>
+<text x="453" text-anchor="end" y="7" fill="#1767a4" font-weight="bold">22.50%</text>
+<use href="#ev-ci-0" x="35" y="34"/>
+</g>
+<g transform="translate(0 689)">
+<text x="25" y="7">接受过部分高等教育</text><text x="294" text-anchor="middle" y="7">63 / 176</text>
+<text x="453" text-anchor="end" y="7" fill="#a13f6a" font-weight="bold">35.80%</text>
+<use href="#ev-ci-1" x="35" y="34"/>
+</g>
+<g transform="translate(0 766)">
+<text x="25" y="7">取得高等教育学历</text><text x="294" text-anchor="middle" y="7">104 / 433</text>
+<text x="453" text-anchor="end" y="7" fill="#1767a4" font-weight="bold">24.02%</text>
+<use href="#ev-ci-2" x="35" y="34"/>
+</g>
+</g>
+<use href="#ev-test" y="844"/><use href="#ev-trend" y="966"/>
+<path d="M25 966H455" stroke="#86acbd"/>
+</g>
+</svg>
+<a class="cn-original" href="figures/evidence.png">查看英文数据原图</a>
 <figcaption>点表示各组观察到的比例，线段表示相应的 95% Wilson 置信区间。中间组的观察比例最高。</figcaption>
 </figure>
 <p><strong>为什么两个百分比不同？</strong>原文按 2019 年调查进行加权，估计值为 <strong>25.7%</strong>。用 185 除以 689，得到当前样本的未加权比例 <strong>26.85%</strong>。原表没有列出个人权重，因此仅凭计数无法重现已发表的加权百分比。</p>

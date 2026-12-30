@@ -7,9 +7,10 @@ body,h1,h2,h3,h4,p{margin:0}h1,h2,h3,h4{line-height:1.23;letter-spacing:-.023em;
 @media(max-width:800px){.two,.three{grid-template-columns:minmax(0,1fr)}.card{padding:17px}#top button .lbl{display:none}#top button{padding:8px}.top-actions{gap:5px}#top #project{max-width:42vw}}
 @media(max-width:480px){#main{padding:16px 13px 40px}#top{padding:0 10px}.page-intro h1{font-size:29px}#top #project .ico:first-child{display:none}#top #project{gap:4px}#top .row{gap:4px}dialog{padding:18px}}
 .dedication{max-width:82ch;margin:0 auto;padding:12px 20px 24px;text-align:center;overflow-wrap:anywhere;font:italic 12px/1.65 Georgia,"Times New Roman",serif;color:#8191a2}
-:lang(zh-CN).dedication{font:400 12px/1.9 "Noto Serif CJK SC","Songti SC",SimSun,serif;color:#475766;max-width:50em;text-wrap:pretty}
-html[lang=zh-CN]{--serif:Georgia,"Noto Serif CJK SC","Source Han Serif SC","Songti SC",SimSun,serif;font-family:"Segoe UI","Microsoft YaHei","Noto Sans CJK SC","PingFang SC",sans-serif}
-html[lang=zh-CN] :is(button,input,select,textarea,.button){font-family:"Segoe UI","Microsoft YaHei","Noto Sans CJK SC","PingFang SC",sans-serif}
+@font-face{font-family:"FangSong";src:local("FangSong"),local("仿宋"),local("FangSong_GB2312"),url("/ZhuqueFangsong-Regular.ttf") format("truetype");font-display:swap}
+html[lang=zh-CN]{--serif:"FangSong","仿宋",fangsong,serif}
+html[lang=zh-CN],html[lang=zh-CN] *,html[lang=zh-CN] *::before,html[lang=zh-CN] *::after,html[lang=zh-CN] ::placeholder,html[lang=zh-CN] ::file-selector-button{font-family:"FangSong","仿宋",fangsong,serif!important}
+html[lang=zh-CN] .dedication{font-size:12px;font-style:normal;line-height:1.9;color:#475766;max-width:50em;text-wrap:pretty}
 html[lang=zh-CN] :is(h1,h2,h3,h4){letter-spacing:0;line-height:1.38}
 html[lang=zh-CN] #rail .brand>span{font-family:var(--serif);font-size:18px;letter-spacing:0}
 html[lang=zh-CN] .muted{line-height:1.75}

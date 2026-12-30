@@ -2,7 +2,8 @@
 from io import BytesIO
 from docx import Document
 from docx.shared import Pt, Inches,RGBColor
-from docx.oxml import OxmlElement
+from docx.oxml import OxmlElement, parse_xml
+from docx.opc.oxml import serialize_part_xml
 from docx.oxml.ns import qn
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 import re,base64,struct
@@ -25,6 +26,39 @@ def table_widths(values,n):
     if not transfer:return [equal]*n
     return [equal+transfer*(up/sum(grow)-down/sum(room)) for up,down in zip(grow,room)]
 
+def _fangsong(doc):
+    """Use the same face for all scripts, including fields and future edits."""
+    face = '仿宋'
+    attributes = {qn('w:' + script): face for script in ('ascii', 'hAnsi', 'eastAsia', 'cs')}
+    for part in doc.part.package.parts:
+        name = str(part.partname)
+        if name == '/word/fontTable.xml':
+            # Word's substitute font is optional. No font file is embedded.
+            root = parse_xml(part.blob)
+            font = OxmlElement('w:font')
+            font.set(qn('w:name'), face)
+            alternate = OxmlElement('w:altName')
+            alternate.set(qn('w:val'), 'Zhuque Fangsong (technical preview)')
+            font.append(alternate)
+            root.append(font)
+            part._blob = serialize_part_xml(root)
+            continue
+        if not re.fullmatch(r'/word/(?:document|header\d+|footer\d+|styles|stylesWithEffects|numbering)\.xml', name):
+            continue
+        # python-docx preserves the compatibility stylesheet as a raw part.
+        raw = not hasattr(part, 'element')
+        root = parse_xml(part.blob) if raw else part.element
+        for element in root.iter(qn('w:style'), qn('w:r')):
+            element.get_or_add_rPr()
+        for properties in root.iter(qn('w:rPr')):
+            fonts = properties.get_or_add_rFonts()
+            # Theme references take precedence over explicit names in Word.
+            fonts.attrib.clear()
+            fonts.attrib.update(attributes)
+        if raw:
+            part._blob = serialize_part_xml(root)
+
+
 def render(data,chinese=False):
     brand='张橙萌的实验室' if chinese else "Zhang Chengmeng's Laboratory"
     doc=Document()
@@ -36,7 +70,6 @@ def render(data,chinese=False):
     page.left_margin=page.right_margin=Inches(.85);page.top_margin=page.bottom_margin=Inches(.82)
     def typ(r,size=11,b=False,col='162E4B'):
         r.font.name='Times New Roman';r.font.size=Pt(size);r.bold=b;r.font.color.rgb=RGBColor.from_string(col)
-        if chinese:r._r.get_or_add_rPr().rFonts.set(qn('w:eastAsia'),'宋体')
         return r
     base=doc.styles['Normal'];base.font.name='Times New Roman';base.font.size=Pt(11);base.paragraph_format.space_after=Pt(6)
     def caption(line,level):
@@ -47,6 +80,10 @@ def render(data,chinese=False):
     f=page.footer.paragraphs[0];f.alignment=WD_ALIGN_PARAGRAPH.RIGHT
     typ(f.add_run(brand+'    ·    1.7.0       /       '),9,False,'445B76')
     num=OxmlElement('w:fldSimple');num.set(qn('w:instr'),'PAGE');f._p.append(num)
+    if chinese:
+        # Format the cached field value and ask Word to refresh it on open.
+        num.set(qn('w:dirty'),'true')
+        num.append(typ(f.add_run('1'),9,False,'445B76')._r)
     caption(t,0)
     cells=0
     for s in sections:
@@ -89,5 +126,6 @@ def render(data,chinese=False):
                 p=cell.paragraphs[0];p.paragraph_format.space_before=Pt(3);p.paragraph_format.space_after=Pt(3)
                 p.paragraph_format.keep_with_next=(j==0 or (compact and len(values)<=7 and j<len(values)-1 and len(str(values))<1150));typ(p.add_run(clean(v)),9 if n>=5 else 10,j==0)
         doc.add_paragraph().paragraph_format.space_after=Pt(0)
+    if chinese:_fangsong(doc)
     b=BytesIO();doc.save(b);return b.getvalue()
 

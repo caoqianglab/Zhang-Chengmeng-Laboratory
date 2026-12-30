@@ -17,6 +17,24 @@ CATALOGS = {
 }
 
 
+def typography(name, source):
+    if name == "core.js":
+        return source.rstrip() + "\n" + Path(__file__).with_name("exports.js").read_text("utf-8")
+    if name == "work.js":
+        return source.replace("new Blob([chart],", "new Blob([await P.withFangSong(chart)],")
+    if name == "quant.js":
+        return (source.replace("Segoe UI, Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif",
+                               "FangSong, 仿宋, fangsong, serif")
+                .replace("P.download(mode+'-intervals.svg'", "P.fontDownload(mode+'-intervals.svg'")
+                .replace("P.download(mode+'-influence.svg'", "P.fontDownload(mode+'-influence.svg'"))
+    if name == "voices.js":
+        return (source.replace("P.download('Survey-draft.html'", "P.fontDownload('问卷草稿.html'")
+                .replace("style-src 'unsafe-inline'", "style-src 'unsafe-inline'; font-src data:")
+                .replace("'Segoe UI',sans-serif", "FangSong,仿宋,fangsong,serif")
+                .replace("font-family:Georgia,serif", "font-family:FangSong,仿宋,fangsong,serif"))
+    return source
+
+
 def build(check=False):
     dest = WEB / "zh"
     if not check:
@@ -25,7 +43,7 @@ def build(check=False):
     for catalog, names in CATALOGS.items():
         for name in names.split():
             original = (WEB / name).read_text(encoding="utf-8")
-            localized = "\n".join(line.rstrip() for line in catalog.translate(name, original).splitlines()).rstrip() + "\n"
+            localized = "\n".join(line.rstrip() for line in typography(name, catalog.translate(name, original)).splitlines()).rstrip() + "\n"
             assert localized != original, name
             path = dest / name
             expected.add(path)

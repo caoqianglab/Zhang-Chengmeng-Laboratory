@@ -108,7 +108,7 @@ class Handler(BaseHTTPRequestHandler):
             self.server.touch=time.monotonic()
             data=data.replace(b'__TOKEN__',TOKEN.encode()).replace(b'__VERSION__',VERSION.encode())
         ext=Path(file).suffix
-        self.output(200,data,{'.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.html':'text/html; charset=utf-8','.svg':'image/svg+xml'}.get(ext,mimetypes.guess_type(file)[0] or 'application/octet-stream'))
+        self.output(200,data,{'.ttf':'font/ttf','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.html':'text/html; charset=utf-8','.svg':'image/svg+xml'}.get(ext,mimetypes.guess_type(file)[0] or 'application/octet-stream'))
     def do_POST(self):
         zh=self.headers.get('X-ZCL-Language')=='zh-CN'
         def failure(code,message):

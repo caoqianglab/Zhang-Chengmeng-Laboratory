@@ -285,6 +285,7 @@ _TRANSLATIONS = {
         "'One excerpt per line'": "'每行一条摘录'",
         "'CSV or TSV file'": "'CSV 或 TSV 文件'",
         "'UTF-8 file'": "'UTF-8 文件'",
+        "'Use a text column and an optional source column for a neutral reference. Other columns are ignored.'": "'请用 text 列存放摘录，可用 source 列记录不含身份信息的来源代号。其他列会被忽略。'",
         "'Source code · optional'": "'来源代号 · 选填'",
         "'Neutral reference only'": "'仅使用中性代号'",
         "'De-identified text'": "'去标识化文本'",

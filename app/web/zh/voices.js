@@ -62,7 +62,7 @@ function questionnaire(s,d) {
     if(q.allowWrite && ['multi','single'].includes(q.type)) choices.push((q.type==='multi'?'□ ':'○ ')+'我想用自己的话描述 _______________________________');
     return `<section><h2>${i+1}. ${h(q.label)}</h2><p>${mode} · 选答</p>${choices.map(x=>`<div>${x}</div>`).join('')||'<div>__________________________________________________</div>'}<div>□ 不愿回答</div></section>`;
   }).join('');
-  return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'"><title>${h(s.title)} · 问卷</title><style>body{max-width:42rem;margin:2rem auto;padding:0 1rem;font:1rem/1.55 'Segoe UI',sans-serif;color:#142e4e;overflow-wrap:anywhere}header{border-top:5px solid #94d8f8;border-bottom:4px solid #efbfd1}h1{font-family:Georgia,serif}h2{font-size:1.1rem;margin:.4rem 0}p{color:#465d75;margin:.5rem 0}section{padding:1em 0;break-inside:avoid;border-bottom:1px solid #ccdbe6}section div{padding:4px 0}footer{margin-top:1.5em;font-size:.8rem}</style></head><body><header><h1>${h(s.title)}</h1><p>所有问题均可选答。您可以留空，也可以单独选择“不愿回答”。请使用自己习惯的表述，不要填写姓名或联系方式。</p></header>${prompts}<footer>张橙萌的实验室 · 问卷审阅打印稿 · 不在线收集数据</footer></body></html>`;
+  return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src data:"><title>${h(s.title)} · 问卷</title><style>body{max-width:42rem;margin:2rem auto;padding:0 1rem;font:1rem/1.55 FangSong,仿宋,fangsong,serif;color:#142e4e;overflow-wrap:anywhere}header{border-top:5px solid #94d8f8;border-bottom:4px solid #efbfd1}h1{font-family:FangSong,仿宋,fangsong,serif}h2{font-size:1.1rem;margin:.4rem 0}p{color:#465d75;margin:.5rem 0}section{padding:1em 0;break-inside:avoid;border-bottom:1px solid #ccdbe6}section div{padding:4px 0}footer{margin-top:1.5em;font-size:.8rem}</style></head><body><header><h1>${h(s.title)}</h1><p>所有问题均可选答。您可以留空，也可以单独选择“不愿回答”。请使用自己习惯的表述，不要填写姓名或联系方式。</p></header>${prompts}<footer>张橙萌的实验室 · 问卷审阅打印稿 · 不在线收集数据</footer></body></html>`;
 }
 function setup(s,key) {
   if (!s[key] || typeof s[key]!=='object'||Array.isArray(s[key])) s[key]={};
@@ -201,7 +201,7 @@ function design(root,s) {
     const out=[s.title,s.question,...plans.map(([k,t])=>t+'\n'+(d[k]||'未记录')),'决策记录',...d.decisions.map(v=>[stages[v.stage]+' · '+status[v.status],v.input,v.action].join('\n'))];
     return P.download('Partnership-plan.txt',out.join('\n\n'));
   }
-  if(act==='print')return P.download('Survey-draft.html',questionnaire(s,d),'text/html;charset=utf-8');
+  if(act==='print')return P.fontDownload('问卷草稿.html',questionnaire(s,d),'text/html;charset=utf-8');
   if(act==='codebook')return csv('Survey-codebook',[['顺序','题目编号','题干','题型','选项（JSON）','允许自行描述','可选答','拒答选项','敏感问题','提问目的'],...d.items.map((v,i)=>[i+1,v.id,v.label,types[v.type]||types.text,JSON.stringify(v.choices),v.type==='text'||v.allowWrite?'是':'否','是','不愿回答',v.sensitive?'是':'否',v.purpose])]);
  };
  draw();
@@ -288,7 +288,7 @@ function voices(root,s) {
     ${heading(e.id?'编辑摘录':'添加摘录','请使用已获准用于本次分析的材料。导入前移除姓名、地点以及可能暴露身份的罕见细节。')}
     ${!e.id?`<div class="v-method">
       ${field('输入格式',`<select name="format">${opt({single:'单条摘录',paste:'每行一条摘录',csv:'CSV 或 TSV 文件'},'single')}</select>`)}
-      <div data-v-file hidden>${field('UTF-8 文件','<input type="file" name="file" accept=".csv,.tsv,text/csv,text/tab-separated-values">','Use a text column and an optional source column for a neutral reference. Other columns are ignored.')}</div>
+      <div data-v-file hidden>${field('UTF-8 文件','<input type="file" name="file" accept=".csv,.tsv,text/csv,text/tab-separated-values">','请用 text 列存放摘录，可用 source 列记录不含身份信息的来源代号。其他列会被忽略。')}</div>
       </div>`:''}
     <div data-v-source>${field('来源代号 · 选填',inp('source',e.source,'仅使用中性代号','maxlength="120"'))}</div>
     <div data-v-text>${field('去标识化文本',area('text',e.text,'仅填写分析所需的段落',6))}</div>
