@@ -1,10 +1,44 @@
-# Linux verification for version 1.6.1
+# Verification of the English and Simplified Chinese editions
+
+[Version 1.7.0](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/tag/v1.7.0) · [Native builds and test logs](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/actions/runs/52645206910) · [Tested source](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/tree/775891f8902c4ea76765c0390fda45044729163e) · [Published packages](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/actions/workflows/linux-download.yml)
+
+## Cross-language checks
+
+Each platform build produces one executable for both editions. A language marker beside the portable application selects the Chinese interface at launch. The language catalogs operate on application resources. The workbench preserves imported text, participant-defined labels, source identifiers and stored project fields. A project reopened in another language retains the text previously saved in its findings.
+
+| Check | Procedure |
+| --- | --- |
+| Reproducible interface | Rebuild all 15 localized files and compare them with the source tree. |
+| Numerical equivalence | Check one numerical result from each of 40 methods in both languages. Compare the English responses against the Windows reference, covering 929 table cells. |
+| Font availability | Disable access to installed fonts in Chromium, inspect the rendered face and verify the packaged FangSong fallback. Check the exported survey and interval chart separately. |
+| Project exchange | Save a Chinese project, open and save it in English, then reopen it in Chinese. Check the title and question in both scripts. |
+| Display | Open all 15 pages at 390, 1,024 and 1,440 pixels and check their widths and the placement of the footer. |
+| Editable output | Inspect styles, table cells, page numbers, headers and footers in the Word XML. Generate a report containing 40 results tables. |
+| Model and memory | Use a private loopback fixture with a temporary credential. Check consent, two successive requests, memory selection, erasure of recent turns and reopening of a saved project. |
+| Distribution | Verify both archive families on Windows x64 and Linux x86_64 and aarch64. Test Linux desktop entries and extraction in a path containing spaces and Chinese characters. |
+
+The automated model tests here use a local fixture. The hosted service measurements below belong to version 1.6.1.
+
+### Repeating the checks
+
+Use the build environment described in the [Linux guide](../../platforms/linux/README.md) or the [Windows instructions](../../README.md#verification-and-source). Install Playwright and Chromium as described in the [browser test](../../tests/linux/browser.py). From the repository root, run
+
+```sh
+python -B tools/locale/build.py --check
+python -B tests/linux/chinese.py
+```
+
+Pass `--archive` followed by the Chinese package path to the second command to check the native release on its target system. Use `tests/linux/parity.py` and `tests/linux/browser.py` with the English archive for the reference comparison and the broader browser suite.
+
+---
+
+## Linux verification for version 1.6.1
 
 [Download packages](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/tag/v1.6.1) · [Native build and test run](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/actions/runs/52637145026) · [Exact source](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/tree/c889f2fbbfe2bf3f8238cd80067fde3b57a28e99) · [Linux setup](../../platforms/linux/README.md)
 
 ## What travels with a project
 
-The Windows and Linux editions use the same browser interface and project format. Each 1.6.1 build was checked against the Windows 1.6.0 reference. Its SHA-256 digest and synthetic calculator responses are recorded in [the reference file](../../tests/linux/windows_reference.json). The [asset manifest](../../platforms/linux/public-files.sha256) identifies 53 companion files from the Windows distribution, including public examples, documentation and notices.
+The Windows and Linux editions use the same browser interface and project format. Each 1.6.1 build was checked against the Windows 1.6.0 reference. Its SHA-256 digest and synthetic calculator responses are recorded in [the reference file](../../tests/linux/windows_reference.json). The [asset manifest](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/blob/v1.6.1/platforms/linux/public-files.sha256) identifies 53 companion files from the Windows distribution, including public examples, documentation and notices.
 
 We saved an encrypted synthetic study on Windows, opened it on each Linux architecture, added a notebook entry and saved a second encrypted copy. We reopened each returned file in Windows 1.6.0 and 1.6.1 using Chrome. Both exchanges preserved the project identifier, creation time, title, question, study area, multilingual text, original note and prior activity history. The second entry had its own identifier in each project. The example passphrase in the [test script](../../tests/linux/transfer.cjs) is public and belongs exclusively to this fixture.
 

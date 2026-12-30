@@ -2,13 +2,13 @@
 
 **A research workspace for transgender and gender-diverse health on Windows and Linux**
 
-| System | Portable download | Verify |
+| System | English edition | Simplified Chinese edition |
 | --- | --- | --- |
-| Windows · Intel or AMD 64-bit | [**Windows x64**](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.6.1/ZCL-1.6.1-Windows-x64.zip) | [SHA-256](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.6.1/SHA256SUMS.txt) |
-| Linux · Intel or AMD 64-bit | [**Linux x86_64**](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.6.1/ZCL-1.6.1-Linux-x86_64.tar.gz) | [SHA-256](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.6.1/ZCL-1.6.1-Linux-x86_64.tar.gz.sha256) |
-| Linux · ARM 64-bit | [**Linux aarch64**](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.6.1/ZCL-1.6.1-Linux-aarch64.tar.gz) | [SHA-256](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.6.1/ZCL-1.6.1-Linux-aarch64.tar.gz.sha256) |
+| Windows · Intel or AMD 64-bit | [**English**](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.7.0/ZCL-1.7.0-Windows-x64.zip) · [SHA-256](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.7.0/ZCL-1.7.0-Windows-x64.zip.sha256) | [**简体中文**](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.7.0/ZCL-1.7.0-Windows-x64-zh-CN.zip) · [SHA-256](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.7.0/ZCL-1.7.0-Windows-x64-zh-CN.zip.sha256) |
+| Linux · Intel or AMD 64-bit | [**English**](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.7.0/ZCL-1.7.0-Linux-x86_64.tar.gz) · [SHA-256](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.7.0/ZCL-1.7.0-Linux-x86_64.tar.gz.sha256) | [**简体中文**](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.7.0/ZCL-1.7.0-Linux-x86_64-zh-CN.tar.gz) · [SHA-256](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.7.0/ZCL-1.7.0-Linux-x86_64-zh-CN.tar.gz.sha256) |
+| Linux · ARM 64-bit | [**English**](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.7.0/ZCL-1.7.0-Linux-aarch64.tar.gz) · [SHA-256](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.7.0/ZCL-1.7.0-Linux-aarch64.tar.gz.sha256) | [**简体中文**](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.7.0/ZCL-1.7.0-Linux-aarch64-zh-CN.tar.gz) · [SHA-256](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.7.0/ZCL-1.7.0-Linux-aarch64-zh-CN.tar.gz.sha256) |
 
-[Start on Linux](#start-on-linux) · [Worked study](validation/canada/README.md) · [Methods](docs/Methods.md) · [Source and verification](#verification-and-source) · [All downloads](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/tag/v1.6.1)
+[Start on Linux](#start-on-linux) · [Worked study](validation/canada/README.md) · [Methods](docs/Methods.md) · [Source and verification](#verification-and-source) · [All downloads](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/tag/v1.7.0)
 
 ![Participatory research workflow from joint study planning through evidence review, analysis and the return of findings to communities.](figures/workflow.png)
 
@@ -18,17 +18,17 @@ Zhang Chengmeng’s Laboratory brings these decisions into the same research rec
 
 ## Start with a study
 
-1. Extract the entire folder. On Windows, open **Zhang Chengmeng's Laboratory.exe**. On Linux, [start **ZCL**](#start-on-linux). The application opens a local workspace in the default browser. The accompanying **Guide.html** is an illustrated guide for offline reading.
+1. Extract the entire folder. On Windows, open **Zhang Chengmeng's Laboratory.exe** or **张橙萌的实验室.exe**. Keep the Chinese launcher and its `zh-CN.txt` file together. On Linux, [start **ZCL**](#start-on-linux). The application opens a local workspace in the default browser. The accompanying **Guide.html** is an illustrated guide for offline reading. Both editions share a project format and a calculation engine. Changing editions preserves researchers’ own text, imported records and numerical results.
 2. Choose **New study** to begin with an empty project. To explore a completed analysis, choose **Open** and select [Canada-public.prism](validation/canada/Canada-public.prism) in the `validation/canada` folder. It contains published aggregate counts and seven linked findings.
 3. Select **Save project** before refreshing or closing the tab. Save a new `.prism` file after each substantive revision. Passphrase protection is selected by default. Keep the passphrase and the original statistical inputs separately.
 4. Reopen a saved file with **Open**. When the session is complete, select **Local session** and stop the service. Each browser tab has its own working copy.
 
 ## Start on Linux
 
-Run `uname -m` to identify your architecture. Download the matching archive and its SHA-256 file from the same row above. Open a terminal in your download directory and run
+Run `uname -m` to identify your architecture. Download the matching archive and its SHA-256 file from the same cell above. For the [Simplified Chinese edition](tools/locale/README.zh-CN.md), append `-zh-CN` to the folder name in the first line. Open a terminal in your download directory and run
 
 ```sh
-folder="ZCL-1.6.1-Linux-$(uname -m)"
+folder="ZCL-1.7.0-Linux-$(uname -m)"
 sha256sum -c "$folder.tar.gz.sha256" &&
   tar -xzf "$folder.tar.gz" &&
   cd "$folder" &&
@@ -120,13 +120,13 @@ Open **Model assistant → Add API key**. Choose a provider and model, configure
 
 ## Verification and source
 
-The 1.6.1 source passes **258 Python tests**. Browser checks cover paired reports, project reopening, community outputs and changes to linked evidence. In the Canadian example, independent calculations check **304 table cells and 138 numerical values**. [Verification and replication instructions](validation/linux/README.md)
+The 1.7.0 source passes **265 Python tests**. Browser checks cover paired reports, project reopening, community outputs and changes to linked evidence. In the Canadian example, independent calculations check **304 table cells and 138 numerical values**. [Verification and replication instructions](validation/linux/README.md)
 
-A [cross-platform test](validation/linux/README.md) exercised two hosted models with synthetic study data in the Windows x64, Linux x86_64 and Linux aarch64 applications. All 24 requests met the expected checks for selected context, follow-up, clearing and reuse of an edited denominator.
+A [cross-platform test of version 1.6.1](validation/linux/README.md#what-travels-with-a-project) exercised two hosted models with synthetic study data in the Windows x64, Linux x86_64 and Linux aarch64 applications. All 24 requests met the expected checks for selected context, follow-up, clearing and reuse of an edited denominator.
 
-The [Linux source archive](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.6.1/ZCL-1.6.1-Source.zip) includes the shared research engine and browser interface, the native launcher and the [build instructions](platforms/linux/README.md#from-a-source-checkout). For an isolated source installation with Python 3.11, run `sh platforms/linux/start-source.sh` in the extracted directory. The [Linux verification record](validation/linux/README.md) covers both architectures and project exchange with Windows.
+The [Linux source archive](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.7.0/ZCL-1.7.0-Source.zip) includes the shared research engine and browser interface, the native launcher and the [build instructions](platforms/linux/README.md#from-a-source-checkout). For an isolated source installation with Python 3.11, run `sh platforms/linux/start-source.sh` in the extracted directory. The [Linux verification record](validation/linux/README.md) covers both architectures and project exchange with Windows.
 
-To run from the [Windows source archive](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.6.1/ZCL-1.6.1-Source.zip), use Python 3.11 on Windows and open PowerShell in the extracted directory.
+To run from the [Windows source archive](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.7.0/ZCL-1.7.0-Source.zip), use Python 3.11 on Windows and open PowerShell in the extracted directory.
 
 ```powershell
 python -m venv build/venv
@@ -139,10 +139,22 @@ $env:PYTHONPATH = Join-Path $pwd 'app'
 
 The Windows source includes [the Windows build script](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/blob/main/build/release.ps1). The portable application, public examples and source archive are available from [Releases](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases). The example directories identify the publications, adaptations and licenses for the material they contain. [Third-party notices](docs/Third-party-notices.txt) · [Lucide license](docs/Lucide-LICENSE.txt)
 
+### Language and typography
+
+The package determines the startup language. To open the other interface during a session, append `zh/` or `en/` to the local address in a new tab and open the saved project there. When running from source, add `--zh` to the launch command for Simplified Chinese. Rebuild the translated interface with `python -B tools/locale/build.py` after updating the language catalogs.
+
+The Chinese interface, offline guide and printable forms use FangSong. Systems without a local copy load [Zhuque Fangsong](https://github.com/TrionesType/zhuque/releases/tag/v0.212) from the package under the [SIL Open Font License](app/web/Zhuque-OFL.txt). For editable Word reports, install the supplied font from `fonts/` if the document editor has no FangSong family. The English edition retains its original typography.
+
 ## License and citation
 
 Zhang Chengmeng’s Laboratory is distributed under the [MIT License](LICENSE). Commercial use, modification and redistribution are permitted. Copies or substantial portions of the software must retain the copyright and permission notices. The [third-party components](docs/Third-party-notices.txt), [Lucide icons](docs/Lucide-LICENSE.txt) and [published study materials](validation/README.md) retain their respective licenses.
 
 If you use Zhang Chengmeng’s Laboratory in research, we welcome a citation to the version you used. Citation is voluntary. [Citation metadata](CITATION.cff) is available for reference managers.
 
-> caoqianglab. (2026). *Zhang Chengmeng’s Laboratory* (Version 1.6.1) [Computer software]. GitHub. https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/tag/v1.6.1
+> caoqianglab. (2026). *Zhang Chengmeng’s Laboratory* (Version 1.7.0) [Computer software]. GitHub. https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/tag/v1.7.0
+
+---
+
+<sub>Zhang Chengmeng (formerly Zhang Chengyue) was a trans woman and methodologist. She completed her doctorate in her early twenties, and died of leukaemia. This workbench was built by her husband and her group members in her memory, and carries her name.</sub>
+
+<sub>张橙萌（原名张澄悦），跨性别女性、方法学家，二十岁出头获博士学位，后因白血病离世。她的丈夫和课题组成员为纪念她，共同创建了这个以她命名的工作台。</sub>

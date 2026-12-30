@@ -1,4 +1,4 @@
-name: Linux 1.6.1 public download and interface checks
+name: Linux 1.7.0 public download and interface checks
 
 on:
   workflow_dispatch:
@@ -17,10 +17,12 @@ jobs:
         include:
           - runner: ubuntu-24.04
             arch: x86_64
-            digest: 'a0e91faeab2a92c376cb826e9bcd8a98c14c1af4ef10e12f1492d09be17ca052'
+            digest: '103e494b4104d3a8c1b2b6e3294f87d8c8a056f2283820f85c48a8ad36307cf0'
+            chinese: '6850bbb34c7379b39a29214124f1732e343c4a88a1d988206c6f3362ccfe1278'
           - runner: ubuntu-24.04-arm
             arch: aarch64
-            digest: 'f35add4bb1b9eda0a26e6d351c2abccf38bca35cce20978777f07e5780fb6be4'
+            digest: 'c85fee05d640d8e07cf70524e531189014ee3888750af364f913cf6a7f634af1'
+            chinese: '95e2efe8bca995e88afe885c63acfa87b9f0664640d12fa8a71ccc7af92bdd68'
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 20
     env:
@@ -31,7 +33,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: c889f2fbbfe2bf3f8238cd80067fde3b57a28e99
+          ref: 775891f8902c4ea76765c0390fda45044729163e
           persist-credentials: false
       - name: Retrieve and verify the public distribution
         run: |
@@ -39,8 +41,8 @@ jobs:
           test "$(uname -m)" = "${{ matrix.arch }}"
           mkdir dist
           cd dist
-          url="https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.6.1"
-          folder="ZCL-1.6.1-Linux-$(uname -m)"
+          url="https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.7.0"
+          folder="ZCL-1.7.0-Linux-$(uname -m)"
           for file in "$folder.tar.gz" "$folder.tar.gz.sha256"
           do
             curl -fsSL --retry 3 --retry-all-errors "$url/$file" -o "$file"
@@ -48,6 +50,14 @@ jobs:
           echo "${{ matrix.digest }}  $folder.tar.gz" | cmp - "$folder.tar.gz.sha256"
           sha256sum -c "$folder.tar.gz.sha256"
           tar -xzf "$folder.tar.gz"
+          mkdir zh
+          ( cd zh
+            for file in "$folder-zh-CN.tar.gz" "$folder-zh-CN.tar.gz.sha256"
+            do
+              curl -fsSL --retry 3 --retry-all-errors "$url/$file" -o "$file"
+            done
+            echo "${{ matrix.chinese }}  $folder-zh-CN.tar.gz" | cmp - "$folder-zh-CN.tar.gz.sha256"
+            sha256sum -c "$folder-zh-CN.tar.gz.sha256" )
           cd "$folder"
           sha256sum --quiet -c CONTENTS.sha256
           ./ZCL --version
@@ -72,7 +82,7 @@ jobs:
           from pathlib import Path
           sys.path.insert(0, "tests/linux")
           from smoke import serve
-          root = Path("dist/ZCL-1.6.1-Linux-${{ matrix.arch }}").resolve()
+          root = Path("dist/ZCL-1.7.0-Linux-${{ matrix.arch }}").resolve()
           with serve([str(root / "ZCL")], Path.cwd(), os.environ.copy()) as (url, *_):
               for suite in ("visual", "service-map"):
                   subprocess.run(["node", "tests/" + suite + ".cjs", url + "/"], check=True, timeout=150)
@@ -90,3 +100,5 @@ jobs:
           python -B tests/linux/transfer.py --archive dist/*.tar.gz
       - name: Repeat all fourteen workflow suites and five Word export checks
         run: python -B tests/linux/browser.py --archive dist/*.tar.gz
+      - name: Check Chinese downloads, offline typography, exports and project exchange
+        run: python -B tests/linux/chinese.py --archive dist/zh/*-zh-CN.tar.gz
