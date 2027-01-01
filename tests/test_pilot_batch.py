@@ -661,7 +661,7 @@ class PilotBatchTest(unittest.TestCase):
             if "Q49" in answers:
                 answers["Q49"] = None
             if "Q120" in answers:
-                answers.update(Q118=3,Q119=1,Q120=None)
+                answers.update(Q118=3,Q119=1,Q120={"blank":"optional"})
             elif "Q119" in answers:
                 answers["Q119"] = None
             return reply(answers)
@@ -721,6 +721,89 @@ class PilotBatchTest(unittest.TestCase):
         self.assertEqual(audit["blankCodes"],{"P001":{"Q105":"optional"}})
         self.assertEqual(audit["branchCounts"],dict(conditionalItems=2,outsideBlank=0,
                                                    outsideAnswered=0,eligibleBlank=1,unknown=1))
+
+    def test_open_blank_confirmed_before_child(self):
+        data = dict(form(items=25), retryRounds=2)
+        data["questions"][1].update(type="multi", options=["alpha","beta"])
+        data["questions"][12]["text"] = 'Only if Q1 is "B" or Q2 includes "beta". Select?'
+        data["questions"][24]["text"] = 'Only if Q13 is "B". Detail?'
+        seen = []
+        def answer(cx, system, **kwargs):
+            p=json.loads(cx["message"])
+            seen.append(p)
+            out={q['id']:1 for q in p['current_items']}
+            if "Q2" in out:out["Q2"]=[1,2]
+            if "Q13" in out:out["Q13"]=None if len(out)>1 else "B"
+            return reply(out)
+        rec,state=self.run_one(data,answer)
+        self.assertEqual(len(seen),4)
+        check,=seen[2]["current_items"]
+        self.assertEqual((check["id"],check["matched"],check["confirmBlank"]),("Q13",["Q2"],True))
+        self.assertEqual(seen[2]["recent_items"],[])
+        self.assertEqual(seen[2]["referenced_prior_answers"]["Q2"],["alpha","beta"])
+        self.assertEqual(seen[3]["current_items"][0]["branch"],"open")
+        self.assertEqual(rec["answers"]["Q13"],"B")
+        self.assertEqual(rec["answers"]["Q25"],"A")
+        audit=handle("analyze",dict(data,responses=[rec],receipts=[state["receipt"]]))["audit"]
+        self.assertEqual(audit["reviewHistory"],[dict(id="P001",item="Q13",original="",reason="open_blank")])
+        self.assertEqual(audit["branchCounts"]["unknown"],0)
+
+    def test_confirm_only_once_even_for_repeat_null(self):
+        for final in (None,{"blank":"declined"}):
+            data = dict(form(items=25),retryRounds=2)
+            data["questions"][12]["text"]='Only if Q1 is "A". Eligible?'
+            data["questions"][24]["text"]='Only if Q13 is "B". Follow-up?'
+            def answer(cx,system,**kwargs):
+                p=json.loads(cx['message'])
+                out={q['id']:1 for q in p['current_items']}
+                if 'Q13' in out:out['Q13']=final if len(out)==1 else None
+                if 'Q25' in out:out['Q25']=None
+                return reply(out)
+            rec,state=self.run_one(data,answer)
+            self.assertEqual(rec["calls"],4)
+            self.assertEqual(rec["answers"]["Q13"],"")
+            self.assertEqual(rec["blankCodes"],{"Q13":"declined"} if final else {})
+            self.assertEqual(len(rec["reviews"]),1)
+            self.assertEqual(handle("analyze",dict(data,responses=[rec],receipts=[state["receipt"]]))["audit"]["branchCounts"]["unknown"],1)
+
+    def test_single_repair_omits_neighbors_and_targets_only_failed_item(self):
+        data = dict(form(items=60), retryRounds=2)
+        packets=[]
+        def answer(cx,system,**kwargs):
+            p=json.loads(cx['message'])
+            packets.append(p)
+            out={q['id']:1 for q in p['current_items']}
+            if 'Q58' in out and len(out)>1:out['Q58']='not a valid choice'
+            return reply(out)
+        rec,state=self.run_one(data,answer)
+        self.assertEqual(rec["calls"],6)
+        item,=packets[-1]["current_items"]
+        self.assertEqual(item["id"],"Q58")
+        self.assertTrue(item["retryItem"])
+        self.assertEqual(packets[-1]["recent_items"],[])
+        self.assertIn("Q58",packets[-1]["reminder"])
+        self.assertEqual(rec["answers"]["Q58"],"A")
+
+    def test_choice_protocol_keeps_numeric_labels_and_scales_positional(self):
+        data=form(items=4)
+        data["questions"][0].update(options=["Full time","Part time"],rotate=True)
+        data["questions"][1].update(options=["0","1","Other"])
+        data["questions"][2].update(type="scale")
+        data["questions"][3].update(options=["x"*150,"other"])
+        block=json.loads(handle("plan",data)["preview"])["current_items"]
+        self.assertEqual([q["return"] for q in block],["label","int","int","int"])
+        self.assertEqual(pilot.decode(reply(dict(Q1="Part time",Q2=1,Q3=2,Q4=2)),block),
+                         dict(Q1="Part time",Q2="0",Q3="B",Q4="other"))
+
+    def test_blank_confirmation_is_not_an_unbounded_retry(self):
+        data = dict(form(items=13),retryRounds=0)
+        data["questions"][12]["text"]='Only if Q1 is "A". Eligible?'
+        def answer(cx,system,**kwargs):
+            p=json.loads(cx['message'])
+            return reply({q['id']:None if q['id']=='Q13' else 1 for q in p['current_items']})
+        rec,state=self.run_one(data,answer)
+        self.assertEqual(rec["calls"],2)
+        self.assertEqual(rec["reviews"],[])
 
     def test_unreported_blank_motives_are_not_inferred(self):
         data = form(items=2)

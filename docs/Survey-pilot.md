@@ -85,6 +85,10 @@ Parsing and sampling run locally. Each approved request sends one fictional prof
 
 **Automatic checks and recovery.** After approval, the default allows up to two follow-up rounds at lower concurrency. Validated items are retained in memory. Recoverable transmission or format failures trigger requests for unresolved items. A rate-limit response (HTTP 429) prompts a wait before retrying. Authentication, permission or balance failures and a manual stop do not trigger automatic retries.
 
+In each block, short single-choice items with rotated options or at least eight choices ask for the exact option text. Numeric, long, multiple-choice and scale items use numbered positions. Either representation must identify an unambiguous option. At larger context settings the model sees a longer history from this form. It cannot read another profile or an earlier run through this feature.
+
+When an earlier block has established eligibility and a model returns an unexplained blank, automatic recovery can request one clarification before the next block. The model may leave it blank again. Explicit opt-outs, coded omissions and unresolved routes do not prompt clarification. An item with a completed dependent is left unchanged. The report and `audit.reviewHistory` retain both the reason and the initial answer. Review the final value in the response sheet. Additional requests count toward usage.
+
 A nonblank answer outside an explicit branch or a choice count outside explicit bounds can trigger a targeted recheck. The prior conflicting value and reason remain available for review. Voluntary blanks, refusals and naturally similar answers are never grounds for rewriting responses. The report distinguishes expected skips, answers outside the branch, eligible blanks and unresolved routes. Check the separate list of format repairs by profile, call and item. The audit records the profile revision and the SHA-256 digest of the system prompt.
 
 **Stop** prevents new requests while outstanding calls finish. To continue an interrupted batch in the same session, keep the form, instructions, sample and context unchanged. Reconnect to the same provider, endpoint and model and use **Run missing profiles**. The workbench resumes from confirmed items where a checkpoint exists. Download completed forms before closing the tab or changing the batch.
@@ -217,6 +221,10 @@ P006 这样的编号在当前角色库版本中指向固定的虚构情境。可
 **并行角色上限**由服务端控制，可选 1、2、**4**（默认）、8、16、24、50、100 或 200。同一角色的各段依次作答。建议从 4 开始，提高并发前先核对服务商限额、可用内存和费用。以 8 位角色、每份问卷 3 段为例，无论并发设为多少，初始均计划调用 24 次。额外调用可能产生费用。
 
 授权后，**自动校验与补跑**默认最多以较低并发补跑两轮。已经核验的回答保留在当前会话中。遇到可恢复的传输或格式错误，程序仅请求未完成的题目。收到限流提示（HTTP 429）后先等待再重试。认证或权限异常、余额不足和手动停止均不会触发自动补跑。
+
+对于轮换选项或至少有八个选项、且选项均为非数字短文本的单选题，预试优先请模型按原文返回选项。其余选择题和量表按序号返回。程序只接受能唯一对应选项的回答。较大的上下文预算可保留更多本次答卷的前文。各角色、各轮次之间不共享作答历史。
+
+若先前题段已确认本题符合条件，模型却留空且没有说明原因，自动补跑可在下一段前单独复核一次。复核时仍可留空。明确拒答、有原因码的空答和分支未定不触发此项复核。已有下游回答的题目不追溯改动。复核前的原答和原因保存在报告及 `audit.reviewHistory` 中，最终值可在答卷中核对。额外请求计入使用量。
 
 若明确不满足跳题条件却有非空作答，或选择数超出明确规定的范围，程序可针对该题重新核查，保留原冲突值和原因。自主跳过、明确拒答和不同角色自然达成一致都不会触发改写。报告区分按条件跳过、越界作答、符合条件但留空和分支未定。格式修复明细按角色、调用次序和题号列出。审计表同时记录角色库版本和系统提示词的 SHA-256 校验值。
 
