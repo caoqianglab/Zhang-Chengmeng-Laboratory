@@ -259,7 +259,10 @@ class PilotBatchTest(unittest.TestCase):
         self.assertEqual(finished["answers"], dict(saved["completed"], Q13="A"))
         self.assertEqual(finished["calls"], first["calls"] + retry["calls"])
         self.assertEqual(finished["calls"], 3)
-        self.assertEqual(handle("analyze", dict(data, responses=[finished]))["n"], 1)
+        with self.assertRaises(ValueError):
+            handle("analyze", dict(data, responses=[finished]))
+        self.assertEqual(handle("analyze", dict(data, responses=[finished],
+                         receipts=[first["receipt"],retry["receipt"]]))["n"], 1)
 
     def test_retry_limit_preserves_last_valid_answer(self):
         data = form(items=13)
@@ -318,7 +321,7 @@ class PilotBatchTest(unittest.TestCase):
     def test_no_combining_profiles_from_different_model_destinations(self):
         data = form(people=2)
         data["connection"] = dict(provider="custom", model="test", endpoint="http://127.0.0.1/a", wire="chat")
-        first, _ = self.run_one(dict(data, ids=["P001"]))
+        first, original = self.run_one(dict(data, ids=["P001"]))
         for change in (dict(provider="local"), dict(model="test-2"),
                        dict(endpoint="http://127.0.0.1/b"), dict(wire="responses"),
                        dict(responsePath="outputs.0.body"), dict(template="different")):
@@ -327,15 +330,15 @@ class PilotBatchTest(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     handle("start", dict(data, run=token(), ids=["P002"], route=first["route"],
                                          connection=dict(data["connection"], **change)))
-                second, _ = self.run_one(dict(data, run=token(), ids=["P002"],
+                second, updated = self.run_one(dict(data, run=token(), ids=["P002"],
                                               connection=dict(data["connection"], **change)))
                 self.assertIn("answers", second)
-                batch = dict(data, responses=[first, second])
+                batch = dict(data, responses=[first, second], receipts=[original["receipt"],updated["receipt"]])
                 for action in ("analyze", "export"):
                     with self.assertRaises(ValueError):
                         handle(action, batch)
-        same, _ = self.run_one(dict(data, run=token(), ids=["P002"], route=first["route"]))
-        self.assertEqual(handle("analyze", dict(data, responses=[first, same]))["n"], 2)
+        same, other = self.run_one(dict(data, run=token(), ids=["P002"], route=first["route"]))
+        self.assertEqual(handle("analyze", dict(data, responses=[first, same], receipts=[original["receipt"],other["receipt"]]))["n"], 2)
 
     def test_active_lease_expiry_is_scoped_to_one_batch(self):
         expired = form(people=2, items=13)
@@ -638,6 +641,59 @@ class PilotBatchTest(unittest.TestCase):
         self.assertTrue(status["stopped"])
         self.assertEqual(status["calls"], 0)
         self.assertEqual(records, [])
+
+
+    @patch.object(pilot_batch, "_DELAYS", (0, 0))
+    def test_long_form_second_or_clause_and_retry_context(self):
+        data = dict(form(items=120), retryRounds=2)
+        data["questions"][0].update(type="multi", options=["A","B","C"])
+        data["questions"][48]["text"] = 'Only if Q1 includes "C" and Q2 is "B". Contact?'
+        data["questions"][117]["text"] = 'Only if Q49 is "A" or Q1 includes "B". Follow up?'
+        data["questions"][118]["text"] = 'Only if Q49 is "A" and Q2 is "A". Further detail?'
+        data["questions"][119]["text"] = 'Only if Q1 includes "B" or Q2 is "B". Optional?'
+        packets = []
+        def answer(connection, system, *, pilot):
+            p = json.loads(connection["message"])
+            packets.append(p)
+            answers = {q["id"]:1 for q in p["current_items"]}
+            if "Q1" in answers:
+                answers["Q1"] = [2,3]
+            if "Q49" in answers:
+                answers["Q49"] = None
+            if "Q120" in answers:
+                answers.update(Q118=3,Q119=1,Q120=None)
+            elif "Q119" in answers:
+                answers["Q119"] = None
+            return reply(answers)
+        rec, state = self.run_one(data,answer)
+        self.assertEqual([r["passed"] for r in state["rounds"]],[0,1])
+        self.assertEqual(rec["repairs"],[dict(call=10,items=["Q118"])])
+        self.assertEqual(rec["answers"]["Q118"],"A")
+        self.assertEqual(rec["answers"]["Q119"],"")
+        self.assertEqual(rec["answers"]["Q120"],"")
+        self.assertEqual(packets[-2]["current_items"][0]["branch"],"open")
+        self.assertEqual(packets[-2]["referenced_prior_answers"]["Q1"],["B","C"])
+        self.assertEqual(packets[-1]["skip_ids"],["Q119"])
+        self.assertEqual(packets[-1]["current_items"][0]["return"],"null")
+        report=handle("analyze",dict(data,responses=[rec],receipts=[state["receipt"]]))
+        self.assertEqual(report["audit"]["formatChecksFailed"],1)
+        self.assertEqual(report["audit"]["branchCounts"],
+                         dict(conditionalItems=4,outsideBlank=2,outsideAnswered=0,eligibleBlank=1,unknown=0))
+
+    def test_unabridged_recent_multiselect_and_explicit_bounds(self):
+        data = form(items=13)
+        labels = ["a"*95,"b"*95,"c"*95]
+        data["questions"][11].update(type="multi",options=labels)
+        data["questions"][12]["text"] = f'Only if Q12 includes "{labels[2]}". Follow-up?'
+        packets=[]
+        def answer(connection, system, *, pilot):
+            p=json.loads(connection["message"])
+            packets.append(p)
+            return reply({q["id"]:[1,3] if q["id"]=="Q12" else 1 for q in p["current_items"]})
+        self.run_one(data,answer)
+        self.assertEqual(packets[0]["current_items"][-1]["positions"],[1,2,3])
+        self.assertEqual(packets[-1]["referenced_prior_answers"]["Q12"],[labels[0],labels[2]])
+        self.assertEqual(packets[-1]["current_items"][0]["branch"],"open")
 
 
 if __name__ == "__main__":

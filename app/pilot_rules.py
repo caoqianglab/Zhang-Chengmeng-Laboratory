@@ -1,7 +1,7 @@
 """Conservative checks of stated questionnaire instructions on completed simulations.
 
-Only literal positive routing to a previous item and explicit choice-count
-instructions are evaluated. The checks neither infer intent nor repair answers.
+Literal positive tests on earlier items may be joined by AND or by OR. Mixed
+operators and ambiguous clauses remain manual. No user expression is executed.
 """
 from collections import defaultdict
 import re
@@ -16,19 +16,23 @@ _LABEL = (
     r"""“[^“”\n]{1,240}”|‘[^‘’\n]{1,240}’|"[^"\n]{1,240}"|'[^'\n]{1,240}'|"""
     r"「[^「」\n]{1,240}」|『[^『』\n]{1,240}』|[0-9]{1,3}|yes|no|是|否"
 )
-_CN = (
-    r"(?P<cn>只有在?|仅在|仅当|只在|仅限|若|如果)\s*(?:(?:在|对)\s*)?"
-    rf"(?P<cn_ref>{_REF})\s*(?:(?:中|题)\s*)?"
-    r"(?P<cn_op>选择了?|选了?|回答为?|答案是|答案为|为|是|=|＝)\s*"
-    rf"(?P<cn_value>{_LABEL})\s*(?:(?:时|后|的情况下)\s*)?(?:[，,]\s*)?"
-    r"(?:才需|才|再|请|方可|需要)?(?:回答|填写|作答|填答)(?:本题|此题|以下问题)?"
-)
-_EN = (
-    r"(?:please +)?(?:(?:answer|complete|respond +to)(?: +this(?: +question| +item)?)? +)?"
-    r"(?:only +if|only +(?:answer|complete)(?: +this(?: +question| +item)?)? +if) +"
-    rf"(?P<en_ref>{_REF})\s*(?P<en_op>is|equals|includes|contains|=)\s*(?P<en_value>{_LABEL})"
-)
-_WHEN = re.compile(_START + "(?:" + _CN + "|" + _EN + ")" + _END, re.I)
+_PREFIX = re.compile(
+    _START + r"(?:(?P<cn>只有在?|仅在|仅当|只在|仅限|若|如果)\s*(?:(?:在|对)\s*)?"
+    r"|(?:please +)?(?:(?:answer|complete|respond +to)(?: +this(?: +question| +item)?)? +)?"
+    r"(?:only +if|only +(?:answer|complete)(?: +this(?: +question| +item)?)? +if) +)"
+    rf"(?={_REF})", re.I)
+_CN_TERM = re.compile(
+    rf"(?P<src>{_REF})\s*(?:(?:中|题)\s*)?"
+    r"(?P<op>选择了?|选了?|回答为?|答案是|答案为|包含|为|是|=|＝)\s*"
+    rf"(?P<value>{_LABEL})", re.I)
+_EN_TERM = re.compile(
+    rf"(?P<src>{_REF})\s*(?P<op>is|equals|includes|contains|=)\s*(?P<value>{_LABEL})", re.I)
+_CN_JOIN = re.compile(r"[ \t]*[，,]?[ \t]*(?P<join>并且|且|或者|或)[ \t]*")
+_EN_JOIN = re.compile(r"(?:[ \t]*,[ \t]*|[ \t]+)(?P<join>and|or)[ \t]+", re.I)
+_CN_END = re.compile(
+    r"\s*(?:(?:时|后|的情况下)\s*)?(?:[，,]\s*)?"
+    r"(?:才需|才|再|请|方可|需要)?(?:回答|填写|作答|填答)(?:本题|此题|以下问题)?" + _END)
+_EN_END = re.compile(_END)
 _MAYBE_CONDITIONAL = re.compile(r"only +if|only +answer|if +Q|只有|仅在|仅当|只在|仅限|若|如果|跳过|时(?:请)?回答|skip|unless", re.I)
 
 _NUMBERS = {word: n for n, word in enumerate(
@@ -50,31 +54,109 @@ _COUNT = re.compile(_START + "(?:" + _COUNT_CN + "|" + _COUNT_EN + ")" + _END, r
 
 
 def _condition(text, previous):
-    matches = list(_WHEN.finditer(text))
-    if not matches:
-        if re.search(_REF, text) and _MAYBE_CONDITIONAL.search(text):
-            return None, "unclear"
+    refs = re.findall(_REF, text)
+    if not refs:
         return None, None
-    if len(matches) != 1 or len(re.findall(_REF, text)) != 1:
+    matches = list(_PREFIX.finditer(text))
+    if not matches:
+        return (None, "unclear") if _MAYBE_CONDITIONAL.search(text) else (None, None)
+    if len(matches) != 1:
         return None, "unclear"
-    match = matches[0]
+    prefix = matches[0]
+    term, joiner, ending = ((_CN_TERM, _CN_JOIN, _CN_END) if prefix["cn"] else
+                            (_EN_TERM, _EN_JOIN, _EN_END))
+    pos, operator, tests = prefix.end(), None, []
+    # Consume each literal before reading the connector. An option may itself
+    # contain punctuation, "and" or "or". Never split the raw stem on those words.
+    while True:
+        m = term.match(text, pos)
+        if not m:
+            return None, "unclear"
+        src = re.sub(r"\s+", "", m["src"]).upper()
+        literal = m["value"]
+        option = literal[1:-1] if literal[0] in "\"'“‘「『" else literal
+        parent = previous.get(src)
+        if not parent or parent["type"] not in ("single", "scale", "multi"):
+            return None, "source"
+        if parent.get("options", []).count(option) != 1:
+            return None, "option"
+        if parent["type"] == "multi" and m["op"].lower() not in (
+                "includes", "contains", "选", "选择", "选了", "选择了", "包含"):
+            return None, "unclear"
+        if (src, option) in tests or (operator == "and" and parent["type"] != "multi"
+                                      and any(ref == src for ref, _ in tests)):
+            return None, "unclear"
+        tests.append((src, option))
+        connector = joiner.match(text, m.end())
+        if not connector:
+            break
+        logic = "and" if connector["join"].lower() in ("and", "且", "并且") else "or"
+        if operator and operator != logic:
+            return None, "unclear"
+        operator, pos = logic, connector.end()
+    end = ending.match(text, m.end())
+    if not end or len(tests) != len(refs):
+        return None, "unclear"
     if re.match(r"[\s,，:：]*(?:and\b|or\b|unless\b|skip\b|do +not\b|leave +blank\b|且|并且|或者|或|同时)",
-                text[match.end():], re.I):
+                text[end.end():], re.I):
         return None, "unclear"
-    if match["cn"] in ("若", "如果") and not re.search(r"否则\s*(?:请)?跳过", text[match.end():]):
+    if prefix["cn"] in ("若", "如果") and not re.search(r"否则\s*(?:请)?跳过", text[end.end():]):
         return None, "unclear"
-    src = re.sub(r"\s+", "", match["cn_ref"] or match["en_ref"]).upper()
-    literal = match["cn_value"] or match["en_value"]
-    option = literal[1:-1] if literal[0] in "\"'“‘「『" else literal
-    parent = previous.get(src)
-    if not parent or parent["type"] not in ("single", "scale", "multi"):
-        return None, "source"
-    if parent.get("options", []).count(option) != 1:
-        return None, "option"
-    operator = (match["cn_op"] or match["en_op"]).lower()
-    if parent["type"] == "multi" and operator not in ("includes", "contains", "选", "选择", "选了", "选择了"):
-        return None, "unclear"
-    return (src, option), None
+    return (operator, tuple(tests)), None
+
+
+def compile_routes(questions):
+    """Compile once per form. Keep no question or answer in a process-wide cache."""
+    previous, routes = {}, {}
+    for q in questions:
+        condition, error = _condition(q["text"], previous)
+        if condition or error:
+            routes[q["id"]] = (condition, error)
+        previous[q["id"]] = q
+    return routes
+
+
+def _evaluate(condition, questions, answers, states, blank_is_false):
+    """Three-valued tests. An excluded upstream answer cannot open a later branch."""
+    operator, tests = condition
+    unknown = None
+    for src, option in tests:
+        prior = states.get(src, True)
+        if prior is False:
+            hit = False
+        elif prior is None:
+            unknown = "source_unclear"
+            continue
+        elif src not in answers:
+            unknown = "source_blank"
+            continue
+        else:
+            values = _values(questions[src], answers[src])
+            if values is None or (not values and not blank_is_false):
+                unknown = "source_invalid" if values is None else "source_blank"
+                continue
+            hit = option in values
+        if operator == "or" and hit:
+            return True, None
+        if operator != "or" and not hit:
+            return False, None
+    if unknown:
+        return None, unknown
+    return operator != "or", None
+
+
+def route_status(questions, answers, compiled=None):
+    """Map only conditional item IDs to True/False/None for a partial response.
+
+    A recorded blank does not activate a positive match. An unsubmitted or
+    invalid parent is unknown unless another clause already decides the test.
+    """
+    routes = compile_routes(questions) if compiled is None else compiled
+    indexed = {q["id"]: q for q in questions}
+    states = {}
+    for item, (condition, error) in routes.items():
+        states[item] = None if error else _evaluate(condition, indexed, answers, states, True)[0]
+    return states
 
 
 def _number(word):
@@ -134,17 +216,19 @@ def _values(q, raw):
     return tuple(parts)
 
 
-def _review(rule, q, parent, responses, flags):
+def _review(rule, q, condition, indexed, states, responses, flags):
     """Each form contributes one routing status and at most one review reason."""
-    for response in responses:
+    for state, response in zip(states, responses):
         answers = response["answers"]
         reason = None
         value = _values(q, answers.get(q["id"]))
-        trigger = _values(parent, answers.get(rule["source"])) if parent else ()
-        if parent and not trigger:
+        active = True
+        if condition:
+            active, reason = _evaluate(condition, indexed, answers, state, False)
+            state[q["id"]] = active
+        if active is None:
             rule["unknown"] += 1
-            reason = "source_invalid" if trigger is None else "source_blank"
-        elif parent and rule["option"] not in trigger:
+        elif not active:
             rule["ineligible"] += 1
             if value != ():
                 reason = "unexpected"
@@ -152,7 +236,7 @@ def _review(rule, q, parent, responses, flags):
             rule["eligible"] += 1
             if value == ():
                 rule["blank"] += 1
-                if parent or rule["minimum"]:
+                if condition or rule["minimum"]:
                     reason = "blank"
             elif value is None:
                 reason = "invalid"
@@ -181,6 +265,7 @@ def audit(questions, responses, zh=False):
     }
     reasons = {
         "source_blank": t("Source unanswered. Route unknown.", "来源题空白，无法判断分支。"),
+        "source_unclear": t("Upstream routing unresolved.", "上游分支未能判定。"),
         "source_invalid": t("Source selection invalid. Route unknown.", "来源选择无效，无法判断分支。"),
         "unexpected": t("Response given outside the stated branch.", "条件不满足，仍有作答。"),
         "blank": t("Blank on an applicable item.", "符合条件但未作答。"),
@@ -188,23 +273,33 @@ def audit(questions, responses, zh=False):
         "too_few": t("Fewer choices than the stated minimum.", "选择数低于下限。"),
         "too_many": t("More choices than the stated maximum.", "选择数高于上限。"),
     }
-    previous, rules, flags, skipped = {}, [], [], []
+    indexed = {q["id"]: q for q in questions}
+    routes = compile_routes(questions)
+    states = [{} for _ in responses]
+    rules, flags, skipped = [], [], []
     for q in questions:
-        condition, condition_error = _condition(q["text"], previous)
+        condition, condition_error = routes.get(q["id"], (None, None))
         bounds, count_error = _limits(q)
-        previous[q["id"]] = q
         if condition_error or count_error:
+            if condition or condition_error:
+                for state in states:
+                    state[q["id"]] = None
             skipped.append([q["id"], errors[condition_error or count_error]])
             continue
         if not (condition or bounds):
             continue
-        src, label = condition or (None, None)
+        logic, tests = condition or (None, ())
+        connector = " " + (logic or "").upper() + " "
+        src = connector.join(k for k, v in tests) or None
+        label = connector.join(v for k, v in tests) or None
         lo, hi = bounds or (None, None)
         kind = "conditional_count" if condition and bounds else "conditional" if condition else "count"
         rule = dict(id=q["id"], kind=kind, source=src, option=label, minimum=lo, maximum=hi,
                     n=len(responses), eligible=0, ineligible=0, unknown=0, blank=0, answered=0,
                     unexpected=0, invalid=0, too_few=0, too_many=0)
-        _review(rule, q, previous.get(src), responses, flags)
+        if logic:
+            rule.update(operator=logic, clauses=[dict(source=k, option=v) for k, v in tests])
+        _review(rule, q, condition, indexed, states, responses, flags)
         rules.append(rule)
 
     sections, notes = [], []
@@ -224,17 +319,24 @@ def audit(questions, responses, zh=False):
         notes.append(t(f"Check instructions manually on {len(skipped)} additional items.",
                        f"另有 {len(skipped)} 道题的指令须人工核查。"))
 
+    def display(rule, field):
+        if "clauses" not in rule:
+            return rule[field]
+        joiner = t(" AND ", " 且 ") if rule["operator"] == "and" else t(" OR ", " 或 ")
+        return joiner.join(term[field] if field == "source" else "“" + term[field] + "”"
+                           for term in rule["clauses"])
+
     table(t("Conditional routing", "条件跳题核查"),
           t("Match the named option literally, including its presence in a multi-select set. An explicit "
-            "opt-out counts as a recorded choice. Missing or invalid source responses leave the route "
-            "unknown. Applicable blanks and out-of-branch answers use different denominators.",
-            "按指定选项原文核对，多选题按是否包含该项判定。明确选择拒答等选项视为有作答。来源回答空白或无效时"
-            "无法判定分支。应答范围内的空白和条件不满足时的作答分别以各自分支为分母。"),
+            "opt-out counts as a choice. An excluded branch cannot trigger a later match. A blank or "
+            "invalid source leaves the test unresolved unless another clause determines the result.",
+            "按指定选项原文核对，多选按包含判定。明确选择拒答等选项视为有作答。被排除的分支不能触发下游条件。"
+            "来源回答空白或无效时，若其他子条件不足以判定，记为分支未知。"),
           t(["Item", "Source", "Required choice", "Forms", "Unknown", "Blank / applicable",
              "Answered / outside branch", "Invalid / applicable"],
             ["题号", "来源题", "触发选项", "答卷数", "分支未知", "空答 / 条件满足",
              "仍作答 / 条件不满足", "无效 / 条件满足"]),
-          [[r["id"], r["source"], r["option"], r["n"], r["unknown"],
+          [[r["id"], display(r, "source"), display(r, "option"), r["n"], r["unknown"],
             f'{r["blank"]} / {r["eligible"]}', f'{r["unexpected"]} / {r["ineligible"]}',
             f'{r["invalid"]} / {r["eligible"]}'] for r in rules if r["source"]])
     table(t("Number of choices", "多选题选择数核查"),

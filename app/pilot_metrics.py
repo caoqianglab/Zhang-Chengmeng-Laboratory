@@ -355,7 +355,7 @@ def _agreement_matrices(tokens):
     return k, compared, same
 
 
-def _shared(matrices):
+def _shared(matrices, ids, tokens, closed_items):
     """Equal-weight distribution over unordered pairs sharing enough closed items."""
     k, compared, same = matrices
     minimum = max(5, (3 * k + 4) // 5)  # ceiling of 60% of all closed items
@@ -364,12 +364,31 @@ def _shared(matrices):
     matches = same[eligible]
     out = dict(items=k, possible=_pair_count(len(compared)), minimum_comparable=minimum,
                minimum_coverage=0.6, eligible=int(common.size), median=None, p95=None,
-               maximum=None, ge80=0, exact=0)
+               maximum=None, ge80=0, exact=0, pairs=[], limit=_MAX_PAIRS, minimum_other=5,
+               concentrated_items=[it["id"] for it in closed_items if it["concentration"]["high"]])
     if common.size:
         fractions = matches / common
         median, p95 = np.quantile(fractions, [.5, .95], method="linear")
         out.update(median=float(median), p95=float(p95), maximum=float(fractions.max()),
                    ge80=int((5 * matches >= 4 * common).sum()), exact=int((matches == common).sum()))
+        # The threshold is applied to all shared closed items. Keeping the
+        # original pairs fixed lets a reviewer see the contribution of the
+        # common modes without relabelling or changing any response.
+        high = np.array([it["concentration"]["high"] for it in closed_items], dtype=bool)
+        candidates = np.argwhere(eligible & (5 * same >= 4 * compared)).tolist()
+        canonical = [(i, j) if ids[i] < ids[j] else (j, i) for i, j in candidates]
+        canonical.sort(key=lambda ij: (-same[ij] / compared[ij], -compared[ij], ids[ij[0]], ids[ij[1]]))
+        for i, j in canonical[:_MAX_PAIRS]:
+            together = high & (tokens[i] != 0) & (tokens[j] != 0)
+            high_compared = int(together.sum())
+            high_matched = int((together & (tokens[i] == tokens[j])).sum())
+            full_n, full_m = int(compared[i, j]), int(same[i, j])
+            other_n, other_m = full_n - high_compared, full_m - high_matched
+            out["pairs"].append(dict(a=ids[i], b=ids[j], matched=full_m, compared=full_n,
+                                     fraction=full_m / full_n, concentrated_matched=high_matched,
+                                     concentrated_compared=high_compared, other_matched=other_m,
+                                     other_compared=other_n, other_fraction=(
+                                         other_m / other_n if other_n >= out["minimum_other"] else None)))
     return out
 
 
@@ -591,6 +610,22 @@ def _present(questions, items, scales, similarity, n, t):
               [[sh["items"], sh["minimum_comparable"], f'{sh["eligible"]} / {sh["possible"]}',
                 _pct(sh["median"]), _pct(sh["p95"]), _pct(sh["maximum"]),
                 sh["ge80"] if sh["eligible"] else "—", sh["exact"] if sh["eligible"] else "—"]])
+        table(t("High agreement and item concentration", "高相似角色对与题目集中度"),
+              t("Descriptive sensitivity check for pairs with ≥80% agreement on shared closed items. "
+                "Each count shows matches / comparable items. Concentrated items have ≥5 substantive "
+                "responses and a modal share ≥80% across this batch. Multi-selects use the entire set. "
+                "The last column uses the remaining items and requires ≥5 shared responses. "
+                "Up to 200 pairs appear in descending order of full agreement. Original answers are retained.",
+                "描述性敏感性分析。列出共同有效封闭题重合率达到 80% 的角色对，各栏均为相同数 / 可比数。"
+                "集中题指本批次至少 5 份有效作答且最常见回答占比达到 80% 的封闭题，多选按完整集合判断。"
+                "末列用其余共同题计算，少于 5 题时标为不足。按全部共同题重合率降序列出前 200 对，原答保留。"),
+              t(["Profile A", "Profile B", "All shared", "Agreement", "Concentrated", "Other", "Other agreement"],
+                ["角色 A", "角色 B", "全部共同题", "重合率", "集中题", "非集中题", "非集中题重合率"]),
+              [[p["a"], p["b"], f'{p["matched"]} / {p["compared"]}', _pct(p["fraction"]),
+                f'{p["concentrated_matched"]} / {p["concentrated_compared"]}',
+                f'{p["other_matched"]} / {p["other_compared"]}',
+                _pct(p["other_fraction"]) if p["other_fraction"] is not None else t("Insufficient", "不足")]
+               for p in sh["pairs"]])
         table(t("Agreement on closed items", "封闭题一致性"),
               t("A separate screen uses all non-text items. Exact matches require complete answers. "
                 "Other pairs need at least 5 comparable items and agreement on ≥80% of all closed items. "
@@ -663,9 +698,10 @@ def summarize(data):
     whole = _agreement_matrices(np.column_stack(tokens))
     similarity = _similarity(whole, ids)
     if closed:
-        matrices = whole if len(closed) == len(tokens) else _agreement_matrices(np.column_stack(closed))
+        closed_tokens = np.column_stack(closed)
+        matrices = whole if len(closed) == len(tokens) else _agreement_matrices(closed_tokens)
         similarity["closed"] = _similarity(matrices, ids, closed=True)
-        similarity["shared"] = _shared(matrices)
+        similarity["shared"] = _shared(matrices, ids, closed_tokens, [it for it in items if it["type"] != "text"])
     else:
         similarity["closed"] = similarity["shared"] = None
     similarity["text"] = {"items": repetition, "minimum_length": 10, "maximum_length": 2000,

@@ -68,7 +68,7 @@ Use a **blank** local form with no participant information, contact details, cre
 - Word import reads body paragraphs and tables. Excel import reads visible worksheets in workbook order. Hidden rows and columns and formula cells are skipped. Use literal text for all prompts and choices. The parser reads up to 64 visible worksheets, 256 columns and 60,000 cells. Package expansion limits also apply.
 - Review 1–200 items. Each stem can contain up to 1,200 characters. Closed items need 2–50 distinct choices of up to 240 characters each. All stems and choices together can contain up to 65,000 characters. Use at most 1,000 characters in the shared instructions and 80 in a construct name.
 - Confirm the type of each item. Single choice accepts one category, multiple choice accepts a set, ordinal scales use the displayed order and text accepts an open response. Confirm that response choices have not become questions or headings. Recheck all references to Q1, Q2 and later items after inserting or removing rows.
-- Put the recall window and routing conditions in the relevant prompts. Refer to an earlier choice item by ID and quote the exact option label. Use a separate sentence for a choice limit, as in Q2. Review complex branches and wording such as “none of the above” manually. Keep options to decline, self-describe or indicate that an item does not apply.
+- Put the recall window and routing conditions in the relevant prompts. Refer to an earlier choice item by ID and quote the exact option label. Use a separate sentence for a choice limit, as in Q2. Use a single operator within a rule. For example, `Only if Q1 is "Yes" and Q2 includes "Video".` tests two conditions together. In `Only if Q1 is "Yes" or Q3 is "Unsure".` either match is sufficient. Use `includes` for a multiple-choice source. The workbench follows earlier branches across blocks. A structurally skipped question cannot open a later branch. Mixed operators, ambiguous references and free-form exclusions such as “none of the above” require manual review. Keep options to decline, self-describe or indicate that an item does not apply.
 - Enable **option rotation** individually for single- or multiple-choice items. It balances starting positions across the selected profiles using the sample seed and item ID. Use it for unordered categories. Keep scales, ranked lists and references such as “the last two options” in fixed order. The same profile keeps its assigned order on retry.
 
 ## 3. Pretest and data handling
@@ -83,7 +83,7 @@ Parsing and sampling run locally. Each approved request sends one fictional prof
 
 **Automatic checks and recovery.** After approval, the default allows up to two follow-up rounds at lower concurrency. Validated items are retained in memory. Recoverable transmission or format failures trigger requests for unresolved items. A rate-limit response (HTTP 429) prompts a wait before retrying. Authentication, permission or balance failures and a manual stop do not trigger automatic retries.
 
-A nonblank answer outside an explicit branch or a choice count outside explicit bounds can trigger a targeted recheck. The prior conflicting value and reason remain available for review. Voluntary blanks, refusals and naturally similar answers are never grounds for rewriting responses.
+A nonblank answer outside an explicit branch or a choice count outside explicit bounds can trigger a targeted recheck. The prior conflicting value and reason remain available for review. Voluntary blanks, refusals and naturally similar answers are never grounds for rewriting responses. The report distinguishes expected skips, answers outside the branch, eligible blanks and unresolved routes. Check the separate list of format repairs by profile, call and item. The audit records the profile revision and the SHA-256 digest of the system prompt.
 
 **Stop** prevents new requests while outstanding calls finish. To continue an interrupted batch in the same session, keep the form, instructions, sample and context unchanged. Reconnect to the same provider, endpoint and model and use **Run missing profiles**. The workbench resumes from confirmed items where a checkpoint exists. Download completed forms before closing the tab or changing the batch.
 
@@ -103,6 +103,7 @@ Compare **First pass**, **Recovered** and **Unresolved**. In **Batch checks and 
 | Structure | KMO and the component screen require at least three items, 20 complete forms, more forms than items and a usable correlation matrix. Parallel analysis uses up to 30 items, 199 independent within-item permutations and seed 3719. Leading observed eigenvalues must exceed the corresponding 190th ordered values. |
 | Whole-form similarity | An exact match requires substantive agreement on every item. A near match requires at least 10 comparable items and agreement on ≥90% of all items. The closed-item screen uses at least five comparable items and ≥80% of all closed items. Multiple-choice sets must match in full. |
 | Agreement on shared items | Include pairs with at least five jointly comparable closed items covering ≥60% of all closed items. Calculate agreement over that pair’s shared items. Compare the median, 95th percentile, maximum and counts at ≥80% and 100%. Each pair counts once. |
+| Pairs at or above 80% | Inspect the matched and jointly answered counts on concentrated items and on all remaining items. A concentrated item has at least five usable forms and at least 80% agreement on the most frequent answer, using the full set for multiple choice. The remaining-item percentage requires five comparable items. This diagnostic leaves the raw answers and primary comparison intact. |
 | Open-text repetition | Within each item, compare answers after Unicode NFKC normalisation and case folding, retaining letters and numbers. Count repeats separately. For distinct normalised answers of 10–2,000 characters each, flag Dice similarity ≥0.80 based on adjacent character pairs. |
 
 Blanks, invalid responses and recognised opt-outs do not count as matches. The whole-form and closed-item counts cover all pairs. Each list shows up to 200 pairs for inspection. Agreement can arise naturally from similar circumstances or a short list of choices.
@@ -190,7 +191,7 @@ P006 这样的编号在当前角色库版本中指向固定的虚构情境。可
 - Word 读取正文段落和表格。Excel 按工作簿顺序读取可见工作表，跳过隐藏行列和公式单元格。题干和选项请使用固定文本。最多读取 64 张可见工作表、256 列和 60,000 个单元格。压缩包另有解压体积限制。
 - 每次可用 1–200 道题，每道题干不超过 1,200 字符。封闭题须有 2–50 个不同选项，每个选项不超过 240 字符。所有题干和选项合计上限为 65,000 字符。统一答题说明上限为 1,000 字符，构念名上限为 80 字符。
 - 单选题选一项，多选题选若干项，量表题按显示顺序计分，文本题接受开放回答。请核对题型，特别留意被误识别为题目的选项或小标题。增删题目后，重新检查 Q1、Q2 等题号引用。
-- 在相关题干中写明回忆时间窗和跳题条件。用题号引用前面的选择题，触发选项须与原文逐字一致。选择数量限制单独写成一句，可参考示例 Q2。复杂分支和“以上都不是”等互斥条件仍需人工核查。保留拒答、自行描述和不适用等必要选项。
+- 在相关题干中写明回忆时间窗和跳题条件。用题号引用前面的选择题，触发选项须与原文逐字一致。选择数量限制单独写成一句，可参考示例 Q2。同一条件句使用一种连接词。例如，`仅当 Q1 选择“愿意”且 Q2 选择“文字”时回答。`要求两项均满足，`仅当 Q1 选择“愿意”或 Q3 选择“未决定”时回答。`满足任一项即可。多选题按包含相应选项判定。跨段时程序按前答判断，已被上游条件排除的题不能触发后续分支。混用“且”和“或”、模糊引用及“以上都不是”等互斥条件须人工核查。保留拒答、自行描述和不适用等必要选项。
 - **选项轮换**可在单选题和多选题中逐题开启。程序根据抽样种子和题号，在选定角色之间均衡安排选项的起始位置。适用于无先后顺序的类别。量表题、排序题以及含“最后两项”等位置引用的题目应保持固定顺序。补跑时同一角色沿用原分配顺序。
 
 ## 三、预试和信息处理
@@ -205,7 +206,7 @@ P006 这样的编号在当前角色库版本中指向固定的虚构情境。可
 
 授权后，**自动校验与补跑**默认最多以较低并发补跑两轮。已经核验的回答保留在当前会话中。遇到可恢复的传输或格式错误，程序仅请求未完成的题目。收到限流提示（HTTP 429）后先等待再重试。认证或权限异常、余额不足和手动停止均不会触发自动补跑。
 
-若明确不满足跳题条件却有非空作答，或选择数超出明确规定的范围，程序可针对该题重新核查，保留原冲突值和原因。自主跳过、明确拒答和不同角色自然达成一致都不会触发改写。
+若明确不满足跳题条件却有非空作答，或选择数超出明确规定的范围，程序可针对该题重新核查，保留原冲突值和原因。自主跳过、明确拒答和不同角色自然达成一致都不会触发改写。报告区分按条件跳过、越界作答、符合条件但留空和分支未定。格式修复明细按角色、调用次序和题号列出。审计表同时记录角色库版本和系统提示词的 SHA-256 校验值。
 
 点击**停止**后，程序不再发起新请求，等待在途请求结束。如需在同一会话中继续，请保持问卷、说明、抽样和上下文设置不变，重新接入相同服务商、接口和模型，点击**补跑未完成角色**。已有分段记录时，程序从已确认的作答处继续。关闭标签页或更改批次前，请先下载已完成的问卷。
 
@@ -225,6 +226,7 @@ P006 这样的编号在当前角色库版本中指向固定的虚构情境。可
 | 结构检查 | KMO 与主成分检查至少需要三道题、20 份完整问卷，完整问卷数要大于题数，相关矩阵须可用。平行分析最多支持 30 题，每题独立置换 199 次，种子为 3719。依序比较实测特征值与对应置换值从小到大的第 190 个，遇到未超出阈值的成分即停止累计。 |
 | 整卷相似度 | 完全一致要求每道题的实质回答都相同。高度相似要求至少 10 道可比题，相同回答占全部题目的 90% 及以上。单独核查封闭题时，要求至少五道可比题且相同回答占全部封闭题的 80% 及以上。多选题须整个选项集合相同。 |
 | 共同有效题一致率 | 每对角色至少有五道共同可比的封闭题，且覆盖全部封闭题的 60% 及以上，才按这对角色共同可比的题目计算一致率。各对等权，查看中位数、第 95 百分位数、最大值，以及一致率达到 80% 和 100% 的对数。 |
+| 高相似角色对与题目集中度 | 对共同题一致率达到 80% 的角色对，分别给出集中题与其余题的相同数和可比数。集中题须有至少五份有效回答，最常见答案占比达到 80%。多选按完整选项集合计算。其余可比题不足五道时不显示该部分的百分比。保留原答和全题结果。 |
 | 开放题措辞重复 | 按题进行 Unicode NFKC 规范化与大小写折叠，保留汉字、字母和数字。完全重复单独计数。若两份规范化后的文字不同，长度各为 10–2,000 字符，则用相邻双字符计算 Dice 相似度，达到 0.80 时提示复核。 |
 
 空白、无效回答和已识别的拒答选项不计为一致。整卷与封闭题统计均涵盖所有角色对，每张明细表最多展示 200 对。相似处境或较短的选项列表也会带来自然一致。

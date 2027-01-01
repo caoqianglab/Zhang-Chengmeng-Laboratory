@@ -6,6 +6,12 @@ Imagine a survey asking whether care was “available”. P001 can book a video 
 
 The 200 adults in [the bilingual panel](../app/pilot_profiles.py) have stable IDs P001–P200. Each has a separate life sketch and response style. The two languages describe the same people. Every sketch was written for pretesting. No participant records, personal names or transcribed testimony are included. The software checks distinct descriptions, and the model can still give matching answers when circumstances warrant them.
 
+## Reading the same response in different settings
+
+P025 shares a phone for orders and can use an older personal device after dinner. P134 has a locked phone yet uses a shared terminal for printing. Both could value privacy. Asking about the device in use, the setting and the last occasion can distinguish control over a screen from control over a stored record. P188 can prepare lessons alone and still be interrupted by a call. Access to a private space and a stretch of uninterrupted time are separate observations.
+
+The export records the panel revision. In `CN-200-v2`, 13 sketches include more detail on daily routines and the places or devices people use. Three descriptions replace references to particular questionnaire features with everyday habits. IDs, demographics, sampling strata and coercion histories are unchanged. Treat details absent from a sketch as unknown. When comparing runs, keep the panel revision, wording, option order and model settings with the results. Agreement on widely shared priorities can be informative. Review the items that account for it and the responses that differ before drawing conclusions about the profiles.
+
 ## How the panel was composed
 
 The [2017 Chinese Transgender Population General Survey](https://chinadevelopmentbrief.org/publications/2017-chinese-transgender-population-general-survey-report/) and the [2021 National Transgender Health Survey report](https://cnlgbtdata.com/files/uploads/2023/01/2021%E5%85%A8%E5%9B%BD%E8%B7%A8%E6%80%A7%E5%88%AB%E5%81%A5%E5%BA%B7%E8%B0%83%E7%A0%94%E6%8A%A5%E5%91%8A.pdf#page=7) describe the survey context. The 2021 report presents 7,625 valid responses from online recruitment. The numerical reference below uses the separate analytic inclusion criteria of [Wang et al., Nature Mental Health 1, 254–265 (2023), Table 1](https://doi.org/10.1038/s44220-023-00041-z), covering 7,576 respondents.
@@ -36,6 +42,12 @@ Use these outputs to examine wording, response options, skip paths, omissions an
 如果问题只问“是否能获得服务”，P001 可以预约视频问诊，但住在六人间。P151 可能赶不上末班船。P053 曾经历强迫扭转咨询，如今愿在朋友陪同下就诊，却仍会避开转诊。把问题拆成预约、隐私、交通和实际接受服务，就能看出同一个选项可能掩盖哪些差别。
 
 [双语角色库](../app/pilot_profiles.py) 收录 200 个专为预试创作的成年虚构角色，编号 P001 至 P200。每人有独立的生活背景、性格和作答偏好。中英文按编号对应。角色库不包含真人问卷、个人姓名或访谈原话。测试会核对描述是否重复，相同处境下自然相同的回答可以保留。
+
+## 同一个选择可以来自不同处境
+
+P025 和家人轮用接单手机，晚饭后能独用一部旧手机。P134 的手机有锁，打印材料时却要在公用电脑上登录邮箱。两人都可能重视隐私。追问上一次具体用了什么设备、在哪里使用，可以帮助区分谁能看到屏幕和谁能查到记录。P188 可以独自备课，但朋友来电时仍会停下来。能否独处、能否连续支配一段时间也应分别考察。
+
+导出结果会记录角色库版本。`CN-200-v2` 补充了 13 个场景中的日常安排、使用场所或设备细节，另有 3 条性格描述改用生活习惯表达，减少对问卷功能的暗示。编号、人口特征、抽样分层和既有强制干预经历均保持不变。角色资料未提及的经历视为未知。对照多次预试时，请同时保留角色库版本、题干、选项顺序和模型设置。共同需求可能带来相似回答，宜逐项查看一致与分歧分别出现在哪里。
 
 ## 构成依据
 
