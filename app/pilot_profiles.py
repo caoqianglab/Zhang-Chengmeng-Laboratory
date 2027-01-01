@@ -4,7 +4,9 @@ The life sketches are authored scenarios, never response records. See docs/Pilot
 Within each row, paired text fields are Chinese followed by English.
 """
 
-REVISION = "CN-200-v3"
+from pilot_portraits import BIOGRAPHIES
+
+REVISION = "CN-200-v4"
 
 _IDENTITIES = {
     "w": ("feminine", "跨性别女性", "Trans woman"),
@@ -236,22 +238,87 @@ P200|18wSUM|新开的账户|First account|第一次单独开设银行账户，�
 """.splitlines()
 
 
+# Four life circumstances are authored independently of the sampling margins.
+_FAMILY = {
+    'H': ('家人支持', 'Affirming family'),
+    'M': ('家人意见不一或有条件支持', 'Mixed or conditional acceptance'),
+    'L': ('家人不支持', 'Non-accepting family'),
+    'U': ('家人态度未明', 'Family response unknown'),
+}
+_MONEY = {
+    'I': ('经济独立', 'Financially independent'),
+    'P': ('部分依赖他人', 'Partly reliant on others'),
+    'D': ('主要依赖他人', 'Mainly reliant on others'),
+}
+_RELATIONSHIP = {
+    'S': ('未婚单身', 'Never married, single'),
+    'R': ('未婚恋爱中', 'Unmarried, in a relationship'),
+    'C': ('未婚同居', 'Unmarried, living with a partner'),
+    'M': ('已婚', 'Married'),
+    'D': ('离异单身', 'Divorced, single'),
+    'E': ('离异恋爱中', 'Divorced, in a relationship'),
+    'W': ('丧偶单身', 'Widowed, single'),
+}
+_EDUCATION = {
+    '初中毕业': 'Completed junior secondary school',
+    '高中毕业': 'Completed senior secondary school',
+    '高中复读': 'Repeating the final year of high school',
+    '高中肄业': 'Left high school before graduation',
+    '中职毕业': 'Secondary vocational qualification',
+    '中职在读': 'Secondary vocational student',
+    '大专在读': 'Junior college student',
+    '大专休学': 'On leave from junior college',
+    '大专毕业': 'Junior college diploma',
+    '本科在读': 'Undergraduate student',
+    '本科休学': 'On leave from undergraduate study',
+    '本科毕业': 'Bachelor’s degree',
+    '硕士在读': 'Master’s student',
+    '硕士毕业': 'Master’s degree',
+    '博士在读': 'Doctoral student',
+}
+
+
 def profiles(lang="en"):
-    """Return new, JSON-safe dictionaries in the requested language, with shared IDs."""
+    """The two display names refer to a single fictional person with a stable ID."""
     zh = str(lang).lower().startswith("zh")
     l = 1 if zh else 2
+    j = l - 1
     panel = []
     for row in _CARDS:
         key, data, *pairs = row.split("|")
         identity = _IDENTITIES[data[2]]
         region, setting, support = _REGIONS[data[3]], _SETTINGS[data[4]], _SUPPORT[data[5]]
-        label, context, voice = pairs[l - 1::2]
-        location = (f"{region[l]}{setting[l]}，{support[l]}。" if zh else
-                    f"{setting[l]} in {region[l]}. {support[l]}. ")
+        title = pairs[j]
+        bio = BIOGRAPHIES[key]
+        fam, money, study, partner = bio[8:12]
         panel.append({
             "id": key, "age": int(data[:2]), "identity": identity[l], "group": identity[0],
             "region": region[0], "setting": setting[0], "support": support[0],
-            "experience": _EXPERIENCES[data[6:]], "label": label,
-            "context": location + context, "voice": voice,
+            "experience": _EXPERIENCES[data[6:]], "label": bio[j], "title": title,
+            "family": _FAMILY[fam][j], "finances": _MONEY[money][j],
+            "education": study if zh else _EDUCATION[study], "relationship": _RELATIONSHIP[partner][j],
+            "background": bio[2+j], "context": bio[4+j], "voice": bio[6+j],
+            "familyStory": bio[12+j], "choice": bio[14+j],
         })
     return panel
+
+
+# Compact notes support small context windows. They are never used as display prose.
+_BRIEFS = {parts[0]: (parts[4], parts[5]) for parts in (row.split('|') for row in _CARDS)}
+_FACTS = ('id','age','identity','region','setting','support','experience',
+          'family','finances','education','relationship')
+
+
+def model_profile(row, lang, compact=False):
+    """Keep facts and a personal trade-off with the same ID, including during retries."""
+    facts = {k:row[k] for k in _FACTS}
+    if facts['experience'] == 'none':
+        facts['experience'] = 'unspecified'
+    facts['name'] = row['label']
+    facts['choice'] = row['choice']
+    if compact:
+        facts['context'] = _BRIEFS[row['id']][int(lang != 'zh')]
+    else:
+        for k in ('background','context','voice','familyStory'):
+            facts[k] = row[k]
+    return facts

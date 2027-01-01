@@ -53,8 +53,6 @@ class ProfileTests(unittest.TestCase):
                 normal = {}
                 for person in profiles(lang):
                     text = person[field]
-                    if field == "context":
-                        text = text.split("。", 1)[1] if lang == "zh" else text.split(". ", 2)[2]
                     key = clean(text)
                     self.assertTrue(key)
                     self.assertNotIn(key, normal, (lang, field, person["id"], normal.get(key)))
@@ -92,9 +90,10 @@ class ProfileTests(unittest.TestCase):
             for field in ("region", "setting", "support"):
                 self.assertEqual({p[field] for p in panel}, {p[field] for p in subset})
         for p in profiles("zh"):
-            self.assertEqual(p["experience"] == "institution", "矫正" in p["context"])
+            narrative = p["background"] + p["context"] + p["voice"]
+            self.assertEqual(p["experience"] == "institution", "矫正" in narrative)
             self.assertEqual(p["experience"] == "conversion",
-                             bool(re.search("扭转|改变性别认同", p["context"])))
+                             bool(re.search("扭转|改变[他她]?性别认同", narrative)))
 
 
 if __name__ == "__main__":

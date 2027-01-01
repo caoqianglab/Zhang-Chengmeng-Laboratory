@@ -3,7 +3,8 @@ import random
 from collections import Counter, defaultdict, deque
 from fractions import Fraction
 
-FIELDS = ('group', 'ageBand', 'region', 'setting', 'support', 'experience')
+_ORIGINAL = ('group', 'ageBand', 'region', 'setting', 'support', 'experience')
+FIELDS = _ORIGINAL + ('family', 'finances', 'education', 'relationship')
 METHODS = ('random', 'manual', 'census', 'systematic', 'proportional', 'equal',
            'quota', 'neyman', 'pps', 'replacement', 'weightedWR', 'cluster',
            'twoStage', 'variation', 'bernoulli', 'snowball', 'convenience')
@@ -181,11 +182,11 @@ def sample(rows, d, zh=False):
     else:  # sequential maximum variation (farthest first)
         rng.shuffle(keys)
         drawn = [keys.pop()]
-        distances = dict.fromkeys(keys, len(FIELDS))
+        distances = dict.fromkeys(keys, len(_ORIGINAL))
         while len(drawn) < n:
             last = frame[drawn[-1]]
             for k in keys:
-                distances[k] = min(distances[k], sum(strata(last, f) != strata(frame[k], f) for f in FIELDS))
+                distances[k] = min(distances[k], sum(strata(last, f) != strata(frame[k], f) for f in _ORIGINAL))
             drawn.append(max(keys, key=distances.get))
             keys.remove(drawn[-1])
     if method in _DERIVED_SIZE:

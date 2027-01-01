@@ -5,7 +5,7 @@ const {el,esc:e,icon:i,toast}=P, zh=document.documentElement.lang==='zh-CN', t=(
 const api=(path,data)=>P.api('pilot/'+path,data), error=err=>toast(err.message||String(err),'error')
 const fresh=()=>({tab:0,rows:[],methods:[],query:'',page:0,config:{method:'random',n:8,seed:2027,field:'group',filters:{},order:'id',ids:[],clusters:2,per:4,probability:.25},params:'',paramStore:{},resume:{},receipts:[],selection:null,questions:[],instructions:'',format:'',parallel:4,budget:8192,results:[],failed:[],summary:null,run:'',busy:false})
 let u=fresh(), cx=null
-const fieldNames={group:t('Gender group','身份组'),ageBand:t('Age','年龄'),region:t('Region','地区'),setting:t('Locality','居住地'),support:t('Support','可及支持'),experience:t('Pressure / coercion','施压与强制经历')}
+const fieldNames={family:t('Family acceptance','家庭接纳'),finances:t('Financial independence','经济独立程度'),education:t('Education','教育经历'),relationship:t('Relationship status','婚恋状况'),group:t('Gender group','身份组'),ageBand:t('Age','年龄'),region:t('Region','地区'),setting:t('Locality','居住地'),support:t('Support','可及支持'),experience:t('Pressure / coercion','施压与强制经历')}
 const names={feminine:t('Trans women','跨性别女性'),masculine:t('Trans men','跨性别男性'),nonbinary:t('Nonbinary / genderqueer','非二元或性别酷儿'),Northeast:t('Northeast','东北'),North:t('North','华北'),East:t('East','华东'),Central:t('Central','华中'),South:t('South','华南'),Southwest:t('Southwest','西南'),Northwest:t('Northwest','西北'),urban:t('City','城市'),town:t('Town','城镇'),rural:t('Rural','乡村'),low:t('Limited','较少'),mixed:t('Mixed','因场景而异'),high:t('Strong','较多'),institution:t('Coercive institution','强制机构'),conversion:t('Conversion attempts','强制扭转'),pressure:t('Pressure','施压'),none:t('Unspecified','未设定')}
 const methods={
  random:t('Simple random · no replacement','简单随机 · 不放回'),manual:t('Individual selection','手动指定'),census:t('All eligible profiles','所有符合条件的角色'),systematic:t('Systematic · random start','等距系统抽样 · 随机起点'),proportional:t('Stratified · proportional','分层 · 按比例'),equal:t('Stratified · balanced','分层 · 等额'),quota:t('Stratified · fixed quotas','分层 · 指定配额'),neyman:t('Neyman allocation','奈曼分配'),pps:t('Sequential weighted · no replacement','逐次加权 · 不放回'),replacement:t('Simple random · with replacement','简单随机 · 有放回'),weightedWR:t('Weighted · with replacement','加权 · 有放回'),cluster:t('Whole clusters','整群抽样'),twoStage:t('Two-stage clusters','两阶段整群'),variation:t('Purposive · maximum variation','目的抽样 · 最大差异'),bernoulli:t('Bernoulli','伯努利独立抽样'),snowball:t('Referral chains · fictional graph','滚雪球 · 指定虚构关系'),convenience:t('Convenience · ID order','便利抽样 · 编号顺序')}
@@ -81,6 +81,48 @@ function allowEdit(){
  if(u.results.length&&!confirm(t('Replace the current results? Download the ZIP first to keep them.','是否替换当前结果？如需保留，请先下载压缩包。')))return false
  clearResults();return true
 }
+const personal=['family','finances','education','relationship']
+const portraitMeta=r=>{
+ const area=zh?names[r.region]+names[r.setting]:({urban:'City',town:'Town',rural:'Village'})[r.setting]+' in '+({Northeast:'northeastern',North:'northern',East:'eastern',South:'southern',Central:'central',Southwest:'southwestern',Northwest:'northwestern'})[r.region]+' China'
+ return [zh?r.age+' 岁':'Age '+r.age,r.identity,area].map(e).join(' · ')
+}
+function portrait(list,at,origin){
+ if(!list[at]||el('plPortrait')?.open)return
+ const modal=document.createElement('dialog')
+ modal.id='plPortrait';modal.setAttribute('aria-labelledby','plLifeName')
+ modal.innerHTML=`<header><span id="plLifeIndex"></span><button id="plLifeClose" autofocus>${t('Close','关闭')} ${i('x')}</button></header>
+ <div id="plLifeText" tabindex="0"></div>
+ <footer><button id="plLifeBack">${i('arrow-left')}${t('Previous','上一位')}</button><span id="plLifePage"></span><button id="plLifeForward">${t('Next','下一位')}${i('arrow-right')}</button></footer>`
+ el('plShell').append(modal)
+ const main=el('plLifeText'),back=el('plLifeBack'),forward=el('plLifeForward')
+ function page(index){
+   if(index<0||index>=list.length)return
+   at=index
+   const r=list[at]
+   el('plLifeIndex').textContent=t('Fictional profile','虚构人物档案')+'　/　'+r.id
+   el('plLifePage').textContent=(at+1)+' / '+list.length
+   back.disabled=!at;forward.disabled=at+1===list.length
+   main.innerHTML=`<section class="pl-life-head"><div><h2 id="plLifeName" aria-live="polite">${e(r.label)}</h2><p>${portraitMeta(r)}</p></div><span>${e(r.title)}</span></section>
+    <dl>${personal.map(k=>`<div><dt>${e(fieldNames[k])}</dt><dd>${e(r[k])}</dd></div>`).join('')}</dl>
+    ${[[t('Background','成长经历'),r.background],[t('Daily life','生活与人际'),r.context],[t('Formative experiences','性格与经历'),r.voice],[t('Family and everyday choices','家庭与日常取舍'),r.familyStory+t(' ','')+r.choice]].map(([title,paragraph],index)=>`<section class="pl-life-part"><h3><span>0${index+1}</span>${title}</h3><p>${e(paragraph)}</p></section>`).join('')}
+    <p class="pl-life-end">${t('Support across settings','身边可得的支持')} · ${e(names[r.support])}　/　${t('Fictional names and life histories for survey pretesting.','姓名和经历均为问卷预试创作的虚构情境。')}</p>`
+   main.scrollTop=0
+   if(document.activeElement?.disabled)main.focus({preventScroll:true})
+ }
+ back.onclick=()=>page(at-1);forward.onclick=()=>page(at+1)
+ el('plLifeClose').onclick=()=>modal.close()
+ modal.onkeydown=ev=>{
+   if(ev.altKey||ev.ctrlKey||ev.metaKey||ev.shiftKey)return
+   if(ev.key==='ArrowLeft'||ev.key==='ArrowRight'){ev.preventDefault();page(at+(ev.key==='ArrowLeft'?-1:1))}
+ }
+ modal.onclick=ev=>{
+   if(ev.target!==modal)return
+   const rect=modal.getBoundingClientRect()
+   if(ev.clientX<rect.left||ev.clientX>rect.right||ev.clientY<rect.top||ev.clientY>rect.bottom)modal.close()
+ }
+ modal.onclose=()=>{modal.remove();if(origin?.isConnected)origin.focus({preventScroll:true})}
+ page(at);modal.showModal()
+}
 function profiles(){
  const c=u.config,m=c.method,k=c.field,rows=eligible(),groups=levels(k,rows)
  const paramKey=m==='snowball'?m:[m,k].join(':')
@@ -106,9 +148,9 @@ function profiles(){
  <div class="between"><div class="row"><button class="primary" id="plDraw">${i('shuffle')}${t('Apply selection','应用抽样')}</button><button id="plRandom">${t('New seed','更换种子')}</button><button id="plAll">${t('All 200','全部 200 人')}</button></div>
  <button id="plNext" ${nReady()?'':'disabled'}>${t('Questionnaire','下一步 · 问卷')} ${i('arrow-right')}</button></div>
  <div id="plRealized" role="status"></div>
- <details><summary>${t('How these profiles were built','角色分布与依据')}</summary><p>${t('The 2021 online survey in China informs three self-description groups (89 / 46 / 65). Adult age and conversion exposure are separate margins (148 aged 18–24, 6 with conversion attempts). Geography, voice, support and specific circumstances are fictional. These are design choices, not national estimates.','依据中国 2021 年网络调查中三个身份组的相对比例设计，跨性别女性 89、跨性别男性 46、非二元或性别酷儿 65。另按成人分组设定 18–24 岁 148 人，经历扭转 6 人。地区、性格、支持及具体情境均为虚构，不代表全国人口比例。')}</p><a target="_blank" rel="noopener noreferrer" href="https://www.nature.com/articles/s44220-023-00041-z">Nature Mental Health · 2023</a></details>
+ <details><summary>${t('How these profiles were built','角色分布与依据')}</summary><p>${t('The 2021 online survey in China informs three self-description groups (89 / 46 / 65). Adult age and conversion exposure are separate margins (148 aged 18–24, 6 with conversion attempts). Names, biographies, family acceptance, finances, education and relationships are fictional. Family acceptance concerns gender identity. Support across settings can come from friends or colleagues. These are design choices, not national estimates.','依据中国 2021 年网络调查中三个身份组的相对比例设计，跨性别女性 89、跨性别男性 46、非二元或性别酷儿 65。另按成人分组设定 18–24 岁 148 人，经历扭转 6 人。姓名、经历及四项个人资料均为虚构，不代表全国人口比例。家庭接纳指家人对本人性别认同的态度，可及支持还包括朋友和同事等。')}</p><a target="_blank" rel="noopener noreferrer" href="https://www.nature.com/articles/s44220-023-00041-z">Nature Mental Health · 2023</a></details>
  </section>
- <section class="stack"><div class="between"><h2>${t('Profile library','角色库')}</h2><input id="plSearch" type="search" aria-label="${t('Find a profile','查找角色')}" placeholder="${t('ID, circumstance or voice','搜索编号、处境或性格')}" value="${e(u.query)}"></div>
+ <section class="stack"><div class="between"><h2>${t('Profile library','角色库')}</h2><input id="plSearch" type="search" aria-label="${t('Find a profile','查找角色')}" placeholder="${t('Name, ID or life experience','搜索姓名、编号或生活经历')}" value="${e(u.query)}"></div>
  <div class="between"><label class="pl-check"><input type="checkbox" id="plOnly" ${u.only?'checked':''}>${t('Selected only','只看已选')}</label><span id="plMarked"></span></div><div id="plCards" class="pl-cards"></div><div id="plPager" class="row"></div></section>`
  function invalidate(refresh=false){
    u.ticket=(u.ticket||0)+1;u.selection=null;u.only=false;u.page=0;u.plan=null;if(el('plOnly'))el('plOnly').checked=false
@@ -155,10 +197,21 @@ function profiles(){
  }
  function cards(){
    const picked=u.selection?.ids||c.ids
-   const visible=rows.filter(r=>(!u.only||picked.includes(r.id))&&(!u.query||Object.values(r).join(' ').toLowerCase().includes(u.query.toLowerCase())))
+   const visible=rows.filter(r=>(!u.only||picked.includes(r.id))&&(!u.query||[...Object.values(r),names[r.region],names[r.setting],names[r.support]].join(' ').toLowerCase().includes(u.query.trim().toLowerCase())))
    const pages=Math.max(1,Math.ceil(visible.length/12));u.page=Math.min(pages-1,u.page)
    el('plMarked').textContent=(m==='snowball'?c.ids.length+t(' seeds · ',' 个种子 · '):'')+picked.length+t(' selected · ',' 已选 · ')+visible.length+t(' matches',' 条匹配')
-   el('plCards').innerHTML=visible.slice(u.page*12,u.page*12+12).map(r=>`<label class="pl-person"><span class="between"><strong>${e(r.label)}</strong><span>${m==='snowball'?(c.ids.includes(r.id)?t('Seed · ','种子 · '):u.selection?.ids.includes(r.id)?t('Referred · ','转介 · '):''):''}${r.id} <input type="checkbox" data-id="${r.id}" ${c.ids.includes(r.id)?'checked':''}></span></span><small>${r.age} · ${e(r.identity)} · ${e(names[r.region])}</small><p>${e(r.context)}</p><span class="pl-voice">${e(r.voice)}</span></label>`).join('')
+   const start=u.page*12
+   el('plCards').innerHTML=visible.slice(start,start+12).map((r,j)=>`<article class="pl-person">
+   <div class="pl-byline"><span>${r.id}　·　${e(r.title)}</span><label class="pl-pick"><input type="checkbox" aria-label="${t('Select ','勾选 ')}${e(r.label)}" data-id="${r.id}" ${c.ids.includes(r.id)?'checked':''}><span>${m==='snowball'?(c.ids.includes(r.id)?t('Seed','种子'):u.selection?.ids.includes(r.id)?t('Referred','转介'):t('Seed','种子')):t('Select','选择')}</span></label></div>
+   <button class="pl-read" data-read="${start+j}" aria-haspopup="dialog" aria-label="${t('Read profile · ','阅读人物档案 · ')}${e(r.label)}">
+    <strong>${e(r.label)}</strong><small>${portraitMeta(r)}</small>
+    <span class="pl-brief">${e(r.background)}</span>
+    <span class="pl-tags"><span>${e(r.education)}</span><span>${e(r.relationship)}</span></span>
+    <span class="pl-life-link">${t('Read full profile','阅读完整小传')}${i('arrow-up-right')}</span>
+   </button></article>`).join('')
+   for(const button of el('plCards').querySelectorAll('[data-read]')){
+     button.onclick=()=>portrait(visible,Number(button.dataset.read),button)
+   }
    el('plCards').querySelectorAll('[data-id]').forEach(x=>x.onchange=()=>{
      c.ids=x.checked?[...c.ids,x.dataset.id]:c.ids.filter(id=>id!==x.dataset.id)
      u.ticket=(u.ticket||0)+1;u.selection=null;u.plan=null
@@ -237,7 +290,7 @@ function review(){
  <strong>${cx?e(cx.model)+' · '+e(cx.endpoint||P.vendors[cx.provider][2]):t('No connection selected','尚未接入模型')}</strong>
  ${ready?`<div class="pl-fields">${sel('plBudget',t('Context budget · conservative','上下文预算 · 保守估计'),{4096:'4K',8192:'8K',16384:'16K',32768:'32K'},u.budget)}${sel('plParallel',t('Concurrent profiles','并行角色上限'),{1:'1',2:'2',4:'4',8:'8',16:'16',24:'24',50:'50',100:'100',200:'200'},u.parallel)}</div>
  <p class="small">${t('Start with 4. Large batches can use substantial quota and memory. Use 50–200 only within the provider’s concurrency and spending limits.','建议从 4 开始。高并发会集中消耗配额与内存。使用 50–200 并发前请核实服务商限额与费用。')}</p>
- <p class="muted">${t('Each block repeats the fictional profile and directions, plus a bounded window of its own recent answers. Earlier items named by ID are recalled. Check conditional answers in the results. Invalid or truncated blocks may split and incur up to 8 extra requests per profile.','每段重新附上角色、共用说明和该角色近期作答的有限摘要。按题号引用的前题会再次提示，请在结果中核对跳题。遇到截断或格式异常会拆分，每人最多增加 8 次调用。')}</p>
+ <p class="muted">${t('Every block carries the profile’s family circumstances, finances, education, relationship status and an example of a personal decision. A 4K budget or a long routing reference can call for a shorter biography. Recent answers and instructions stay separate. Earlier items named by ID are recalled. Check conditional answers in the results. Invalid or truncated blocks may split and incur up to 8 extra requests per profile.','每段都带上家庭、经济、教育、婚恋资料及个人取舍实例，并附上共用说明和近期作答。4K 或前题引用过长时会精简小传。按题号引用的前题会再次提示，请在结果中核对跳题。遇到截断或格式异常会拆分，每人最多增加 8 次调用。')}</p>
  <p class="small muted">${t('Up to 4 million answer characters per export. Use smaller batches for long free-text forms.','每次导出最多 400 万个作答字符，长篇开放问卷请分批测试。')}</p><div id="plPlan"></div>
  <div class="pl-auto"><strong>${i('shield-check')} ${t('Automatic checks and recovery','自动校验与补跑')}</strong><p>${t('The service checks IDs, item coverage, explicit routing and choice counts. Up to two lower-concurrency retries target unresolved items. Retries may incur fees. Skips, refusals and natural agreement are preserved.','核对角色编号、题目完整性、明确的跳题和选择数量。最多两轮降并发补跑，只处理未通过的部分，可能产生额外费用。保留自主跳答、拒答和自然一致的回答。')}</p></div>
  <label class="pl-check"><input type="checkbox" id="plConsent">${t('I authorize this batch of fictional profiles, blank questions and simulated context to go to the displayed provider. I have checked for sensitive data and understand that charges may apply.','我已检查敏感信息，同意将本批虚构档案、空白题目和模拟上下文发往所示服务商，知悉可能产生费用。')}</label>
@@ -421,9 +474,14 @@ async function results(){
  ${absent.length?`<div class="callout">${t('Partial results. Unresolved profiles','部分结果，未完成编号')} · ${absent.map(e).join(', ')} <button id="plResume">${t('Review and reconnect','查看原因并重新接入')}</button></div>`:''}
  <p>${t('One same-format file per completed profile, a summary workbook and a JSON record. Individual forms follow a standard labelled layout. Download before closing this tab.','每个完成角色一份同格式的标准化标记答卷，另含汇总工作簿与 JSON 记录。关闭标签页前请下载。')}</p>
  <details><summary>${t('Inspect a synthetic form','查看单份模拟答卷')}</summary>
- ${sel('plPerson',t('Profile','角色'),Object.fromEntries(results.map(r=>[r.id,r.id+' · '+r.label])),results[0].id)}<div id="plAnswers"></div></details></div>
+ ${sel('plPerson',t('Profile','角色'),Object.fromEntries(results.map(r=>[r.id,r.id+' · '+r.label])),results[0].id)}<button id="plReadResult" aria-haspopup="dialog">${t('Read full profile','阅读完整小传')}</button><div id="plAnswers"></div></details></div>
  <div id="plStats" class="stack">${t('Analysing…','正在分析…')}</div>`
  if(el('plResume'))el('plResume').onclick=()=>move(2)
+ el('plReadResult').onclick=()=>{
+   const persons=new Map(u.rows.map(p=>[p.id,p]))
+   const list=results.map(r=>persons.get(r.id))
+   portrait(list,list.findIndex(p=>p.id===el('plPerson').value),el('plReadResult'))
+ }
  el('plPerson').onchange=()=>{
    const r=results.find(x=>x.id===el('plPerson').value)
    el('plAnswers').innerHTML=u.snapshot.questions.map(q=>`<p><b>${q.id} · ${e(q.text)}</b><br>${e([r.answers[q.id]].flat().join(' · ')||'—')}</p>`).join('')

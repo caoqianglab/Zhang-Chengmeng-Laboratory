@@ -24,7 +24,7 @@ function help(){
  ['模型与研究发现','仅使用已获授权且无法识别个人的信息。模型助手支持本地服务和远程服务。请主动选择项目记忆和历史对话，使用“添加 API 密钥”配置服务商或自定义接口。授权发送前先核对内容，保存经核查的研究发现，注明出处并提供通俗解读。'],
  ['报告与隐私','报告仅包含预览中所列章节。发布前请检查小样本单元格、引文以及可能暴露身份的特征组合。项目文件可加密保存。导出的 CSV、Word 和文本文件未加密，请保存在可信设备上。'],
  ].map(([h,x])=>`<details><summary>${h}</summary>${x}</details>`).join('')}
- <p class="muted small">张橙萌的实验室 1.8.3 · 供科研使用。临床决策需结合个体情况与专业判断。</p></div>`)
+ <p class="muted small">张橙萌的实验室 1.8.4 · 供科研使用。临床决策需结合个体情况与专业判断。</p></div>`)
 }
 el('help').onclick=help
 P.register('home',(root,s)=>{
@@ -218,7 +218,7 @@ P.register('reports',(root,s)=>{
  }
  el('txt').onclick=()=>download(kind+'.txt',[s.title,...selected.map(r=>[r.heading,r.text,...(r.rows||[]).map(a=>a.join('\t'))].filter(Boolean).join('\n'))].join('\n\n'))
  el('audit').onclick=()=>download('项目活动.csv','\uFEFF'+P.csv([['时间（UTC）','操作'],...s.log.map(x=>[x.when,x.event])]),'text/csv')
- el('manifest').onclick=()=>download('分析元数据.json',JSON.stringify({version:'1.8.3',project:s.id,analyses:Object.values(s.quant).filter(x=>x&&x.digest).map(({digest,spec,sheet,delimiter,run,methods})=>({digest,spec,sheet,delimiter,run,methods})),toolkit:s.notes.filter(n=>n.analysis&&n.rows).map(n=>({finding:n.id,reviewed:ready(s,n),sources:n.refs,method:n.analysis.method,run:n.analysis.run,inputSHA256:n.analysis.inputSHA256}))},null,2),'application/json')
+ el('manifest').onclick=()=>download('分析元数据.json',JSON.stringify({version:'1.8.4',project:s.id,analyses:Object.values(s.quant).filter(x=>x&&x.digest).map(({digest,spec,sheet,delimiter,run,methods})=>({digest,spec,sheet,delimiter,run,methods})),toolkit:s.notes.filter(n=>n.analysis&&n.rows).map(n=>({finding:n.id,reviewed:ready(s,n),sources:n.refs,method:n.analysis.method,run:n.analysis.run,inputSHA256:n.analysis.inputSHA256}))},null,2),'application/json')
  }
  render()
 })

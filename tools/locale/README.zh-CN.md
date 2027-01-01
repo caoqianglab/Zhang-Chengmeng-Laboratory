@@ -1,15 +1,15 @@
-# 张橙萌的实验室 · Linux 简体中文版 1.8.3
+# 张橙萌的实验室 · Linux 简体中文版 1.8.4
 
 Linux 版与 Windows 版共用本地研究服务、统计计算程序和浏览器界面。解释器与计算库随软件一同提供。使用时需有图形桌面、近期版本的浏览器及系统证书库。核心工作区支持离线使用，文献检索和远程模型请求需要网络连接。
 
 ## 启动工作台
 
-在使用 glibc 的 Linux 桌面系统中，打开终端并运行 `uname -m` 查看处理器架构。Intel 或 AMD 的 64 位电脑请选择 `ZCL-1.8.3-Linux-x86_64-zh-CN.tar.gz`，64 位 ARM 电脑请选择 `ZCL-1.8.3-Linux-aarch64-zh-CN.tar.gz`。将压缩包和同名的 `.sha256` 校验文件下载到同一目录。进入该目录，按顺序执行以下命令。第一条命令显示校验通过后再解压。
+在使用 glibc 的 Linux 桌面系统中，打开终端并运行 `uname -m` 查看处理器架构。Intel 或 AMD 的 64 位电脑请选择 `ZCL-1.8.4-Linux-x86_64-zh-CN.tar.gz`，64 位 ARM 电脑请选择 `ZCL-1.8.4-Linux-aarch64-zh-CN.tar.gz`。将压缩包和同名的 `.sha256` 校验文件下载到同一目录。进入该目录，按顺序执行以下命令。第一条命令显示校验通过后再解压。
 
 ```sh
-sha256sum -c "ZCL-1.8.3-Linux-$(uname -m)-zh-CN.tar.gz.sha256"
-tar -xzf "ZCL-1.8.3-Linux-$(uname -m)-zh-CN.tar.gz"
-cd "ZCL-1.8.3-Linux-$(uname -m)-zh-CN"
+sha256sum -c "ZCL-1.8.4-Linux-$(uname -m)-zh-CN.tar.gz.sha256"
+tar -xzf "ZCL-1.8.4-Linux-$(uname -m)-zh-CN.tar.gz"
+cd "ZCL-1.8.4-Linux-$(uname -m)-zh-CN"
 ./ZCL
 ```
 
@@ -47,11 +47,11 @@ python -m pip install --only-binary=:all: -r requirements.txt
 PYTHONPATH=app python -B -m unittest discover -s tests
 python -B tests/linux/smoke.py
 python platforms/linux/build.py
-python -B tools/locale/package.py "dist/ZCL-1.8.3-Linux-$(uname -m).tar.gz"
+python -B tools/locale/package.py "dist/ZCL-1.8.4-Linux-$(uname -m).tar.gz"
 ```
 
 构建程序会核对依赖版本，将发行包解压至包含空格和 Unicode 字符的路径并进行验证。检查范围包括共用的网页资源、会话隔离、书目与 PDF 导入、电子表格估计、研究规划、配对应答、需求估计、Word 导出、桌面菜单注册、关闭与重启。验证通过后，压缩包及其校验文件将写入 `dist`。最后一条命令根据英文发行包生成中文发行包。如需对原始发行包重新运行分发测试，请执行以下命令。
 
 ```sh
-python -B tests/linux/smoke.py --archive "dist/ZCL-1.8.3-Linux-$(uname -m).tar.gz"
+python -B tests/linux/smoke.py --archive "dist/ZCL-1.8.4-Linux-$(uname -m).tar.gz"
 ```

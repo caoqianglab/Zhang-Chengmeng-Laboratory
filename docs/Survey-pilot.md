@@ -30,6 +30,8 @@ The example has one ordinal item. Review its category use and skip patterns. It 
 
 ## 1. Profiles and sampling
 
+Open a profile by selecting its name. Read the full biography without changing the draw. The previous and next controls follow the filtered list. Select profiles using their checkboxes. Family acceptance, financial independence, education and relationship status are available as filters and grouping fields. Maximum variation keeps the original six dimensions for continuity.
+
 A profile identifier such as P006 always refers to a fictional scenario in the current profile revision. Review the [profile notes](Pilot-profiles.md) when choosing the range of circumstances to cover. Filters narrow the eligible frame. Multiple values within a field are alternatives, and different fields must all match. The fields are identity group, age band (18–24, 25–34, 35+), region, setting, support and recorded experience. An experience left unspecified in a sketch does not rule it out.
 
 For a first pass, try a small manual set or a maximum-variation draw. For a comparison of wording, save the selected IDs and hold the sampling frame, instructions, model and scoring rules constant. The sampling seed is an integer from 0 to 4,294,967,295. It controls selection within the local frame. Repeating a model request may produce different wording or choices.
@@ -160,6 +162,8 @@ Word 可直接使用可编辑表格，也可以按题号分段，在题干之后
 本例有一道等级题，适合查看选项分布和跳题情况。多题量表分析需要同一构念下有多道测量题。导入真实量表时，请为同一维度的各题填写一致的构念名，并逐一核对反向计分。
 
 ## 一、角色与抽样
+
+点击姓名展开完整小传。浏览时可用上一位和下一位切换筛选范围内的人物。只有勾选复选框才会手动改变名单。可按家庭接纳、经济独立程度、教育经历和婚恋状况筛选或分组。最大差异抽样沿用原有六个维度。
 
 P006 这样的编号在当前角色库版本中指向固定的虚构情境。可先阅读[角色设计说明](Pilot-profiles.md)，再决定希望覆盖的生活处境。筛选时，同一字段内满足任一选项即可，不同字段则需要同时满足。可用字段包括性别认同分组、年龄组（18–24 岁、25–34 岁、35 岁及以上）、区域、城乡环境、支持情况和已写入角色描述的经历。某段经历未被提及，不等于它一定没有发生过。
 
