@@ -1,4 +1,4 @@
-name: Linux 1.8.5 public download and interface checks
+name: Linux 1.8.6 public download and interface checks
 
 on:
   workflow_dispatch:
@@ -17,12 +17,12 @@ jobs:
         include:
           - runner: ubuntu-24.04
             arch: x86_64
-            digest: 'b082be8066ad6962997640f0cf399f5ad0fb6d05903fc9c4dd675ff186fdb560'
-            chinese: 'a56bcca6de044195ff4186a07d3c68a6e0f59bdde3b51a2a922b160d0540e491'
+            digest: '677aa4e1dfcc5f0419c3decbd1eb580635a0bcba6af048896d773986f3e9a83c'
+            chinese: '51e5e256520f78c58365545c7fbc1b05f59617198a442822f98df31f053b1087'
           - runner: ubuntu-24.04-arm
             arch: aarch64
-            digest: '541fd0c012d75058256e2d462430c2a5fbe690ab689efff85e07098ef5601a38'
-            chinese: '81a1dd6cf250da34eb242f429230de79e45c9bd94a0cc6af4887cd34f99ec3e5'
+            digest: '206b54c1a5a4e27d1919b657467b3f08d91a04b529f2f64532b68cba1c7a55cc'
+            chinese: 'fbb0ee49de386bf4f281c5d8391b01b1365e6b89f9d1dc6414b17aba6a435154'
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 20
     env:
@@ -33,7 +33,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 18ba5112b4f60c47491e0144739fc8af079e3934
+          ref: 05651d0f7da55053b84184f844375ed94c447bc6
           persist-credentials: false
       - name: Retrieve and verify the public distribution
         run: |
@@ -41,8 +41,8 @@ jobs:
           test "$(uname -m)" = "${{ matrix.arch }}"
           mkdir dist
           cd dist
-          url="https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.8.5"
-          folder="ZCL-1.8.5-Linux-$(uname -m)"
+          url="https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.8.6"
+          folder="ZCL-1.8.6-Linux-$(uname -m)"
           for file in "$folder.tar.gz" "$folder.tar.gz.sha256"
           do
             curl -fsSL --retry 3 --retry-all-errors "$url/$file" -o "$file"
@@ -82,7 +82,7 @@ jobs:
           from pathlib import Path
           sys.path.insert(0, "tests/linux")
           from smoke import serve
-          root = Path("dist/ZCL-1.8.5-Linux-${{ matrix.arch }}").resolve()
+          root = Path("dist/ZCL-1.8.6-Linux-${{ matrix.arch }}").resolve()
           with serve([str(root / "ZCL")], Path.cwd(), os.environ.copy()) as (url, *_):
               for suite in ("visual", "service-map"):
                   subprocess.run(["node", "tests/" + suite + ".cjs", url + "/"], check=True, timeout=150)
