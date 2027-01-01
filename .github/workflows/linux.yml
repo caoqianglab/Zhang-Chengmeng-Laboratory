@@ -3,7 +3,7 @@ name: Linux release checks
 on:
   workflow_dispatch:
   push:
-    branches: [platform-verification, zcl-pilot-180]
+    branches: [platform-verification, zcl-pilot-181]
     paths:
       - ".github/workflows/linux.yml"
       - "platforms/linux/**"

@@ -271,7 +271,9 @@ def _sheet_rows(archive, notes, zh):
 
 _STEM = re.compile(r'^\s*(?:第\s*\d{1,3}\s*题[\s:：.、）)]*|(?:Q|Item)\s*\d{1,3}(?!\d)[\s:：.、）)]*|'
                    r'\d{1,3}[、:：)）]|\d{1,3}[.．](?!\d)|[(（]\d{1,3}[)）])\s*', re.I)
-_LETTER = re.compile(r'(?<![a-zA-Z0-9])(?:[(（][A-Za-z][)）]|[A-Za-z][、.．)）:：])\s*')
+# Dotted abbreviations ("e.g.", "U.S.", "M.D.") are not choice markers.
+_LETTER = re.compile(r'(?<![a-zA-Z0-9])(?<![A-Za-z]\.)(?:[(（][A-Za-z][)）]|'
+                     r'[A-Za-z](?:[、．)）:：]|\.(?![A-Za-z]\.)))\s*')
 _NUM_LABEL = re.compile(r'(?<!\w)(\d{1,2})[.．、)）:：](?!\d)\s*')
 _PAIR = re.compile(r'(?:是\s*[/、]\s*否|yes\s*/\s*no)(?:\s*[/、]\s*[^/、]+)*$', re.I)
 _BOX = re.compile(r'(?:[□☐○◯●◉▫①-⑳]|[\[（(]\s*[\]）)])\s*')
@@ -305,7 +307,8 @@ def _header(s):
     for name, labels in _COLUMNS.items():
         if stripped in labels:
             return name
-    if re.fullmatch(r'(?:option|choice|选项|备选项|选项内容)?[a-z]|(?:option|choice|选项|备选项)\d{1,2}', stripped):
+    if stripped in ('option', 'choice', '选项文字', '选项标签') or re.fullmatch(
+            r'(?:option|choice|选项|备选项|选项内容)?[a-z]|(?:option|choice|选项|备选项)\d{1,2}', stripped):
         return 'choice'
     return ''
 
@@ -327,8 +330,9 @@ def _range(text):
     bounds = re.search(r'(?<![\d.])(\d{1,2})\s*(?:[-–—~～至到]|\bto\b)\s*(\d{1,2})(?!\d)', text, re.I)
     if bounds:
         lo, hi = int(bounds[1]), int(bounds[2])
-        if 1 <= hi-lo < 50:
-            return [str(i) for i in range(lo, hi+1)]
+        if 1 <= abs(hi-lo) < 50:
+            step = 1 if hi > lo else -1
+            return [str(i) for i in range(lo, hi+step, step)]
     return []
 
 
@@ -346,7 +350,11 @@ def _split_options(raw):
                             for left, right in zip(labels, labels[1:]+[None]))
     if _BOX.search(raw):
         pieces = _BOX.split(raw)
-    elif len(_LETTER.findall(raw)) > 1:
+    elif '|' in raw or '｜' in raw:
+        # An explicit field separator takes precedence over punctuation inside
+        # a choice, e.g. "Housemate; friend | Other, please specify".
+        pieces = re.split(r'[|｜]', raw)
+    elif _LETTER.match(raw) or len(_LETTER.findall(raw)) > 1:
         pieces = _LETTER.split(raw)
     elif re.fullmatch(r'\s*\d{1,2}\s*(?:[-–—~～至到]|\bto\b)\s*\d{1,2}\s*', raw, re.I) and _range(raw):
         return _range(raw)
@@ -355,20 +363,31 @@ def _split_options(raw):
     else:
         pieces = re.split(r'(?:[\n\r;；|｜、]+|\s+/\s+)', raw)
         if len(pieces) == 1:
-            pieces = re.split(r'[,，/]', raw)
+            pieces = re.split(r'[,，]', raw)
+        if len(pieces) == 1:
+            # Keep the common N/A category intact when using slash separators.
+            pieces = re.split(r'(?<!\bN)/|/(?!A\b)', raw, flags=re.I)
     return _trim_pieces(pieces)
 
 
 def _trim_pieces(pieces):
-    cleaned = [re.sub(r'^[a-zA-Z][.．、:：）)]\s*', '', s.strip()).strip(' \t\n\r|｜；;、') for s in pieces]
-    return [s for s in cleaned if s]
+    cleaned = []
+    for value in pieces:
+        s = value.strip(' \t\n\r|｜；;、')
+        marker = _LETTER.match(s)
+        if marker:
+            s = s[marker.end():].strip()
+        if s:
+            cleaned.append(s)
+    return cleaned
 
 
 def _numeric(options):
     if not (2 <= len(options) <= 50 and all(re.fullmatch(r'\d{1,3}', s) for s in options)):
         return False
     vals = [int(s) for s in options]
-    return all(b == a+1 for a, b in zip(vals, vals[1:]))
+    step = vals[1]-vals[0]
+    return abs(step) == 1 and all(b == a+step for a, b in zip(vals, vals[1:]))
 
 
 def _type_and_options(text, options, hint):
@@ -394,6 +413,7 @@ def _interpret(rows, notes, zh):
     pending = None
     current = None
     header = None
+    pending_id = ''
     cells = 0
     total_text = 0
 
@@ -419,10 +439,11 @@ def _interpret(rows, notes, zh):
         questions.append(dict(id='Q'+str(len(questions)+1), text=text, type=kind, options=options))
 
     def flush():
-        nonlocal pending
+        nonlocal pending, pending_id
         if pending is not None:
             push(*pending)
             pending = None
+        pending_id = ''
 
     def line(raw):
         nonlocal pending
@@ -501,16 +522,14 @@ def _interpret(rows, notes, zh):
                                 if _plain(row[j]).lower().replace(' ', '') == s), len(order)))
                 for j in candidates:
                     if j != preferred:
-                        keys[j] = 'exclude'
+                        keys[j] = 'number' if 'number' not in keys else 'exclude'
                 notes.add('review')
             header = (keys, row[:])
             continue
         if header:
             keys, labels = header
             idx = keys.index('prompt')
-            if len(row) <= idx or not row[idx]:
-                notes.add('review')
-                continue
+            code = row[keys.index('number')].strip() if 'number' in keys and keys.index('number') < len(row) else ''
             hint = row[keys.index('kind')] if 'kind' in keys and keys.index('kind') < len(row) else ''
             opts = []
             for k, val in zip(keys, row):
@@ -518,23 +537,36 @@ def _interpret(rows, notes, zh):
                     opts.extend(_split_options(val))
                 elif k == 'choice' and val:
                     opts.append(val)
+            raw = row[idx].strip().splitlines() if len(row) > idx else []
+            same_code = not code or (pending_id and pending_id == code)
+            matching = pending and same_code and (not hint or pending[2] == hint)
+            if not raw:
+                # A vertically merged question cell may continue into several
+                # option rows. Never append a new item code to its predecessor.
+                if opts and matching:
+                    pending[1].extend(opts)
+                notes.add('review')
+                continue
             if not opts and 'options' not in keys and 'choice' not in keys:
                 matrix = [s for k, s in zip(keys, labels) if not k and s]
                 if len(matrix) >= 2:
                     opts = matrix
                     notes.add('matrix')
-            raw = row[idx].strip().splitlines()
-            if not raw:
-                notes.add('review')
-                continue
-            if len(raw) > 1:
+            if (len(raw) > 1 and not opts and _kind(hint) != 'text'
+                    and all(_BOX.match(s.strip()) or _LETTER.match(s.strip()) or
+                            _PAIR.fullmatch(s.strip()) for s in raw[1:])):
                 for s in raw[1:]:
-                    opts.extend(_split_options(s))
-            if pending and pending[0] == raw[0] and pending[2] == hint and opts:
+                    opts.extend(_split_options(s.strip()))
+                raw = raw[:1]
+            stem = _plain(' '.join(raw))
+            if (matching and pending[0] == stem and len(opts) == 1 and opts[0] not in pending[1]
+                    and ('choice' in keys or 'options' in keys)):
                 pending[1].extend(opts)
+                notes.add('review')
             else:
                 flush()
-                pending = [raw[0], opts, hint]
+                pending = [stem, opts, hint]
+                pending_id = code
             continue
         values = [cell for cell in row if cell.strip()]
         if len(values) > 1 and all(re.match(r'^\s*Q\s*\d{1,3}(?:[\s:：.、）)]|\D)', v, re.I)
@@ -628,6 +660,7 @@ def _validated_export(data):
              and 1 <= len(items) <= MAX_QUESTIONS and isinstance(responses, list)
              and 1 <= len(responses) <= MAX_RESPONSES, zh, *msg)
     forms, qs = [], []
+    answer_index = {}
     codes, profiles = set(), set()
     total, answers_total = 0, 0
     for item in items:
@@ -646,32 +679,54 @@ def _validated_export(data):
         _require(total <= MAX_TEXT, zh, *msg)
         qs.append(dict(id=code, text=stem, options=opts, type=kind,
                        construct=_text(item.get('construct', ''), zh, 128),
-                       reverse=item.get('reverse') is True))
+                       reverse=item.get('reverse') is True, rotate=item.get('rotate') is True))
+    positions = {q['id']: {label: i for i, label in enumerate(q['options'], 1)} for q in qs}
     for response in responses:
         _require(isinstance(response, dict), zh, *msg)
         profile = _text(response.get('id'), zh, 4)
         answers = response.get('answers')
         _require(re.fullmatch(r'P[0-9]{3}', profile) and 1 <= int(profile[1:]) <= MAX_RESPONSES
-                 and profile not in profiles and isinstance(answers, dict) and answers.keys() <= codes,
+                 and profile not in profiles and isinstance(answers, dict) and answers.keys() == codes,
                  zh, *msg)
         profiles.add(profile)
         values = []
+        check = answer_index[profile] = {'blankItems': [], 'positions': {}, 'answerSHA256': {}}
         for q in qs:
-            value = answers.get(q['id'])
+            qid = q['id']
+            value = answers[qid]
+            lookup = positions[qid]
             if isinstance(value, list):
                 _require(q['type'] == 'multi' and len(value) <= 50, zh, *msg)
-                text = ('；' if zh else '; ').join(_text(v, zh, 240) for v in value)
-            elif type(value) in (int, float):
-                _require(abs(value) <= 1e100, zh, *msg)
-                text = str(value)
+                parts = [_text(v, zh, 240) for v in value]
             else:
+                if type(value) in (int, float):
+                    _require(abs(value) <= 1e100, zh, *msg)
+                    value = str(value)
                 text = '' if value is None else _text(value, zh, 12100 if q['type'] == 'multi' else 2000)
-            answers_total += len(text)
+                parts = [text] if text else []
+                if q['type'] == 'multi' and text and text not in lookup:
+                    parts = [s.strip() for s in re.split('[;；]', text)]
+            if not parts:
+                check['blankItems'].append(qid)
+                normalized = None
+                text = ''
+            elif q['type'] == 'text':
+                normalized = text
+            else:
+                _require(len(set(parts)) == len(parts) and all(s in lookup for s in parts), zh, *msg)
+                check['positions'][qid] = [lookup[s] for s in parts]
+                # Retain the returned order and boundaries, even when a label
+                # contains the same punctuation as the human-readable separator.
+                normalized = parts if q['type'] == 'multi' else parts[0]
+                text = ('；' if zh else '; ').join(parts)
+            canonical = json.dumps([profile, qid, normalized], ensure_ascii=False, separators=(',', ':'))
+            check['answerSHA256'][qid] = hashlib.sha256(canonical.encode('utf-8')).hexdigest()
+            answers_total += sum(map(len, parts)) + max(0, len(parts)-1)
             _require(answers_total <= MAX_ANSWERS, zh, 'Export up to four million answer characters at a time.',
                      '一次导出最多 400 万个作答字符。')
             values.append(text)
         forms.append((profile, _text(response.get('label', ''), zh, 256), values))
-    return zh, data['format'], qs, forms
+    return zh, data['format'], qs, forms, answer_index
 
 
 def _notice(zh):
@@ -813,6 +868,11 @@ class _Book:
             _text(value, self.zh, 32767)
         if type(value) in (float, int):
             _require(abs(value) <= 1e300, self.zh, 'Invalid numeric value.', '数值无效。')
+            # Excel cannot safely represent more than 15 significant decimal
+            # digits. Preserve the source representation rather than rounding.
+            if ((type(value) is int and abs(value) >= 10**15) or
+                    (type(value) is float and (float(format(value, '.15g')) != value or 0 < abs(value) < 2.23e-308))):
+                value = str(value)
         cell = ws.cell(row, col, value)
         if isinstance(value, str):
             cell.data_type = 's'
@@ -938,7 +998,7 @@ def _audit_rows(audit, zh):
     return list(walk([], audit, 0))
 
 
-def _summary_book(summary, qs, forms, zh):
+def _summary_book(summary, qs, forms, answer_index, zh):
     t = lambda en, cn: _message(zh, en, cn)
     tag = _tag(zh)
     wb = _Book(zh)
@@ -966,12 +1026,21 @@ def _summary_book(summary, qs, forms, zh):
     wb.table(t('Choices', '选项'), t('Ordered choices', '选项顺序'), _notice(zh),
              t(['Item', 'Position', 'Choice'], ['题号', '顺序', '选项']),
              [[q['id'], k, opt] for q in qs for k, opt in enumerate(q['options'], 1)], [18, 19, 84])
+    def answer_rows():
+        for profile, _, values in forms:
+            positions = answer_index[profile]['positions']
+            for q, ans in zip(qs, values):
+                ref = ', '.join(map(str, positions.get(q['id'], [])))
+                detail = ref or (t('Text', '文本') if ans else t('Blank', '空白'))
+                yield [tag, profile, q['id'], ans, detail]
+
     wb.table(t('Answers', '模拟作答'), t('Simulated responses', '模拟应答明细'),
-             t('A blank cell means the item was unanswered. Explicit opt-out choices are shown verbatim.',
-               '空白单元格表示该题未回答，明确选择不作答的选项照原文列出。'),
-             t(['Source', 'Profile', 'Item', 'Simulated answer'], ['来源', '角色', '题号', '模拟作答']),
-             ([tag, profile, q['id'], ans] for profile, _, values in forms for q, ans in zip(qs, values)),
-             [22, 15, 13, 89])
+             t('A blank carries no inferred reason. Positions refer to the original questionnaire before rotation or scoring '
+               'and preserve selection order. Explicit opt-outs are recorded choices.',
+               '空白项不推断原因。位置按轮换与计分前的原始选项顺序从 1 开始编号，按实际返回顺序列出。明确选中的拒答选项单独保留。'),
+             t(['Source', 'Profile', 'Item', 'Simulated answer', 'Positions / status'],
+               ['来源', '角色', '题号', '模拟作答', '选项位置或状态']),
+             answer_rows(), [20, 13, 11, 89, 24])
     for i, section in enumerate(summary['sections'], 1):
         wb.table('S'+str(i).zfill(2), section['title'], section.get('note', ''),
                  section['columns'], section['rows'])
@@ -980,9 +1049,13 @@ def _summary_book(summary, qs, forms, zh):
 
 def archive(data, summary):
     """Export fresh forms plus diagnostics. Summary must be computed by the server."""
-    zh, kind, qs, forms = _validated_export(data)
+    zh, kind, qs, forms, answer_index = _validated_export(data)
     msg = ('Invalid pretest summary.', '预试汇总数据格式无效。')
-    _require(isinstance(summary, dict), zh, *msg)
+    _require(isinstance(summary, dict) and summary.get('n', len(forms)) == len(forms), zh, *msg)
+    if 'items' in summary:
+        _require(isinstance(summary['items'], list) and len(summary['items']) == len(qs)
+                 and all(isinstance(a, dict) and a.get('id') == q['id'] and a.get('n', len(forms)) == len(forms)
+                         for a, q in zip(summary['items'], qs)), zh, *msg)
     cleaned = {k: summary[k] for k in ('items', 'scales', 'similarity', 'sections', 'notes', 'audit')
                if k in summary}
     cleaned.setdefault('sections', [])
@@ -1001,7 +1074,14 @@ def archive(data, summary):
         _require(cells <= 1000000 and all(isinstance(r, (list, tuple)) and len(r) == width
                                         for r in section['rows']), zh, *msg)
     manifest = {'synthetic': True, 'notice': _notice(zh), 'format': kind, 'n': len(forms),
-                'questions': qs, **cleaned, 'sha256': {}}
+                'questions': qs, **cleaned, 'answerIndex': answer_index,
+                'answerEncoding': {
+                    'positions': 'One-based original questionnaire option positions, in returned order before scoring.',
+                    'blankItems': 'Explicit blank outputs, without an inferred reason.',
+                    'answerSHA256': 'SHA-256 of compact UTF-8 JSON [profile ID,item ID,value]. '
+                                    'The value is null for a blank, an ordered array of labels for multiple '
+                                    'choice, or a trimmed string otherwise. Non-ASCII text is unescaped.'},
+                'sha256': {}}
     out = BytesIO()
     limit = ('This archive exceeds 64 MiB. Export fewer profiles at a time.',
              '压缩包超过 64 MiB，请减少一次导出的模拟角色数量。')
@@ -1011,7 +1091,7 @@ def archive(data, summary):
             z.writestr(name, content)
             _require(out.tell() <= MAX_OUT, zh, *limit)
             manifest['sha256'][name] = hashlib.sha256(content).hexdigest()
-        write('SYNTHETIC-summary.xlsx', _summary_book(cleaned, qs, forms, zh))
+        write('SYNTHETIC-summary.xlsx', _summary_book(cleaned, qs, forms, answer_index, zh))
         writer = (_docx_writer if kind == 'docx' else _xlsx_writer)(qs, zh)
         for form in forms:
             write('SYNTHETIC-'+form[0]+'.'+kind, writer(form))

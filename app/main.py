@@ -7,7 +7,7 @@ from urllib.error import HTTPError,URLError
 from urllib import request
 WEB=Path(__file__).resolve().parent/'web'
 TOKEN=secrets.token_urlsafe(32)
-VERSION='1.8.0'
+VERSION='1.8.1'
 LIMIT=48*1024**2
 import gateway
 ENDPOINTS=gateway.ENDPOINTS
@@ -20,6 +20,19 @@ def chinese_default():
     root=Path(sys.executable).resolve().parents[1 if sys.platform.startswith('linux') else 0]
     return (root/'zh-CN.txt').is_file()
 
+_tls_lock=threading.Lock()
+_tls=None
+def pilot_https():
+    # Loading the operating system trust store once avoids a certificate-store
+    # read per concurrent request. The context holds no HTTP data or API keys.
+    global _tls
+    with _tls_lock:
+        if _tls is None:
+            import ssl
+            _tls=ssl.create_default_context()
+            _tls.set_alpn_protocols(['http/1.1'])
+        return request.HTTPSHandler(context=_tls)
+
 class NoRedirect(request.HTTPRedirectHandler):
     def redirect_request(self,*args):return None
 def model(data,system=SYSTEM,*,pilot=False):
@@ -30,6 +43,7 @@ def model(data,system=SYSTEM,*,pilot=False):
     try:
         handlers=[NoRedirect()]
         if local:handlers.append(request.ProxyHandler({}))
+        elif pilot:handlers.append(pilot_https())
         with request.build_opener(*handlers).open(request.Request(url,json.dumps(body,allow_nan=False).encode(),headers),timeout=150) as res:
             raw=res.read(4000001)
             if len(raw)>4000000:raise ValueError()
@@ -41,7 +55,12 @@ def model(data,system=SYSTEM,*,pilot=False):
         return gateway.parse(obj,wire,path,data['model'].strip(),key)
     except HTTPError as exc:
         hint={401:'Check the API key.',403:'Check model permissions.',402:'Check the provider balance.',404:'Check the model name and endpoint.',429:'Rate limit or quota reached.'}.get(exc.code,'Check your model and request settings.')
-        raise ValueError(f'Provider returned HTTP {exc.code}. '+hint)
+        err=ValueError(f'Provider returned HTTP {exc.code}. '+hint)
+        if exc.code==429 and exc.headers:
+            # A nonnumeric Retry-After (e.g. a date) requires manual reconnection.
+            delay=exc.headers.get('Retry-After','0').strip()
+            err.retry_after=int(delay) if delay.isdigit() and len(delay)<8 else 121
+        raise err
     except HTTPException:raise ValueError('The model connection was interrupted. Check the connection and try again.') from None
     except (TimeoutError,URLError,OSError):raise ValueError('Model unavailable. Check the connection, running local server and model name.') from None
     except (ValueError,TypeError,KeyError,IndexError,AttributeError,RecursionError,OverflowError):raise ValueError('No usable response. Check the selected format, response path and model ID.') from None

@@ -143,6 +143,53 @@ class ReadTest(unittest.TestCase):
         self.assertEqual(rows[0]['options'], ['Yes', 'No'])
         self.assertEqual(rows[1]['options'], ['是', '否'])
 
+    def test_repeated_stems_and_vertically_merged_options(self):
+        wb = Workbook()
+        ws = wb.active
+        ws.append(['Item ID', 'Question', 'Type', 'Option'])
+        ws.append(['A1', 'Who could help?', 'multi', 'A friend, if nearby'])
+        ws.append([None, None, None, 'Parent; guardian'])
+        ws.append([None, None, None, 'Family / relatives'])
+        ws.merge_cells('A2:A4')
+        ws.merge_cells('B2:B4')
+        ws.append(['A2', 'Who could help?', 'multi', 'Colleague'])
+        ws.append(['A2', 'Who could help?', 'multi', 'Other'])
+        ws.append(['A3', 'If you answered No, skip this item.\nAny comment?', 'text'])
+        ws.append(['A4', 'Rate your access (5–1)', 'scale'])
+        table = wb.create_sheet()
+        table.append(['题号', '题干', '题型', '选项'])
+        table.append([1, '服务是否便利？', '单选', '是|否'])
+        table.append([2, '服务是否便利？', '单选', '是|否'])
+        rows = parse(wb, 'xlsx')['questions']
+        self.assertEqual(len(rows), 6)
+        self.assertEqual(rows[0]['options'], ['A friend, if nearby', 'Parent; guardian', 'Family / relatives'])
+        self.assertEqual(rows[1]['options'], ['Colleague', 'Other'])
+        self.assertEqual(rows[2]['text'], 'If you answered No, skip this item. Any comment?')
+        self.assertEqual(rows[2]['options'], [])
+        self.assertEqual(rows[3]['options'], list('54321'))
+        self.assertEqual(rows[4]['options'], rows[5]['options'])
+
+    def test_single_lettered_option_keeps_punctuation(self):
+        doc = Document()
+        for line in ['1. What helps? (select all that apply)', 'A. Roommate, if available',
+                     'B. Partner / friend', '2. What else?', 'Options: Travel; costs | Other, please specify']:
+            doc.add_paragraph(line)
+        rows = parse(doc)['questions']
+        self.assertEqual(rows[0]['options'], ['Roommate, if available', 'Partner / friend'])
+        self.assertEqual(rows[1]['options'], ['Travel; costs', 'Other, please specify'])
+
+    def test_dotted_abbreviations_and_not_applicable(self):
+        doc = Document()
+        doc.add_paragraph('1. Did a family member (e.g. a parent) support you?')
+        doc.add_paragraph('Yes/No/N/A')
+        doc.add_paragraph('2. Which? A. Clinic (e.g. virtual) B. Other')
+        doc.add_paragraph('3. Where? A. U.S. B. Other')
+        rows = parse(doc)['questions']
+        self.assertEqual(rows[0]['text'], 'Did a family member (e.g. a parent) support you?')
+        self.assertEqual(rows[0]['options'], ['Yes', 'No', 'N/A'])
+        self.assertEqual(rows[1]['options'], ['Clinic (e.g. virtual)', 'Other'])
+        self.assertEqual(rows[2]['options'], ['U.S.', 'Other'])
+
     def test_refuse_unsafe_parts_and_external_relations(self):
         doc = Document()
         doc.add_paragraph('1. Question?')
@@ -252,6 +299,58 @@ class ArchiveTest(unittest.TestCase):
                      if 'Q3' in row[0] and '模拟作答' in row[1]]
             self.assertGreater(len(parts), 1)
             self.assertEqual(''.join(parts), raw)
+
+    def test_ordered_answer_index_and_hashes_include_explicit_blanks(self):
+        data = sample('xlsx', 'en')
+        data['questions'][1]['options'] = ['First; second', 'First', 'second', 'Other, please specify']
+        data['responses'][0]['answers'].update(Q2=['Other, please specify', 'First; second'],
+                                               Q3='Synthetic text on a separate sheet')
+        data['responses'][1]['answers'].update(Q2=[], Q3=None)
+        with ZipFile(BytesIO(io.archive(data, summary()))) as z:
+            raw = z.read('SYNTHETIC-summary.json')
+            self.assertNotIn(b'Synthetic text on a separate sheet', raw)
+            info = json.loads(raw)
+            a, b = [info['answerIndex'][p] for p in ('P001', 'P200')]
+            self.assertEqual(a['positions']['Q2'], [4, 1])
+            self.assertEqual(a['positions']['Q4'], [3])
+            self.assertEqual(a['blankItems'], [])
+            self.assertEqual(b['blankItems'], ['Q2', 'Q3'])
+            for profile, entry in [('P001', a), ('P200', b)]:
+                answers = next(r['answers'] for r in data['responses'] if r['id'] == profile)
+                self.assertEqual(set(answers), set(entry['answerSHA256']))
+                for qid, answer in answers.items():
+                    encoded = json.dumps([profile, qid, answer or None], ensure_ascii=False,
+                                         separators=(',', ':')).encode('utf-8')
+                    self.assertEqual(entry['answerSHA256'][qid], sha256(encoded).hexdigest())
+            wb = load_workbook(BytesIO(z.read('SYNTHETIC-summary.xlsx')))
+            self.assertEqual(wb['Answers']['E6'].value, '4, 1')
+            self.assertEqual(wb['Answers']['E10'].value, 'Blank')
+            self.assertEqual(wb['Answers']['E11'].value, 'Blank')
+
+    def test_missing_item_is_not_a_blank_and_mismatched_summary_is_rejected(self):
+        data = sample()
+        del data['responses'][0]['answers']['Q2']
+        with self.assertRaises(ValueError):
+            io.archive(data, summary())
+        for answer in (['甲', '甲'], ['Unknown']):
+            data = sample()
+            data['responses'][0]['answers']['Q2'] = answer
+            with self.assertRaises(ValueError):
+                io.archive(data, summary())
+        for bad in (dict(n=1), dict(items=[{'id': 'Q3'}])):
+            with self.assertRaises(ValueError):
+                io.archive(sample(), dict(summary(), **bad))
+
+    def test_excel_keeps_large_exact_values_and_plain_text(self):
+        s = summary()
+        s['sections'][0]['rows'] = [['+1', 12345678901234567890], ['@field', .12345678901234567],
+                                    ['=1+1', 0.25], ['-1+2', 22]]
+        with ZipFile(BytesIO(io.archive(sample(), s))) as z:
+            wb = load_workbook(BytesIO(z.read('SYNTHETIC-summary.xlsx')))
+            rows = list(wb['S01'].iter_rows(min_row=5))
+            self.assertTrue(all(r[0].data_type == 's' for r in rows))
+            self.assertEqual([r[1].value for r in rows],
+                             ['12345678901234567890', str(.12345678901234567), .25, 22])
 
     def test_export_bounds_and_profile_ids(self):
         for ident in ('P000', 'P201', 'P200', 'P01', '../x'):

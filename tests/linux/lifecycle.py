@@ -28,7 +28,7 @@ def test(root):
         def invoke(*args):
             return subprocess.run([exe, *args], cwd=user, env=env, timeout=20,
                                   capture_output=True, text=True)
-        check(invoke("--version").stdout.strip() == "1.8.0", "Unexpected version")
+        check(invoke("--version").stdout.strip() == "1.8.1", "Unexpected version")
         for args in [("--port",), ("--port", "-1"), ("--port", "65536"),
                      ("--port", "bad"), ("--port", "0", "--port", "0"), ("--typo",)]:
             check(invoke(*args).returncode != 0, f"Unexpected accepted arguments {args}")
@@ -87,7 +87,7 @@ pathlib.Path.home().joinpath("url").write_text(url)
             def one(i):
                 return json.loads(post("status", {}))["version"]
             with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
-                check(list(pool.map(one, range(48))) == ["1.8.0"] * 48, "Concurrent requests")
+                check(list(pool.map(one, range(48))) == ["1.8.1"] * 48, "Concurrent requests")
             # Several browser tabs may fetch scripts at the same instant.
             barrier = threading.Barrier(16, timeout=20)
             def load_asset(asset):

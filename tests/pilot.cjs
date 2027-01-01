@@ -3,6 +3,7 @@ const {chromium}=require('playwright'),http=require('node:http'),assert=require(
 const fs=require('node:fs'),path=require('node:path')
 ;(async()=>{
  const seen=new Set(),errors=[]
+ let inject=true,requests=0
  const marker='unit_test_nonsecret'
  const server=http.createServer((req,res)=>{
    let raw=''
@@ -14,6 +15,8 @@ const fs=require('node:fs'),path=require('node:path')
        const payload=JSON.parse(JSON.parse(raw).messages[1].content)
        assert(payload.fictional_profile.id)
        seen.add(payload.fictional_profile.id)
+       requests++
+       if(inject){inject=false;res.writeHead(503);res.end();return}
        const answers=Object.fromEntries(payload.current_items.map(q=>[q.id,q.type==='text'?'pretest':q.type==='multi'?[1]:1]))
        const msg={model:'test',choices:[{finish_reason:'stop',message:{content:JSON.stringify({answers})}}]}
        res.writeHead(200,{'Content-Type':'application/json'});res.end(JSON.stringify(msg))
@@ -25,7 +28,7 @@ const fs=require('node:fs'),path=require('node:path')
  try{
   for(const lang of ['en','zh']){
    const page=await b.newPage({viewport:{width:1390,height:990}})
-   page.setDefaultTimeout(15000)
+   page.setDefaultTimeout(45000)
    const $=x=>page.locator('#'+x)
    page.on('pageerror',ex=>errors.push(ex.message))
    page.on('dialog',dlg=>dlg.accept())
@@ -47,9 +50,9 @@ const fs=require('node:fs'),path=require('node:path')
    }
    await page.setViewportSize({width:1300,height:900})
    await $('plMethod').selectOption('proportional')
-   await $('plN').fill('24')
+   await $('plN').fill('200')
    await $('plDraw').click()
-   await page.waitForFunction(()=>document.querySelector('#plRealized')?.textContent.includes('24'))
+   await page.waitForFunction(()=>document.querySelector('#plRealized')?.textContent.includes('200'))
    await $('plNext').click()
    const file=process.env.TEST_OUTPUT&&path.join(process.env.TEST_OUTPUT,lang==='en'?'pilot.docx':'pilot.xlsx')
    if(file&&fs.existsSync(file)){
@@ -61,16 +64,24 @@ const fs=require('node:fs'),path=require('node:path')
      await page.locator('#plEditor button.primary').click()
    }
    await $('plReview').click()
-   await $('plParallel').selectOption('24')
+   await $('plParallel').selectOption('200')
    await $('plConsent').check()
    await $('plRun').click()
    await $('plZip').waitFor()
-   assert.equal(seen.size,24);seen.clear()
-   assert.equal(await page.locator('#plPerson option').count(),24)
+   assert.equal(seen.size,200);seen.clear()
+   assert.equal(requests,201);requests=0;inject=true
+   assert.equal(await page.locator('#plPerson option').count(),200)
    const [dl]=await Promise.all([page.waitForEvent('download'),$('plZip').click()])
-   assert(dl.suggestedFilename().startsWith('ZCL-SYNTHETIC-24-'))
+   assert(dl.suggestedFilename().startsWith('ZCL-SYNTHETIC-200-'))
    if(file)await dl.saveAs(path.join(process.env.TEST_OUTPUT,'pretest-'+lang+'.zip'))
    assert(await page.evaluate(x=>!JSON.stringify([P.state(),localStorage,sessionStorage]).includes(x),marker))
+   await page.locator('[data-tab="1"]').click()
+   const before=await page.locator('[data-edit]').count()
+   await $('plAdd').click()
+   await page.locator('#plEditor [data-cancel]').click()
+   assert.equal(await page.locator('[data-edit]').count(),before)
+   await page.locator('[data-tab="3"]').click()
+   assert.equal(await page.locator('#plPerson option').count(),200)
    await page.locator('[data-tab="2"]').click()
    await $('plConsent').check()
    assert(await $('plRun').isDisabled())
@@ -81,6 +92,6 @@ const fs=require('node:fs'),path=require('node:path')
    assert.deepEqual(errors,[])
    await page.close()
   }
-  console.log('PASS survey pilot in both languages, 24 concurrent profiles, six widths, session cleanup and ZIP')
+  console.log('PASS survey pilot in both languages, 200 profiles, automatic recovery from HTTP 503, six widths, session cleanup and ZIP')
  }finally{await b.close();server.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

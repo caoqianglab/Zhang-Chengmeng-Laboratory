@@ -20,8 +20,8 @@ Use one row per item. In the last column, separate choices with a vertical bar. 
 | ID | Question | Type | Options |
 |---|---|---|---|
 | 1 | In the past four weeks, did you try to arrange a video appointment? | single | Yes &#124; No &#124; Prefer not to answer |
-| 2 | If you selected Yes in Q1, what made booking difficult? Select all that apply. | multi | Finding a private space &#124; Device access &#124; Cost &#124; Other &#124; No difficulty |
-| 3 | If you selected Yes in Q1, how much control did you have over who could hear you? | scale | None &#124; A little &#124; Some &#124; A lot &#124; Full control &#124; Not applicable |
+| 2 | Answer only if Q1 is “Yes”. What made booking difficult? Select up to two options. | multi | Finding a private space &#124; Device access &#124; Cost &#124; Other &#124; No difficulty |
+| 3 | Answer only if Q1 is “Yes”. How much control did you have over who could hear you? | scale | None &#124; A little &#124; Some &#124; A lot &#124; Full control &#124; Not applicable |
 | 4 | What wording would make the previous questions easier to answer? | text | |
 
 To try the same form in Word, copy the table as an editable table, or use numbered paragraphs with lettered choices on separate lines. In Excel, alternatives include **Question**, **Type**, **Option A**, **Option B** and **Option C** as distinct columns. For a rating matrix, put **Question** in the first column and the ordered categories across the rest of the header row.
@@ -68,40 +68,53 @@ Use a **blank** local form with no participant information, contact details, cre
 - Word import reads body paragraphs and tables. Excel import reads visible worksheets in workbook order. Hidden rows and columns and formula cells are skipped. Use literal text for all prompts and choices. The parser reads up to 64 visible worksheets, 256 columns and 60,000 cells. Package expansion limits also apply.
 - Review 1–200 items. Each stem can contain up to 1,200 characters. Closed items need 2–50 distinct choices of up to 240 characters each. All stems and choices together can contain up to 65,000 characters. Use at most 1,000 characters in the shared instructions and 80 in a construct name.
 - Confirm the type of each item. Single choice accepts one category, multiple choice accepts a set, ordinal scales use the displayed order and text accepts an open response. Confirm that response choices have not become questions or headings. Recheck all references to Q1, Q2 and later items after inserting or removing rows.
-- Put recall windows and skip rules in the relevant prompts. Keep dependent items together. A model interprets these rules in language. Compare its answers against them, especially when a branch spans several blocks. Preserve explicit options to decline, self-describe or indicate that a question does not apply.
+- Put the recall window and routing conditions in the relevant prompts. Refer to an earlier choice item by ID and quote the exact option label. Use a separate sentence for a choice limit, as in Q2. Review complex branches and wording such as “none of the above” manually. Keep options to decline, self-describe or indicate that an item does not apply.
+- Enable **option rotation** individually for single- or multiple-choice items. It balances starting positions across the selected profiles using the sample seed and item ID. Use it for unordered categories. Keep scales, ranked lists and references such as “the last two options” in fixed order. The same profile keeps its assigned order on retry.
 
 ## 3. Pretest and data handling
 
 **Connect API key** opens the connection settings. Enter a key in the designated field, never in the questionnaire, model name or shared instructions. Check the host, provider policy and expected costs. A custom JSON connection must include both `{system}` and `{message}`. The pilot holds its key in memory for the batch. It clears the connection when the batch ends. You can also select **Clear connection** before running. Project and pretest exports omit the key. Close the application when finished. A provider may retain requests under its own policy.
 
-File parsing and sampling run locally. Once the batch is approved, each request sends a single fictional profile, shared directions, a block of questions, a reminder and a bounded excerpt of that profile’s recent answers to the chosen destination. The original Office file and other profiles’ responses stay out of that request. The model is asked to respect the profile’s circumstances and boundaries. Agreement is allowed. The workbench reports similar patterns without editing answers to manufacture differences.
+Parsing and sampling run locally. Each approved request sends one fictional profile, shared directions, current questions, a reminder and that profile’s recent context. The original Office file and other profiles’ answers stay out of the request. The model is asked to respect each profile’s circumstances and disclosure boundaries.
 
-The context settings are **4,096, 8,192, 16,384 and 32,768**. The planner estimates space conservatively using UTF-8 bytes and reserves room for the profile, directions, recent answers and output. A block contains at most 12 whole items. Shorten an oversized item or increase the setting within the model’s supported window. Each block repeats the scenario and notes how many earlier items are omitted. A long-distance skip rule can fall outside this excerpt.
+**Context budget** offers 4K, 8K, 16K and 32K. The planner uses a conservative UTF-8 byte estimate and keeps up to 12 complete items in each block. It repeats the profile and directions and can bring earlier answers explicitly referenced by ID back into scope. If a question or its required context will not fit, shorten it or increase the budget within the model’s supported window.
 
-Choose a concurrency limit of 1, 2, 4, 8, 16 or 24. The default of 4 leaves room for slower connections. Check the service's quota and costs before increasing concurrency. Runs pause on access or rate errors, or after repeated failures. A new connection is needed to resume. A ZIP can contain up to four million answer characters. Split long free-text tests into smaller panels.
+**Concurrent profiles** sets a server-side ceiling of 1, 2, **4** (default), 8, 16, 24, 50, 100 or 200. Blocks for one profile run in order. Start with four and check provider rate limits, available memory and cost before increasing concurrency. Eight profiles and three blocks imply 24 initial calls regardless of concurrency. Additional calls can incur charges.
 
-The initial number of requests is the number of distinct selected profiles times the number of blocks. For example, 8 profiles and 3 blocks start at 24 calls. Invalid or truncated multi-item responses may be split into smaller requests with up to eight extra requests per profile. This can increase cost. **Stop** waits for an in-flight request to finish. With an unchanged batch and some completed forms, reconnect and select **Run missing profiles** to resume. Inspect the completed IDs and call counts in the audit before interpreting results. Download completed forms before changing the questionnaire, sample or context settings.
+**Automatic checks and recovery.** After approval, the default allows up to two follow-up rounds at lower concurrency. Validated items are retained in memory. Recoverable transmission or format failures trigger requests for unresolved items. A rate-limit response (HTTP 429) prompts a wait before retrying. Authentication, permission or balance failures and a manual stop do not trigger automatic retries.
+
+A nonblank answer outside an explicit branch or a choice count outside explicit bounds can trigger a targeted recheck. The prior conflicting value and reason remain available for review. Voluntary blanks, refusals and naturally similar answers are never grounds for rewriting responses.
+
+**Stop** prevents new requests while outstanding calls finish. To continue an interrupted batch in the same session, keep the form, instructions, sample and context unchanged. Reconnect to the same provider, endpoint and model and use **Run missing profiles**. The workbench resumes from confirmed items where a checkpoint exists. Download completed forms before closing the tab or changing the batch.
 
 ## 4. Results and revision
+
+Compare **First pass**, **Recovered** and **Unresolved**. In **Batch checks and recovery**, distinguish profiles that failed a check from those still queued. **Responses before targeted review** lists the profile and item IDs, reason, prior value and final answer when a conflict was rechecked. Count a recovered profile once. A missing form and a blank item have different denominators.
 
 | Diagnostic | Reading the output |
 |---|---|
 | Item coverage | Check completed forms, blanks, invalid responses, explicit opt-outs and scored observations separately. A blank may reflect a skip rule. A selected refusal is a recorded category. |
-| Choice shares | The denominator is valid responses to that item, including valid opt-out categories. Multiple selections can sum to more than 100%. |
+| Choice shares | Divide by valid responses to the item, including explicit opt-outs. Multiple-choice shares can sum to more than 100%. |
+| Routing and choice limits | Compare blanks among applicable forms with nonblank answers outside the branch. A missing or invalid source leaves routing unknown. Check choice counts on valid, nonblank answers within the applicable branch. An upper limit alone allows a blank. |
+| Concentration | With at least five comparable answers, review a modal response or an individual multiple-choice option appearing in ≥80%. Check whether the wording or response list restricts the range of answers. |
 | Floor and ceiling | For a scored item, inspect the proportions at the lowest and highest ordered ranks after reverse coding. Recognised opt-outs are excluded from scoring. |
 | Scale consistency | Group ordinal items by construct. Use complete forms for that construct. Review raw and standardised Cronbach’s α, odd–even correlation and the Spearman–Brown adjustment for equal-length halves. At least two items and three complete forms are required. An unavailable estimate is displayed as a dash. |
 | Item review | Corrected item–rest correlation compares an item with the sum of the others. The recalculated α after removal uses the same complete forms. Examine polarity, item content and repeated wording before editing. |
 | Structure | KMO and the component screen require at least three items, 20 complete forms, more forms than items and a usable correlation matrix. Parallel analysis uses up to 30 items, 199 independent within-item permutations and seed 3719. Leading observed eigenvalues must exceed the corresponding 190th ordered values. |
-| Similarity | Exact matches require substantive agreement on every item. Near matches need at least 10 comparable items and agreement on at least 90% of all items. Blank, invalid and explicit opt-out responses never produce matches. Counts cover all pairs. Up to 200 pairs are listed. |
+| Whole-form similarity | An exact match requires substantive agreement on every item. A near match requires at least 10 comparable items and agreement on ≥90% of all items. The closed-item screen uses at least five comparable items and ≥80% of all closed items. Multiple-choice sets must match in full. |
+| Agreement on shared items | Include pairs with at least five jointly comparable closed items covering ≥60% of all closed items. Calculate agreement over that pair’s shared items. Compare the median, 95th percentile, maximum and counts at ≥80% and 100%. Each pair counts once. |
+| Open-text repetition | Within each item, compare answers after Unicode NFKC normalisation and case folding, retaining letters and numbers. Count repeats separately. For distinct normalised answers of 10–2,000 characters each, flag Dice similarity ≥0.80 based on adjacent character pairs. |
 
-For the example above, examine whether anyone selected both “No difficulty” and a barrier in Q2. If so, make the exclusivity rule clearer. Inspect anyone who answered Q3 after reporting no booking attempt. Consider moving the screening instruction closer to Q3. These checks identify wording and routing questions to discuss with community partners.
+Blanks, invalid responses and recognised opt-outs do not count as matches. The whole-form and closed-item counts cover all pairs. Each list shows up to 200 pairs for inspection. Agreement can arise naturally from similar circumstances or a short list of choices.
+
+In Q2, check whether a response combines “No difficulty” with a barrier. The answer may satisfy the two-choice limit and still reveal a wording problem. In Q3, review any answer after a “No” in Q1. These are concrete issues to discuss with community partners.
 
 ### Download and verification
 
 The ZIP includes a newly generated DOCX or XLSX for every completed profile in the same file format as the input. Each carries a simulation label. The layout is rebuilt from the reviewed questions so original document metadata, hidden objects and formulas are left behind.
 
-- **SYNTHETIC-summary.xlsx** contains a reading guide, settings, item codebook, ordered choices, response rows and diagnostics. Very long cells have a separate reading view.
-- **SYNTHETIC-summary.json** records the simulation notice, item definitions, diagnostics, sampling details, model identifiers, call counts and SHA-256 checksums for the other archive files.
+- **SYNTHETIC-summary.xlsx** includes settings, an item codebook, ordered choices, responses and diagnostics. The answer sheet shows choice positions or a blank or text status. Long cells have a separate reading view.
+- **SYNTHETIC-summary.json** retains item definitions, sampling, model identifiers, call counts and diagnostic tables. `answerIndex` records selected positions in the original questionnaire, blank item IDs and a SHA-256 checksum per profile and item. `audit.optionLeftShifts` records rotations. For example, a left shift of one presents A, B, C as B, C, A. Selecting B still maps to original position 2. `answerEncoding` describes the checksum input. The file also lists SHA-256 checksums for the other archive entries.
 - A batch can contain up to four million answer characters. The ZIP limit is 64 MiB. Use smaller batches for long questionnaires. Keep the synthetic labels and archive separate from any data collected from people.
 
 
@@ -129,8 +142,8 @@ The ZIP includes a newly generated DOCX or XLSX for every completed profile in t
 | 题号 | 题目 | 题型 | 选项 |
 |---|---|---|---|
 | 1 | 过去四周里，你是否尝试预约视频问诊？ | 单选 | 是 &#124; 否 &#124; 不愿回答 |
-| 2 | 如果第 1 题选“是”，预约时遇到了哪些困难？可多选。 | 多选 | 找不到私密空间 &#124; 设备使用受限 &#124; 费用 &#124; 其他 &#124; 没有困难 |
-| 3 | 如果第 1 题选“是”，你能在多大程度上决定谁能听到通话内容？ | 量表 | 完全不能 &#124; 很少 &#124; 一般 &#124; 大部分时候能 &#124; 完全能 &#124; 不适用 |
+| 2 | 仅当 Q1 选“是”时回答本题。预约时遇到了哪些困难？最多选两项。 | 多选 | 找不到私密空间 &#124; 设备使用受限 &#124; 费用 &#124; 其他 &#124; 没有困难 |
+| 3 | 仅当 Q1 选“是”时回答本题。你能在多大程度上决定谁能听到通话内容？ | 量表 | 完全不能 &#124; 很少 &#124; 一般 &#124; 大部分时候能 &#124; 完全能 &#124; 不适用 |
 | 4 | 前面几道题怎样改写会更容易回答？ | 文本 | |
 
 Word 可直接使用可编辑表格，也可以按题号分段，在题干之后逐行填写 A、B、C 等选项。Excel 也可以分列设置“题目”“题型”“选项 A”“选项 B”“选项 C”。矩阵量表可在首列写“题目”，其余表头依次写出各个等级。
@@ -177,38 +190,51 @@ P006 这样的编号在当前角色库版本中指向固定的虚构情境。可
 - Word 读取正文段落和表格。Excel 按工作簿顺序读取可见工作表，跳过隐藏行列和公式单元格。题干和选项请使用固定文本。最多读取 64 张可见工作表、256 列和 60,000 个单元格。压缩包另有解压体积限制。
 - 每次可用 1–200 道题，每道题干不超过 1,200 字符。封闭题须有 2–50 个不同选项，每个选项不超过 240 字符。所有题干和选项合计上限为 65,000 字符。统一答题说明上限为 1,000 字符，构念名上限为 80 字符。
 - 单选题选一项，多选题选若干项，量表题按显示顺序计分，文本题接受开放回答。请核对题型，特别留意被误识别为题目的选项或小标题。增删题目后，重新检查 Q1、Q2 等题号引用。
-- 在相关题干内写清回忆时间窗和跳题要求，尽量将有依赖关系的题目放在一起。模型按自然语言理解跳题条件，跨区块的跳题尤其需要复核。保留拒答、自行描述和不适用等必要选项。
+- 在相关题干中写明回忆时间窗和跳题条件。用题号引用前面的选择题，触发选项须与原文逐字一致。选择数量限制单独写成一句，可参考示例 Q2。复杂分支和“以上都不是”等互斥条件仍需人工核查。保留拒答、自行描述和不适用等必要选项。
+- **选项轮换**可在单选题和多选题中逐题开启。程序根据抽样种子和题号，在选定角色之间均衡安排选项的起始位置。适用于无先后顺序的类别。量表题、排序题以及含“最后两项”等位置引用的题目应保持固定顺序。补跑时同一角色沿用原分配顺序。
 
 ## 三、预试和信息处理
 
 点击**接入 API 密钥**打开连接设置。密钥应填入专用栏，请勿写入问卷、模型名或答题说明。核对请求地址、服务商的数据处理政策和可能产生的费用。自定义 JSON 连接需要同时包含 `{system}` 与 `{message}`。预试密钥仅保存在本批次运行内存中，批次结束即清除连接。发送前也可点击**清除连接**。密钥不随项目或预试结果导出。结束后请关闭程序。服务商是否留存请求由其自身政策决定。
 
-问卷解析和抽样在本机执行。确认批次后，每次请求会向所选服务发送一位虚构角色的资料、统一答题说明、一组题目、角色提醒以及该角色近期作答的有限摘要。原始 Office 文件及其他角色的回答不包含在该请求内。模型应依据不同处境和表达边界作答。不同角色可以自然地得出相同答案。系统标记相似模式，不会为了制造差异去改写答案。
+问卷解析和抽样在本机执行。授权后，每次请求发送一位虚构角色的资料、统一答题说明、当前题目、角色提醒及该角色近期作答的有限摘要，不附原始 Office 文件或其他角色的回答。模型按角色情境与个人表达边界作答。
 
-上下文设置有 **4,096、8,192、16,384、32,768** 四档。程序按 UTF-8 字节保守估算容量，为角色、答题说明、近期回答和模型输出预留空间，每个区块最多包含 12 道完整题目。单题过长时，可缩短该题，或在模型支持的范围内调高上限。每个区块都会重申角色情境，并说明有多少道更早题目未随本次请求传递。间隔较远的跳题条件有可能超出近期摘要范围。
+**上下文预算**有 4K、8K、16K、32K 四档。程序按 UTF-8 字节保守估算容量，每段最多包含 12 道完整题目。每段重申角色资料和答题说明，并可补入通过题号明确引用的较早回答。若单题或所需上下文超出容量，请缩短题目或在模型支持的范围内调高预算。
 
-并行角色上限可设为 1、2、4、8、16 或 24。默认值为 4。提高并发前请检查服务商配额和费用。遇到权限、限流或多次失败时批次会暂停，继续前需重新接入。单次压缩包最多容纳 400 万个作答字符，含大量长文本的问卷请分批测试。
+**并行角色上限**由服务端控制，可选 1、2、**4**（默认）、8、16、24、50、100 或 200。同一角色的各段依次作答。建议从 4 开始，提高并发前先核对服务商限额、可用内存和费用。以 8 位角色、每份问卷 3 段为例，无论并发设为多少，初始均计划调用 24 次。额外调用可能产生费用。
 
-初始请求数等于不同角色数乘以区块数。例如，8 位角色、每份问卷 3 个区块，初始共需 24 次请求。多题回答格式不合规或遭到截断时，程序可拆成更小的区块，每位角色最多增加八次请求，可能增加费用。点击**停止**会等待在途请求结束。已有部分答卷完成且批次设置未变时，可重新接入模型并点击**补跑未完成角色**。解释结果前先核对审计表里的已完成编号和实际请求次数。改动问卷、抽样或上下文设置前，先下载本轮完成的问卷。
+授权后，**自动校验与补跑**默认最多以较低并发补跑两轮。已经核验的回答保留在当前会话中。遇到可恢复的传输或格式错误，程序仅请求未完成的题目。收到限流提示（HTTP 429）后先等待再重试。认证或权限异常、余额不足和手动停止均不会触发自动补跑。
+
+若明确不满足跳题条件却有非空作答，或选择数超出明确规定的范围，程序可针对该题重新核查，保留原冲突值和原因。自主跳过、明确拒答和不同角色自然达成一致都不会触发改写。
+
+点击**停止**后，程序不再发起新请求，等待在途请求结束。如需在同一会话中继续，请保持问卷、说明、抽样和上下文设置不变，重新接入相同服务商、接口和模型，点击**补跑未完成角色**。已有分段记录时，程序从已确认的作答处继续。关闭标签页或更改批次前，请先下载已完成的问卷。
 
 ## 四、结果和修订
+
+先对照**首轮通过**、**补跑恢复**和**仍缺失**。在**批次校验与自动补跑**表中，区分各轮未通过校验和仍在排队的角色。发生定向复核时，**定向复核前的原答**表会列出角色编号、题号、复核原因、原答及最终回答。补跑完成的角色只计一份。整份未返回和某道题空白使用不同分母。
 
 | 指标 | 解读方法 |
 |---|---|
 | 题目覆盖 | 分开核对完成答卷数、空白、无效、明确拒答以及可计分数。空白可能由跳题产生，明确选中的拒答选项则单独保留。 |
 | 选项占比 | 分母为该题有效回答数，包括明确选择的有效拒答选项。多选题各选项的占比之和可能超过 100%。 |
+| 跳题和选择数 | 分别核对适用分支内的空白和分支外的非空回答。来源题空白或无效时，分支记为未知。选择数核查仅使用适用分支内有效且非空的回答。单独设置上限不要求必须作答。 |
+| 逐题集中度 | 至少有五份可比回答时，若最常见回答或多选题中某个选项的占比达到 80%，请检查题干和选项是否限制了表达空间。 |
 | 地板与天花板 | 量表题按选项顺序和反向计分设置计算最低、最高得分占比。已识别的拒答及不适用类别不进入量表计分。 |
 | 量表一致性 | 按构念分组，采用该构念下完整作答的问卷。查看原始及标准化 Cronbach’s α、奇偶分半相关和两半等长时的 Spearman–Brown 校正。至少需要两道题和三份完整答卷。无法计算时显示横线。 |
 | 逐题检查 | 校正题总相关比较某题与其余各题总分。删题后重算 α 使用相同的一组完整答卷。先检查方向、题意和重复措辞，再决定是否修订。 |
 | 结构检查 | KMO 与主成分检查至少需要三道题、20 份完整问卷，完整问卷数要大于题数，相关矩阵须可用。平行分析最多支持 30 题，每题独立置换 199 次，种子为 3719。依序比较实测特征值与对应置换值从小到大的第 190 个，遇到未超出阈值的成分即停止累计。 |
-| 相似作答 | 完全一致要求每道题都有实质回答且相同。高度相似要求至少 10 道可比题，回答相同的题目占全部题目的 90% 及以上。空白、无效和明确拒答不算一致。统计涵盖所有角色对，明细最多展示 200 对。 |
+| 整卷相似度 | 完全一致要求每道题的实质回答都相同。高度相似要求至少 10 道可比题，相同回答占全部题目的 90% 及以上。单独核查封闭题时，要求至少五道可比题且相同回答占全部封闭题的 80% 及以上。多选题须整个选项集合相同。 |
+| 共同有效题一致率 | 每对角色至少有五道共同可比的封闭题，且覆盖全部封闭题的 60% 及以上，才按这对角色共同可比的题目计算一致率。各对等权，查看中位数、第 95 百分位数、最大值，以及一致率达到 80% 和 100% 的对数。 |
+| 开放题措辞重复 | 按题进行 Unicode NFKC 规范化与大小写折叠，保留汉字、字母和数字。完全重复单独计数。若两份规范化后的文字不同，长度各为 10–2,000 字符，则用相邻双字符计算 Dice 相似度，达到 0.80 时提示复核。 |
 
-以上方示例为例，可检查第 2 题是否同时勾选了“没有困难”和具体困难。如有这种回答，可把互斥规则写得更清楚。也可以找出第 1 题回答“否”却填写了第 3 题的情况，考虑在第 3 题附近再次提示筛选条件。这些具体问题可交给社群伙伴进一步审阅。
+空白、无效回答和已识别的拒答选项不计为一致。整卷与封闭题统计均涵盖所有角色对，每张明细表最多展示 200 对。相似处境或较短的选项列表也会带来自然一致。
+
+以 Q2 为例，可检查是否同时勾选了“没有困难”和某个具体困难。这种回答可能符合“最多选两项”的要求，却提示选项之间缺少互斥说明。Q3 则可检查 Q1 已选“否”时是否仍然作答。两种情况都值得交给社群伙伴进一步审阅。
 
 ### 下载与核对
 
 ZIP 中每位完成预试的角色对应一份明确标为模拟的 DOCX 或 XLSX，文件类型与导入时一致。程序依据核对后的题目重新排版，不复制原文件的元数据、隐藏对象或公式。
 
-- **SYNTHETIC-summary.xlsx** 提供阅读说明、设置、题目编码、选项顺序、模拟应答明细和统计结果。超长单元格另有分段阅读视图。
-- **SYNTHETIC-summary.json** 保留模拟标记、题目定义、诊断结果、抽样细节、模型标识、调用次数，以及包内其他文件的 SHA-256 校验值。
+- **SYNTHETIC-summary.xlsx** 提供设置、题目编码、选项顺序、模拟应答明细和统计结果。应答明细标明选项位置或空白、文本状态。超长单元格另有分段阅读视图。
+- **SYNTHETIC-summary.json** 保留题目定义、抽样细节、模型标识、调用次数及诊断表。`answerIndex` 记录原问卷中的选项位置、空白题号及逐角色逐题的 SHA-256 校验值。`audit.optionLeftShifts` 记录选项向左轮换的位置数。例如，A、B、C 左移一位后显示为 B、C、A，此时选择 B 仍记作原问卷第 2 项。`answerEncoding` 说明了校验值的计算输入。文件还列出包内其他文件的 SHA-256 校验值。
 - 每批最多导出 400 万个作答字符，ZIP 上限为 64 MiB。长问卷可分批运行。请保留合成模拟标识，将压缩包与真人研究数据分开保存。

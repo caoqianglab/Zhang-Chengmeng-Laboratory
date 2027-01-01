@@ -207,5 +207,151 @@ class FormDiagnostics(unittest.TestCase):
                 summarize(bad)
 
 
+class ConvergenceScreens(unittest.TestCase):
+    @staticmethod
+    def text_form(rows):
+        data = scale_data(rows)
+        for q in data["questions"]:
+            q.update(type="text", options=[])
+        return data
+
+    def test_shared_denominators_with_skips_and_no_fully_observed_pairs(self):
+        data = scale_data([[1]*6 + [""]*4, [1]*6 + ["不适用"]*4, [1]*5 + [2] + [None]*4,
+                           [2]*6 + [None]*4, [1]*5 + ["invalid"]*5])
+        for q in data["questions"]:
+            q["options"].append("不适用")
+        result = summary(data)
+        self.assertEqual(result["similarity"]["closed"]["exact_eligible"], 0)
+        sh = result["similarity"]["shared"]
+        self.assertEqual((sh["items"], sh["minimum_comparable"], sh["minimum_coverage"]), (10, 6, 0.6))
+        self.assertEqual((sh["possible"], sh["eligible"], sh["ge80"], sh["exact"]), (10, 6, 3, 1))
+        # Pair fractions, in order: 0, 0, 1/6, 5/6, 5/6, 1.
+        self.assertAlmostEqual(sh["median"], .5)
+        self.assertAlmostEqual(sh["p95"], 23/24)
+        self.assertEqual(sh["maximum"], 1)
+        self.assertIn("Full agreement cannot be assessed", str(result["notes"]))
+        cn = summary(dict(data, lang="zh"))
+        self.assertEqual(cn["similarity"]["shared"], sh)
+        row = next(s for s in cn["sections"] if "共同有效封闭题" in s["title"])["rows"][0]
+        self.assertEqual(row, [10, 6, "6 / 10", "50.00%", "95.83%", "100.00%", 3, 1])
+
+    def test_shared_threshold_requires_five_items_and_rounds_coverage_up(self):
+        for k, minimum in [(4, 5), (8, 5), (9, 6), (36, 22), (200, 120)]:
+            missing = summary(scale_data([[1]*k, [1]*(minimum-1)], k))
+            sh = missing["similarity"]["shared"]
+            self.assertEqual((sh["minimum_comparable"], sh["eligible"]), (minimum, 0))
+            self.assertIsNone(sh["median"])
+            self.assertIsNone(sh["p95"])
+            self.assertIsNone(sh["maximum"])
+            row = next(s for s in missing["sections"] if "jointly" in s["title"])["rows"][0]
+            self.assertEqual(row[-5:], ["—"]*5)
+            if k >= minimum:
+                qualified = summary(scale_data([[1]*k, [1]*minimum], k))["similarity"]["shared"]
+                self.assertEqual((qualified["eligible"], qualified["ge80"], qualified["exact"]), (1, 1, 1))
+                self.assertEqual((qualified["median"], qualified["p95"], qualified["maximum"]), (1, 1, 1))
+
+    def test_shared_pair_rates_have_equal_weight_and_include_the_80_percent_boundary(self):
+        data = scale_data([[1]*7 + ["A;B", "unique"], [1]*7 + ["B;A", "different"],
+                           [1, 1, 1, 2, "", "", "", "A;B", "third"]])
+        data["questions"][-2].update(type="multi", options=["A", "B"])
+        data["questions"][-1].update(type="text", options=[])
+        sh = summary(data)["similarity"]["shared"]
+        self.assertEqual((sh["items"], sh["eligible"], sh["ge80"], sh["exact"]), (8, 3, 3, 1))
+        self.assertAlmostEqual(sh["median"], .8)
+        self.assertAlmostEqual(sh["p95"], .98)
+        self.assertIsNone(summary(self.text_form([["a"], ["b"]]))["similarity"]["shared"])
+
+    def test_open_wording_cannot_mask_closed_agreement(self):
+        data = scale_data([
+            [1, 1, 1, 1, 1] + ["first"] * 5,
+            [1, 1, 1, 1, 1] + ["second"] * 5,
+            [1, 1, 1, 1, 2] + ["third"] * 5,
+            [1, 1, 1, 1, ""] + ["fourth"] * 5])
+        for q in data["questions"][5:]:
+            q.update(type="text", options=[])
+        original = deepcopy(data)
+        result = summary(data)
+        self.assertEqual(data, original)
+        sim = result["similarity"]
+        self.assertEqual((sim["exact"], sim["near"]), (0, 0))
+        closed = sim["closed"]
+        self.assertEqual((closed["items"], closed["possible"]), (5, 6))
+        self.assertEqual((closed["exact"], closed["exact_eligible"]), (1, 3))
+        self.assertEqual((closed["near"], closed["near_eligible"]), (2, 2))
+        self.assertEqual([p["matched"] for p in closed["pairs"]], [5, 4, 4])
+        self.assertEqual(closed["pairs"][0]["b"], "P002")
+        self.assertNotIn("P004", str(closed["pairs"]))
+        # A change in language must not change diagnostics or scale scores.
+        cn = summary(dict(data, lang="zh"))
+        self.assertEqual(sim, cn["similarity"])
+        self.assertEqual(result["scales"], cn["scales"])
+        self.assertIn("封闭题", str(cn["sections"]))
+        self.assertIn("natural agreement", str(result["notes"]))
+
+    def test_opt_outs_and_missing_selections_do_not_set_the_mode(self):
+        data = scale_data([["A"]]*4 + [["B"], ["不适用"], [""], ["invalid"]])
+        data["questions"][0].update(type="single", options=["A", "B", "不适用"])
+        item = summary(data)["items"][0]
+        self.assertEqual((item["valid"], item["nonresponse"], item["invalid"]), (6, 1, 1))
+        self.assertEqual(item["concentration"], dict(n=5, distinct=2, mode_count=4,
+                                                    fraction=0.8, high=True, frequent_options=[]))
+        data["responses"].pop(4)
+        almost = summary(data)["items"][0]["concentration"]
+        self.assertEqual((almost["n"], almost["fraction"], almost["high"]), (4, 1.0, False))
+        data["responses"] = data["responses"][4:]
+        none = summary(data)["items"][0]["concentration"]
+        self.assertEqual((none["n"], none["fraction"], none["high"]), (0, None, False))
+
+    def test_frequent_selection_inside_diverse_multiple_choice_sets(self):
+        data = scale_data([["A；B"], ["B;A"], [["A", "C"]], ["A;D"], ["A"], ["A;不适用"]])
+        data["questions"][0].update(type="multi", options=["A", "B", "C", "D", "不适用"])
+        c = summary(data)["items"][0]["concentration"]
+        self.assertEqual((c["n"], c["distinct"], c["mode_count"], c["high"]), (5, 4, 2, False))
+        self.assertEqual(c["frequent_options"], [dict(position=1, count=5)])
+
+    def test_normalized_repeats_and_near_pairs_are_disjoint(self):
+        data = self.text_form([
+            ["Please use a private room for this.", "甲"], ["ＰＬＥＡＳＥ use a private room for this!", "乙"],
+            ["Please use a private space for this.", "甲"], ["please use a private space for this", "丙"],
+            ["yes", "否"], ["YES!", "是"], ["不适用", "N/A"], ["", "—"], ["……", None]])
+        result = summary(data)
+        self.assertNotIn("private", json.dumps(result))
+        sim = result["similarity"]
+        self.assertIsNone(sim["closed"])
+        a, b = sim["text"]["items"]
+        self.assertEqual((a["n"], a["possible"], a["long_n"]), (6, 15, 4))
+        self.assertEqual((a["exact"], a["near"], a["near_eligible"]), (3, 4, 4))
+        self.assertEqual((b["n"], b["exact"], b["near_eligible"]), (6, 1, 0))
+        self.assertEqual([ex["exact"] for ex in a["examples"]], [True, False])
+        self.assertEqual(a["examples"][0]["a"], "P001")
+        self.assertEqual(a["examples"][1]["b"], "P003")
+        self.assertEqual(result["items"][0]["concentration"]["distinct"], 3)
+
+    def test_multiset_dice_cutoff_and_short_text(self):
+        data = self.text_form([["a"*11, "a"*10, "短句"], ["a"*16, "a"*15, "短句！"]])
+        a, b, c = summary(data)["similarity"]["text"]["items"]
+        self.assertEqual((a["near"], a["near_eligible"]), (1, 1))
+        self.assertEqual(a["examples"][0], dict(a="P001", b="P002", exact=False,
+                                                 shared=10, total=25, dice=0.8))
+        self.assertEqual((b["near"], b["near_eligible"]), (0, 1))
+        self.assertEqual((c["near"], c["near_eligible"], c["exact"]), (0, 0, 1))
+
+    def test_normalization_expansion_has_a_bounded_comparison_window(self):
+        # Roman numeral eight expands to four code points after normalization.
+        data = self.text_form([["Ⅷ"*600], ["Ⅷ"*600+"X"], ["Ⅷ"*600]])
+        item = summary(data)["similarity"]["text"]["items"][0]
+        self.assertEqual((item["n"], item["exact"], item["near_eligible"]), (3, 1, 0))
+        self.assertIsNone(item["examples"][0]["dice"])
+
+    def test_full_open_forms_cap_pair_examples_without_truncating_counts(self):
+        data = self.text_form([["一段重复出现的合成测试文本" + str(j % 2)] * 200 for j in range(200)])
+        result = summary(data)
+        rows = result["similarity"]["text"]["items"]
+        self.assertEqual(len(rows), 200)
+        self.assertTrue(all(r["exact"] == 9900 and r["near"] == r["near_eligible"] == 10000 for r in rows))
+        self.assertTrue(all(len(r["examples"]) == 2 for r in rows))
+        self.assertNotIn("一段重复", str(result))
+
+
 if __name__ == "__main__":
     unittest.main()

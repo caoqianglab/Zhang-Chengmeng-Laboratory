@@ -47,9 +47,13 @@ def pretest_forms(output):
 def verify_exports(output):
     for lang, suffix in (("en", "docx"), ("zh", "xlsx")):
         with zipfile.ZipFile(output / ("pretest-"+lang+".zip")) as archive:
-            check(archive.testzip() is None and len(archive.namelist()) == 26, "Pretest ZIP")
+            check(archive.testzip() is None and len(archive.namelist()) == 202, "Pretest ZIP")
             check(sum(name.startswith("SYNTHETIC-P") and name.endswith(suffix)
-                      for name in archive.namelist()) == 24, "Pretest format")
+                      for name in archive.namelist()) == 200, "Pretest format")
+            import json
+            manifest = json.loads(archive.read("SYNTHETIC-summary.json"))
+            check([r["passed"] for r in manifest["audit"]["batches"][0]["rounds"]] == [199,1],
+                  "Expected automatic recovery after the injected HTTP error")
     ns = {"w": "http://schemas.openxmlformats.org/wordprocessingml/2006/main"}
     for name in ("practice", "community", "toolkit", "Canada-analysis", "Canada-community"):
         with zipfile.ZipFile(output / (name + ".docx")) as archive:

@@ -7,6 +7,7 @@ not estimates of reliability, construct validity or prevalence in people.
 from collections import Counter
 import math
 import re
+import unicodedata
 
 import numpy as np
 
@@ -112,6 +113,86 @@ def _validate(data, t):
     return questions, responses
 
 
+def _normalize_answer(value):
+    """Language-agnostic comparison key. Never exported or used for scoring."""
+    return re.sub(r"[\W_]+", "", unicodedata.normalize("NFKC", value).casefold())
+
+
+_TEXT_SKIP = {_normalize_answer(x) for x in _EXCLUDED}
+
+
+def _concentration(values, kind, options, selected):
+    # Multiplicity is by distinct forms. In multiple-response items a dominant
+    # individual option can disappear in the distribution of entire sets.
+    counts = Counter(x for x in values if x)
+    n = sum(counts.values())
+    mode = max(counts.values(), default=0)
+    flags = []
+    if kind == "multi" and n >= 5:
+        flags = [{"position": pos, "count": selected[label]} for pos, label in enumerate(options, 1)
+                 if 5 * selected[label] >= 4 * n]
+    return {"n": n, "distinct": len(counts), "mode_count": mode, "fraction": _fraction(mode, n),
+            "high": n >= 5 and 5 * mode >= 4 * n, "frequent_options": flags}
+
+
+def _pair_count(n):
+    return n * (n - 1) // 2
+
+
+def _bigram_intersection(words):
+    """Exact multiset intersections for distinct normalized strings in one item.
+
+    A repeated bigram contributes a new column per occurrence rank. Sparse
+    multiplication counts the minimum of the two multiplicities for each
+    bigram. This keeps the dense allocation bounded by 200 x 200.
+    """
+    from scipy.sparse import csr_matrix
+    vocab, indices, offsets = {}, [], [0]
+    for word in words:
+        counts = {}
+        for j in range(len(word) - 1):
+            gram = word[j:j + 2]
+            counts[gram] = occurrence = counts.get(gram, 0) + 1
+            indices.append(vocab.setdefault((gram, occurrence), len(vocab)))
+        offsets.append(len(indices))
+    bag = csr_matrix((np.ones(len(indices), dtype=np.int32), indices, offsets),
+                     shape=(len(words), len(vocab)))
+    return (bag @ bag.T).toarray()
+
+
+def _repetition(key, texts, ids):
+    """Count same-question text matches. Keep at most one example of each type."""
+    by_text = {}
+    for value, pid in zip(texts, ids):
+        if value:
+            by_text.setdefault(value, []).append(pid)
+    n = sum(map(len, by_text.values()))
+    exact = sum(_pair_count(len(group)) for group in by_text.values())
+    words = [word for word in by_text if 10 <= len(word) <= 2000]
+    n_long = sum(len(by_text[w]) for w in words)
+    distinct_pairs = _pair_count(n_long) - sum(_pair_count(len(by_text[w])) for w in words)
+    result = dict(id=key, n=n, possible=_pair_count(n), exact=exact,
+                  long_n=n_long, near_eligible=distinct_pairs, near=0, examples=[])
+    if exact:
+        first = next(group for group in by_text.values() if len(group) > 1)
+        result["examples"].append(dict(a=first[0], b=first[1], exact=True, dice=None))
+    if distinct_pairs:
+        shared = _bigram_intersection(words)
+        i, j = np.triu_indices(len(words), 1)
+        sizes = np.array([len(w)-1 for w in words])
+        total = sizes[i] + sizes[j]
+        twice = 2 * shared[i, j]
+        hit = 5 * twice >= 4 * total
+        if hit.any():
+            multiplicities = np.array([len(by_text[w]) for w in words])
+            result["near"] = int((multiplicities[i[hit]] * multiplicities[j[hit]]).sum())
+            best = int(np.argmax(twice / total))
+            a, b = by_text[words[i[best]]][0], by_text[words[j[best]]][0]
+            result["examples"].append(dict(a=a, b=b, exact=False, shared=int(twice[best] // 2),
+                                           total=int(total[best]), dice=float(twice[best] / total[best])))
+    return result
+
+
 def _item(q, responses):
     """Audit the original selections separately from the direction of scoring."""
     key, kind = q["id"], q["type"]
@@ -128,9 +209,11 @@ def _item(q, responses):
     scores = np.full(n, np.nan)
     tokens = np.zeros(n, dtype=np.int32)
     seen = {}
+    texts = [""] * n if kind == "text" else None
+    selected = Counter()
     for index, row in enumerate(responses):
         values = _decode(row["answers"].get(key), kind, allowed)
-        if values is None:
+        if values is None or (texts is not None and values and len(values[0]) > 2000):
             invalid += 1
         elif not values:
             blank += 1
@@ -140,7 +223,13 @@ def _item(q, responses):
             if any(_excluded(v) for v in values):
                 nonresponse += 1
                 continue
-            # Free-text content is used only for equality, never put in the summary.
+            if texts is not None:
+                key_text = _normalize_answer(values[0])
+                if key_text not in _TEXT_SKIP:
+                    texts[index] = key_text
+            elif kind == "multi":
+                selected.update(values)
+            # Preserve the whole-form criterion of exact, trimmed responses.
             tokens[index] = seen.setdefault(values, len(seen) + 1)
             if rank:
                 scores[index] = rank[values[0]]
@@ -155,7 +244,8 @@ def _item(q, responses):
         "options": [{"label": label, "count": counts[label], "fraction": _fraction(counts[label], valid),
                      "score": rank.get(label), "excluded": _excluded(label)} for label in options]
     }
-    return record, scores, tokens
+    record["concentration"] = _concentration(texts if texts is not None else tokens, kind, options, selected)
+    return record, scores, tokens, texts
 
 
 def _alpha(k, trace, total):
@@ -257,18 +347,46 @@ def _scale(name, members):
     return out
 
 
-def _similarity(tokens, ids):
-    n, k = tokens.shape
+def _agreement_matrices(tokens):
+    k = tokens.shape[1]
     counts = (tokens > 0).astype(np.int32)
     compared = counts @ counts.T
     same = ((tokens[:, None, :] == tokens[None, :, :]) & (tokens[:, None, :] != 0)).sum(axis=2)
+    return k, compared, same
+
+
+def _shared(matrices):
+    """Equal-weight distribution over unordered pairs sharing enough closed items."""
+    k, compared, same = matrices
+    minimum = max(5, (3 * k + 4) // 5)  # ceiling of 60% of all closed items
+    eligible = np.triu(compared >= minimum, 1)
+    common = compared[eligible]
+    matches = same[eligible]
+    out = dict(items=k, possible=_pair_count(len(compared)), minimum_comparable=minimum,
+               minimum_coverage=0.6, eligible=int(common.size), median=None, p95=None,
+               maximum=None, ge80=0, exact=0)
+    if common.size:
+        fractions = matches / common
+        median, p95 = np.quantile(fractions, [.5, .95], method="linear")
+        out.update(median=float(median), p95=float(p95), maximum=float(fractions.max()),
+                   ge80=int((5 * matches >= 4 * common).sum()), exact=int((matches == common).sum()))
+    return out
+
+
+def _similarity(matrices, ids, closed=False):
+    k, compared, same = matrices
+    n = len(ids)
     # The denominator stays at k, so missing data can never manufacture
     # agreement. Exact matches require every item to have a substantive answer.
     exact = np.triu(same == k, 1)
-    near = np.triu((same < k) & (same * 10 >= 9 * k) & (compared >= 10), 1)
+    minimum, percent = (5, 80) if closed else (10, 90)
+    eligible = np.triu((same < k) & (compared >= minimum), 1)
+    near = eligible & (same * 100 >= percent * k)
     candidates = np.argwhere(exact | near)
     ordered = sorted(candidates.tolist(), key=lambda p: (-same[tuple(p)], -compared[tuple(p)], p))
-    return {"possible": n * (n - 1) // 2, "exact": int(exact.sum()), "near": int(near.sum()),
+    return {"possible": _pair_count(n), "exact": int(exact.sum()), "near": int(near.sum()),
+            "exact_eligible": int(np.triu(compared == k, 1).sum()), "near_eligible": int(eligible.sum()),
+            "minimum_comparable": minimum, "minimum_percent": percent,
             "limit": _MAX_PAIRS, "items": k,
             "pairs": [{"a": ids[i], "b": ids[j], "matched": int(same[i, j]),
                        "compared": int(compared[i, j]), "exact": bool(exact[i, j])}
@@ -291,12 +409,11 @@ def _present(questions, items, scales, similarity, n, t):
         if rows:
             sections.append(dict(title=title, note=note, columns=columns, rows=rows))
 
-    concentrated = [it["id"] for it in items
-                    if it["type"] in ("single", "scale") and it["valid"] >= 2
-                    and any(v["count"] == it["valid"] for v in it["options"])]
+    concentrated = [it["id"] for it in items if it["concentration"]["high"]
+                    or it["concentration"]["frequent_options"]]
     if concentrated:
-        notes.append(t("Every valid response selected the same category. Review category wording and skip logic for ",
-                       "下列题目的有效回答全部选择了同一选项，请复核选项表述和跳题逻辑：")
+        notes.append(t("Check response concentration and the range of choices on ",
+                       "请核查下列题目的回答集中度与选项覆盖范围。")
                      + ", ".join(concentrated[:15]) + (" …" if len(concentrated) > 15 else ""))
     if any(it["invalid"] for it in items):
         notes.append(t("Some selections do not match the response options. Check the item labels before scoring.",
@@ -329,6 +446,19 @@ def _present(questions, items, scales, similarity, n, t):
             opt["score"] if opt["score"] is not None else "—",
             (t("Yes", "是") if it["reverse"] else t("No", "否")) if it["type"] == "scale" else "—"]
            for it in items for opt in it["options"]])
+    table(t("Concentration by item", "逐题集中度"),
+          t("Use answers after removing blanks, invalid entries and explicit opt-outs. Count categories, "
+            "whole multiple-choice sets or normalized texts. Flag a mode or individual multi-select option "
+            "at ≥80% with at least five answers. Option positions start at 1. Review flags describe observed "
+            "patterns and do not alter scoring.",
+            "剔除空白、无效和明确拒答等回答，按选项、完整多选组合或规范化文本计数。至少有 5 份可比回答时，"
+            "相同回答或多选题中某一选项占比达到 80% 即提示复核。选项序号从 1 开始。提示不影响计分。"),
+          t(["Item", "Comparable n", "Distinct", "Mode n", "Mode share", "High mode", "Frequent options (position × n)"],
+            ["题号", "可比回答数", "不同回答数", "最多同答数", "最多同答占比", "同答集中", "高频多选项（序号 × 次数）"]),
+          [[it["id"], c["n"], c["distinct"], c["mode_count"], _pct(c["fraction"]),
+            "—" if c["n"] < 5 else (t("Review", "复核") if c["high"] else t("No", "否")),
+            ", ".join(f'{o["position"]} × {o["count"]}' for o in c["frequent_options"]) or "—"]
+           for it in items for c in [it["concentration"]]])
     if scales:
         notes.append(t("Only items marked as scales enter consistency checks. Check construct assignments and "
                        "reverse keys. Unassigned items form one provisional group. Calculations use complete forms "
@@ -401,11 +531,20 @@ def _present(questions, items, scales, similarity, n, t):
           [[group(sc), j + 1, _fmt(x), _fmt(sc["parallel"]["threshold"][j])]
            for sc in scales if sc["parallel"] for j, x in enumerate(sc["parallel"]["observed"])])
     s = similarity
-    pair_counts = t(
-        f"{s['possible']} profile pairs examined. {s['exact']} matched on every item and {s['near']} were "
-        f"near matches. Showing {len(s['pairs'])} pairs, ordered by the number of matching items.",
-        f"共检查 {s['possible']} 对角色，全部题目回答相同的有 {s['exact']} 对，高度相似的有 {s['near']} 对。"
-        f"按相同题目数降序列出 {len(s['pairs'])} 对。")
+
+    def complete_note(screen, scope):
+        if not screen["exact_eligible"]:
+            return scope + t("No pair answered every item substantively. Full agreement cannot be assessed.",
+                             "没有双方逐题均有效作答的角色对，无法判断全题一致性。")
+        return scope + t(f'{screen["exact"]} of {screen["exact_eligible"]} fully comparable pairs agreed throughout.',
+                         f'双方逐题均有效作答的 {screen["exact_eligible"]} 对中，有 {screen["exact"]} 对全部相同。')
+
+    pair_counts = complete_note(s, t(f'Whole form, {s["possible"]} pairs. ', f'整卷共检查 {s["possible"]} 对角色。'))
+    if s["near_eligible"]:
+        pair_counts += t(f' Of {s["near_eligible"]} other eligible pairs, {s["near"]} were near matches.',
+                         f'其他达到可比题数要求的 {s["near_eligible"]} 对中，高度相似的有 {s["near"]} 对。')
+    pair_counts += t(f' Showing {len(s["pairs"])} pairs, ordered by the number of matching items.',
+                     f'按相同题目数降序列出 {len(s["pairs"])} 对。')
     rule = t("A near match needs at least 10 comparable items and matching answers on ≥90% of all items. "
              "Blank, invalid and explicit opt-out answers never count as matches. Similar answers are left unchanged.",
              "高度相似须至少有 10 道可比题，且回答相同的题目占全部题目的 90% 及以上。"
@@ -419,6 +558,80 @@ def _present(questions, items, scales, similarity, n, t):
             ["角色 A", "角色 B", "相同 / 全部", "可比题数", "模式"]),
           [[p["a"], p["b"], f'{p["matched"]} / {s["items"]}', p["compared"],
             t("Identical", "完全相同") if p["exact"] else t("Near", "高度相似")] for p in s["pairs"]])
+    closed = s["closed"]
+    if closed:
+        note = complete_note(closed, t(f'{closed["items"]} closed items. ', f'共 {closed["items"]} 道封闭题。'))
+        if closed["near_eligible"]:
+            note += t(f' Of {closed["near_eligible"]} other eligible pairs, {closed["near"]} matched '
+                      'on ≥80% of all closed items.',
+                      f'其他达到可比题数要求的 {closed["near_eligible"]} 对中，有 {closed["near"]} 对'
+                      '相同回答占全部封闭题的 80% 及以上。')
+        sh = s["shared"]
+        if sh["eligible"]:
+            note += t(f' On jointly answered items, {sh["eligible"]} pairs qualified and the median '
+                      f'agreement was {_pct(sh["median"])}.',
+                      f'按共同有效封闭题比较时，符合条件的有 {sh["eligible"]} 对，重合率中位数为 {_pct(sh["median"])}。')
+        else:
+            note += t(' No pair met the joint coverage threshold. Agreement on shared items is unavailable.',
+                      '没有达到共同覆盖门槛的角色对，无法计算共同有效题重合率。')
+        notes.append(note)
+        table(t("Agreement on jointly answered closed items", "共同有效封闭题的重合率"),
+              t("For each pair, divide matching answers by closed items with substantive answers from both "
+                "profiles. Require ≥5 items and ≥60% of all closed items. Exclude skips, invalid entries and "
+                "opt-outs on either side. Compare entire multi-select sets. Pairs receive equal weight. "
+                "Quantiles use linear interpolation. The ≥80% count includes 100% matches. Agreement on "
+                "shared items need not extend to the entire form.",
+                "每对角色以双方均有效作答的封闭题数为分母，相同回答的题数为分子。至少 5 题且覆盖全部封闭题的 "
+                "60% 及以上。任一方跳过、无效、明确拒答或不适用的题不计入，多选按完整选项集合比较。"
+                "各对等权，分位数按线性插值计算。≥80% 对数包含 100% 的对数。共同有效题相同不代表整卷相同。"),
+              t(["Closed items", "Minimum shared", "Eligible / all pairs", "Median", "95th percentile",
+                 "Maximum", "Pairs ≥80%", "Pairs at 100%"],
+                ["封闭题数", "最少共同题数", "可比 / 全部角色对", "中位数", "第 95 百分位", "最高值",
+                 "≥80% 对数", "100% 对数"]),
+              [[sh["items"], sh["minimum_comparable"], f'{sh["eligible"]} / {sh["possible"]}',
+                _pct(sh["median"]), _pct(sh["p95"]), _pct(sh["maximum"]),
+                sh["ge80"] if sh["eligible"] else "—", sh["exact"] if sh["eligible"] else "—"]])
+        table(t("Agreement on closed items", "封闭题一致性"),
+              t("A separate screen uses all non-text items. Exact matches require complete answers. "
+                "Other pairs need at least 5 comparable items and agreement on ≥80% of all closed items. "
+                "Multi-select sets must match in full. Up to 200 pairs are listed.",
+                "单独比较所有非文本题。全部相同须双方均答全。其余角色对须至少有 5 道可比题，且相同回答占全部"
+                "封闭题的 80% 及以上。多选须整个选项集合相同。最多列出 200 对。"),
+              t(["Profile A", "Profile B", "Matched / closed", "Comparable", "Pattern"],
+                ["角色 A", "角色 B", "相同 / 封闭题", "可比题数", "模式"]),
+              [[p["a"], p["b"], f'{p["matched"]} / {closed["items"]}', p["compared"],
+                t("Identical", "完全相同") if p["exact"] else t("Near", "高度相似")] for p in closed["pairs"]])
+    text_items = s["text"]["items"]
+    if text_items:
+        repeated = sum(r["exact"] + r["near"] > 0 for r in text_items)
+        notes.append(t(f'Wording repeats or overlaps on {repeated} of {len(text_items)} open items. '
+                       'Review original answers in context. Similar wording can convey opposite meanings.',
+                       f'{len(text_items)} 道开放题中有 {repeated} 道出现重复或相近措辞。请结合上下文复核原回答，'
+                       '相似措辞也可能传达相反意思。'))
+    table(t("Repetition within each open item", "逐题检查开放回答的重复措辞"),
+          t("Normalize each answer with Unicode NFKC, case folding and retention of letters and numbers. "
+            "Compare all nonempty substantive keys within the item. For different keys of 10–2,000 characters "
+            "each, flag a Dice score ≥0.80. Repeated and near pairs are disjoint.",
+            "每题分别做 Unicode NFKC 规范化与大小写折叠，保留字母、汉字和数字。按处理后非空且排除拒答等情况的"
+            "回答计数。对规范化后不同且双方长度均为 10 至 2,000 字符的回答，Dice 系数达到 0.80 即标记为近似。两类不重复计数。"),
+          t(["Item", "Usable n", "Repeated / pairs", "10–2,000 chars n", "Near / eligible pairs"],
+            ["题号", "可比回答数", "重复 / 全部可比对", "长度达标数", "近似 / 可比异文对"]),
+          [[r["id"], r["n"], f'{r["exact"]} / {r["possible"]}', r["long_n"],
+            f'{r["near"]} / {r["near_eligible"]}'] for r in text_items])
+    table(t("Open answers to review", "开放回答复核示例"),
+          t("One normalized repeat and the closest near pair per item when present. Dice is twice the "
+            "shared count of adjacent character pairs divided by both counts combined. Count repeated "
+            "character pairs up to their smaller frequency. Look up profile IDs in the answer sheet.",
+            "每题各举一对规范化重复和最相近的异文（如有）。Dice 等于相邻双字符的共有次数之和乘以 2，再除以"
+            "两份回答的双字符总次数。相同双字符重复出现时按两边较小次数计入共有数。请按角色编号查阅作答明细。"),
+          t(["Item", "Profile A", "Profile B", "Pattern", "Shared bigrams", "Total bigrams", "Dice"],
+            ["题号", "角色 A", "角色 B", "模式", "共有双字符数", "双字符总数", "Dice"]),
+          [[r["id"], e["a"], e["b"], t("Repeat", "重复") if e["exact"] else t("Near", "近似"),
+            e.get("shared", "—"), e.get("total", "—"), "—" if e["exact"] else _fmt(e["dice"])]
+           for r in text_items for e in r["examples"]])
+    notes.append(t("Shared circumstances, short forms or few choices can produce natural agreement. "
+                   "These thresholds are review aids. They neither establish scale quality nor trigger changes to answers.",
+                   "共同处境、短问卷或选项较少均可带来自然一致。阈值仅提示人工复核，不能据此判定量表质量，也不会更改回答。"))
     return sections, notes
 
 
@@ -433,15 +646,32 @@ def summarize(data):
 
     questions, responses = _validate(data, t)
     items, groupings, tokens = [], {}, []
+    ids = [r["id"] for r in responses]
+    closed, repetition = [], []
     for q in questions:
-        item, scores, equality = _item(q, responses)
+        item, scores, equality, texts = _item(q, responses)
         items.append(item)
         tokens.append(equality)
+        if texts is None:
+            closed.append(equality)
+        else:
+            repetition.append(_repetition(q["id"], texts, ids))
         if q["type"] == "scale":
             name = q.get("construct", "").strip()
             groupings.setdefault(name, []).append((q["id"], scores))
     scales = [_scale(name, members) for name, members in groupings.items()]
-    similarity = _similarity(np.column_stack(tokens), [r["id"] for r in responses])
+    whole = _agreement_matrices(np.column_stack(tokens))
+    similarity = _similarity(whole, ids)
+    if closed:
+        matrices = whole if len(closed) == len(tokens) else _agreement_matrices(np.column_stack(closed))
+        similarity["closed"] = _similarity(matrices, ids, closed=True)
+        similarity["shared"] = _shared(matrices)
+    else:
+        similarity["closed"] = similarity["shared"] = None
+    similarity["text"] = {"items": repetition, "minimum_length": 10, "maximum_length": 2000,
+                          "minimum_dice": 0.8,
+                          "normalization": "NFKC, casefold, alphanumeric only",
+                          "comparison": "character bigram multiset Dice within items"}
     n = len(responses)
     sections, notes = _present(questions, items, scales, similarity, n, t)
     return {"synthetic": True, "n": n, "items": items, "scales": scales,

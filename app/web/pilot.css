@@ -36,6 +36,9 @@
 #plShell details[open]>summary{margin-bottom:10px}
 #plShell input:not([type=checkbox]),#plShell textarea,#plShell select{min-width:0;max-width:100%}
 #plSearch{width:min(310px,100%)}
+.pl-auto{padding:15px 18px;border-radius:12px;background:linear-gradient(112deg,#eaf7ff,#fcf8fc);border:1px solid #d1e7f5}
+.pl-auto strong{display:flex;align-items:center;gap:8px;color:var(--navy)}
+.pl-auto p{margin-top:6px;font-size:13px}
 #plShell progress{width:100%;accent-color:#247ca7}
 .pl-person,.pl-q{padding:17px 19px;background:white;border:1px solid var(--line);border-radius:14px;cursor:pointer;display:flex;flex-direction:column;gap:8px;font-weight:400;font-size:14px}
 .pl-person strong{font-size:16px}
