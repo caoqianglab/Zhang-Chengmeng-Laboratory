@@ -26,11 +26,30 @@ from smoke import ROOT, check, serve, test_bundle
 SUITES = (
     "workflow", "paired", "demand", "toolkit", "model-memory", "memory-121",
     "provenance-121", "review-state", "guide", "voices.spec", "analytics-patch",
-    "return-report", "session-patch", "memory-withdrawal",
+    "return-report", "session-patch", "memory-withdrawal", "pilot",
 )
 
 
+def pretest_forms(output):
+    from openpyxl import Workbook
+    from docx import Document
+    word, excel = Document(), Workbook()
+    table = word.add_table(rows=0, cols=3)
+    for row in [("Question","Type","Options"), ("Privacy?","scale","Low|Medium|High"),
+                ("Feedback?","text","")]:
+        for cell,value in zip(table.add_row().cells,row):
+            cell.text=value
+        excel.active.append(row)
+    word.save(output / "pilot.docx")
+    excel.save(output / "pilot.xlsx")
+
+
 def verify_exports(output):
+    for lang, suffix in (("en", "docx"), ("zh", "xlsx")):
+        with zipfile.ZipFile(output / ("pretest-"+lang+".zip")) as archive:
+            check(archive.testzip() is None and len(archive.namelist()) == 26, "Pretest ZIP")
+            check(sum(name.startswith("SYNTHETIC-P") and name.endswith(suffix)
+                      for name in archive.namelist()) == 24, "Pretest format")
     ns = {"w": "http://schemas.openxmlformats.org/wordprocessingml/2006/main"}
     for name in ("practice", "community", "toolkit", "Canada-analysis", "Canada-community"):
         with zipfile.ZipFile(output / (name + ".docx")) as archive:
@@ -56,6 +75,7 @@ def main():
         folder = Path(tmp).resolve()
         output = folder / "validation"
         output.mkdir()
+        pretest_forms(output)
         (folder / "examples").mkdir()
         for fixture in ("synthetic-effects.csv", "synthetic-paired.csv"):
             shutil.copyfile(ROOT / "examples" / fixture, folder / "examples" / fixture)

@@ -24,7 +24,7 @@ function help(){
  ['Models & findings','Use only non-identifying material with permission. The model tool supports local servers and remote providers. Choose project memories and prior turns explicitly. Use Add API key for a provider or custom endpoint. Inspect the packet before approving a request. Save verified findings, cite sources and provide a plain-language interpretation.'],
  ['Reports & privacy','Reports include exactly the sections in the preview. Review them for small cells, quoted text and identifying combinations before release. Encrypted project files protect stored content. CSV, Word and text exports are unencrypted. Keep files on trusted devices.'],
  ].map(([h,x])=>`<details><summary>${h}</summary>${x}</details>`).join('')}
- <p class="muted small">Zhang Chengmeng\'s Laboratory 1.7.0 · Research use. Clinical decisions require individual care and professional judgment.</p></div>`)
+ <p class="muted small">Zhang Chengmeng\'s Laboratory 1.8.0 · Research use. Clinical decisions require individual care and professional judgment.</p></div>`)
 }
 el('help').onclick=help
 P.register('home',(root,s)=>{
@@ -218,7 +218,7 @@ P.register('reports',(root,s)=>{
  }
  el('txt').onclick=()=>download(kind+'.txt',[s.title,...selected.map(r=>[r.heading,r.text,...(r.rows||[]).map(a=>a.join('\t'))].filter(Boolean).join('\n'))].join('\n\n'))
  el('audit').onclick=()=>download('Activity.csv','\uFEFF'+P.csv([['Time UTC','Action'],...s.log.map(x=>[x.when,x.event])]),'text/csv')
- el('manifest').onclick=()=>download('Analysis.json',JSON.stringify({version:'1.7.0',project:s.id,analyses:Object.values(s.quant).filter(x=>x&&x.digest).map(({digest,spec,sheet,delimiter,run,methods})=>({digest,spec,sheet,delimiter,run,methods})),toolkit:s.notes.filter(n=>n.analysis&&n.rows).map(n=>({finding:n.id,reviewed:ready(s,n),sources:n.refs,method:n.analysis.method,run:n.analysis.run,inputSHA256:n.analysis.inputSHA256}))},null,2),'application/json')
+ el('manifest').onclick=()=>download('Analysis.json',JSON.stringify({version:'1.8.0',project:s.id,analyses:Object.values(s.quant).filter(x=>x&&x.digest).map(({digest,spec,sheet,delimiter,run,methods})=>({digest,spec,sheet,delimiter,run,methods})),toolkit:s.notes.filter(n=>n.analysis&&n.rows).map(n=>({finding:n.id,reviewed:ready(s,n),sources:n.refs,method:n.analysis.method,run:n.analysis.run,inputSHA256:n.analysis.inputSHA256}))},null,2),'application/json')
  }
  render()
 })

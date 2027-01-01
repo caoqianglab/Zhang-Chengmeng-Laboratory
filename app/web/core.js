@@ -15,8 +15,8 @@ function parse(text,sep=','){
  if(quotes)throw Error('A quoted field is unfinished.');if(v||r.length)rows.push([...r,v]);return rows
 }
 function file64(file){return new Promise((ok,fail)=>{let r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.onerror=()=>fail(Error('Could not read this file.'));r.readAsDataURL(file)})}
-async function api(path,payload={}){let res;try{res=await fetch('/api/'+path,{method:'POST',headers:{'Content-Type':'application/json','X-Prism':document.querySelector('meta[name=prism]').content},body:JSON.stringify(payload)})}catch{throw Error('Local session unreachable. Save your project and relaunch Zhang Chengmeng\'s Laboratory.')}
- if(res.ok&&path==='report')return res.blob()
+async function api(path,payload={}){let res;try{res=await fetch('/api/'+path,{method:'POST',keepalive:path==='pilot/stop',headers:{'Content-Type':'application/json','X-Prism':document.querySelector('meta[name=prism]').content},body:JSON.stringify(payload)})}catch{throw Error('Local session unreachable. Save your project and relaunch Zhang Chengmeng\'s Laboratory.')}
+ if(res.ok&&(path==='report'||path==='pilot/export'))return res.blob()
  let obj=await res.json();if(!res.ok)throw Error(obj.error||'Local request failed.');return obj}
 function show(html){let d=el('dialog');if(d.open)d.close();d.innerHTML=html;d.showModal();d.querySelectorAll('[data-cancel]').forEach(b=>b.onclick=()=>d.close());return d}
 function header(){el('project').innerHTML=icon('folder-open')+'<span>'+esc(s.title)+'</span>'+(dirty?'<b title="Unsaved changes" style="color:#bd4a7d">•</b>':'')+icon('chevron-down');el('local').innerHTML=icon(live?'shield-check':'wifi-off')+'<span class="lbl">'+(live?'Local session':'Disconnected')+'</span>';el('local').classList.toggle('off',!live)}
@@ -54,6 +54,7 @@ const nav=[
  ['screen','Evidence review','list-filter','Screen records and connect each extracted finding to its source.'],
  'Analyze',['identity','Response audit','list-checks','Preserve multiple self-descriptions and compare which responses enter each denominator.'],
  ['data','Data analysis','chart-no-axes-combined','Explore distributions, compare outcomes and examine intersecting groups.'],
+ ['pilot','Survey pilot','list-checks','Explore how 200 fictional adults might interpret a questionnaire.'],
  ['paired','Paired reports','blend','Study two experiences that can coexist. Check what can be learned from the published percentages.'],
  ['synthesis','Meta-analysis','chart-no-axes-column','Synthesize comparable effects and check how each study affects the estimate.'],
  ['voices','Qualitative lab','messages-square','Interpret authorized excerpts with a codebook, independent coding and joint displays.'],
@@ -67,7 +68,7 @@ function refresh(){
  const [title,,caption]=info[active];document.title=title+' · Zhang Chengmeng\'s Laboratory';header()
  el('nav').querySelectorAll('a').forEach(a=>{a.classList.toggle('active',a.hash==='#'+active);if(a.hash==='#'+active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})
  document.body.classList.remove('show-nav');let root=el('main');root.innerHTML=(active==='home'?'':'<div class="page-intro"><h1>'+esc(title)+'</h1><p>'+esc(caption)+'</p></div>')+'<div id="mount"></div>'
- if(pages[active])pages[active](el('mount'),s)
+ if(pages[active]){pages[active](el('mount'),s);if(active==='home')P.pilotEntry?.(el('mount'))}
  else el('mount').textContent='Component unavailable. Reopen the full application.'
 }
 function go(page){if(page===active)refresh();else location.hash=page}
@@ -83,7 +84,7 @@ function project(fresh=false){
  d.querySelector('form').onsubmit=e=>{e.preventDefault();let t=el('studyTitle').value.trim();if(!t)return el('studyTitle').focus()
  if(fresh&&dirty&&!confirm('Replace the unsaved study in this tab? Save a copy first if you want to keep it.'))return
  q.title=t;q.question=el('studyQuestion').value.trim();q.area=el('studyArea').value.trim()
- if(fresh){openRequest++;s=q;onchange?.()}save(fresh?'Study created':'Study details updated');d.close();go('home')}
+ if(fresh){openRequest++;s=q;P.pilotReset?.();onchange?.()}save(fresh?'Study created':'Study details updated');d.close();go('home')}
 }
 const enc=new TextEncoder(),decode=new TextDecoder('utf-8',{fatal:true})
 function keyOf(pass,salt){return crypto.subtle.importKey('raw',enc.encode(pass),'PBKDF2',false,['deriveKey']).then(k=>crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',iterations:600000,salt},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt']))}
@@ -139,12 +140,12 @@ async function openFile(f){
  try{doc=JSON.parse(data,safe)}catch{throw Error('Invalid project file. Check that the download finished.')}
  if(!doc||doc.format!=='prism-1')throw Error('Select a .prism project from Zhang Chengmeng\'s Laboratory.')
  function safe(k,v){return ['__proto__','constructor','prototype'].includes(k)?undefined:v}
- function load(q){if(token!==openRequest)return;validate(q);if(dirty&&!confirm('Replace unsaved changes in this tab?'))return;if(el('dialog').open)el('dialog').close();s=q;dirty=false;onchange?.();go('home');toast('Project opened.')}
+ function load(q){if(token!==openRequest)return;validate(q);if(dirty&&!confirm('Replace unsaved changes in this tab?'))return;if(el('dialog').open)el('dialog').close();s=q;dirty=false;P.pilotReset?.();onchange?.();go('home');toast('Project opened.')}
  if(doc.ciphertext){let d=show('<form class="stack"><h2>Unlock project</h2><label class="field">Passphrase<input type="password" required autofocus id="unlock" autocomplete="off"></label><p role="alert"></p><div class="row"><button type="button" data-cancel>Cancel</button><button class="primary">Unlock</button></div></form>')
  d.querySelector('form').onsubmit=async e=>{e.preventDefault();let b=e.submitter;b.disabled=true;try{let k=await keyOf(el('unlock').value,bytes(doc.salt)),data=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes(doc.iv)},k,bytes(doc.ciphertext));if(d.open&&d.contains(b)){load(JSON.parse(decode.decode(data),safe));d.close()}}catch{if(d.open&&d.contains(b))d.querySelector('[role=alert]').textContent='Check the passphrase and the integrity of the file.'}finally{b.disabled=false}}}
  else load(doc.project)}catch(err){if(token===openRequest)toast(err.message,'error')}
 }
-async function status(){try{const res=await api('status');system=res.system;live=true}catch{live=false}header()}
+async function status(){try{const res=await api('status');system=res.system;live=true}catch{live=false;P.forgetKeys?.()}header()}
 function init(){
  document.querySelector('.skip').onclick=e=>{e.preventDefault();el('main').focus({preventScroll:true});window.scrollTo(0,0)}
  el('nav').innerHTML=nav.map(x=>Array.isArray(x)?'<a href="#'+x[0]+'">'+icon(x[2])+x[1]+'</a>':'<div class="section">'+x+'</div>').join('')
@@ -152,7 +153,7 @@ function init(){
  el('open').onclick=()=>el('projectFile').click();el('projectFile').onchange=e=>{openFile(e.target.files[0]);e.target.value=''}
  el('save').onclick=saveAs;el('project').onclick=()=>project();el('menu').onclick=()=>document.body.classList.toggle('show-nav');el('cover').onclick=el('nav').onclick=()=>document.body.classList.remove('show-nav')
  el('local').onclick=()=>{let d=show(`<div class="stack"><h2>Local session</h2><p>This tab holds your project in memory. Save before refreshing or closing. You can encrypt the project file. Reports and spreadsheets are unencrypted.</p><p>Online searches send the terms you submit. Model calls send the packet you authorize. Avoid identifiable records and confirm permissions before sharing any text. No analytics or cloud sync.</p><p>Close the tab to end work. The local service exits after 30 minutes without a heartbeat. Stop it immediately only if you are done in every tab.</p><div class="row"><button class="danger" id="stop">Stop local service</button><button data-cancel>Close</button></div></div>`)
- el('stop').onclick=async()=>{if(!confirm('Stop service for all tabs? Download unsaved projects before closing.'))return;try{await api('shutdown');d.close();live=false;header();toast('Service stopped. Close this tab when ready.')}catch(err){toast(err.message,'error')}}}
+ el('stop').onclick=async()=>{if(!confirm('Stop service for all tabs? Download unsaved projects before closing.'))return;try{P.forgetKeys?.();await api('shutdown');d.close();live=false;header();toast('Service stopped. Close this tab when ready.')}catch(err){toast(err.message,'error')}}}
  el('dialog').addEventListener('close',()=>{if(!el('dialog').open)el('dialog').replaceChildren()})
  window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}})
  window.addEventListener('hashchange',()=>{if(el('dialog').open)el('dialog').close();refresh();window.scrollTo(0,0);el('main').focus({preventScroll:true})})

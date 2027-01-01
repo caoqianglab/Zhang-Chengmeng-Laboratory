@@ -15,7 +15,7 @@ const opts=(map,val)=>Object.entries(map).map(([k,n])=>`<option value="${k}" ${k
 const defaults={wire:'chat',auth:'bearer',endpoint:'',header:'X-API-Key',template:'{\n  "model": "{model}",\n  "system": "{system}",\n  "prompt": "{message}"\n}',responsePath:'output.text'}
 const sensitive=t=>/\b(?:sk-[\w-]{14,}|AIza[\w-]{28,}|Bearer\s+[\w.-]{12,})|[^\s@]+@[^\s@]+\.\w+/i.test(t)
 P.sensitiveInput=sensitive
-P.connection=(u,update)=>{
+P.connection=(u,update,onPilot)=>{
  u.config??={...defaults}
  const custom=()=>u.provider==='custom'
  const endpoint=()=>custom()?u.config.endpoint:vendors[u.provider][2]
@@ -86,10 +86,12 @@ P.connection=(u,update)=>{
     if(sensitive(JSON.stringify(config))||(key.length>=8&&JSON.stringify(config).includes(key)))return fail('Remove credentials or personal addresses from the configuration.')
     u.config=config
    }
+   if(onPilot){const connection={provider:v,model:val('Model'),key,...(v==='custom'?config:{})};field('Key').value='';d.close();onPilot(connection);return}
    el('aiVendor').value=u.provider=v;el('aiModel').value=val('Model');el('aiKey').value=key
    field('Key').value='';d.close();update()
   }
  }
+ if(onPilot){open(false);return}
  el('aiConnect').onclick=()=>open(true)
  el('aiSetup').onclick=()=>open(false)
  el('aiModel').addEventListener('input',()=>{if(endpoint().includes('{model}'))el('aiKey').value=''})

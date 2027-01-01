@@ -31,7 +31,7 @@ assert(/^http:\/\/127\.0\.0\.1:\d+\/$/.test(url))
           .every(n=>getComputedStyle(n).fontFamily.startsWith('FangSong'))
     })
     const pages=await $('#nav a').evaluateAll(a=>a.map(x=>x.hash))
-    assert.equal(pages.length,15)
+    assert.equal(pages.length,16)
     for(const width of [1440,1024,390]) {
       await page.setViewportSize({width,height:900})
       for(const hash of pages) {
@@ -104,6 +104,6 @@ assert(/^http:\/\/127\.0\.0\.1:\d+\/$/.test(url))
     await open(en)
     assert.equal(await page.evaluate(()=>P.state().question),'Study · What is the denominator?')
     assert.deepEqual(errors,[])
-    console.log('PASS 15 Chinese pages at 3 widths, bilingual footers, Chinese → English → Chinese project')
+    console.log('PASS 16 Chinese pages at 3 widths, bilingual footers, Chinese → English → Chinese project')
   } finally {await browser.close()}
 })().catch(e=>{console.error(e);process.exit(1)})

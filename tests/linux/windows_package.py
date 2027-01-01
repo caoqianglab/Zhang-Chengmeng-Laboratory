@@ -15,7 +15,7 @@ def main():
     cases = json.loads((ROOT / "tests/methods_reference.json").read_text("utf-8"))["methods"]
     with tempfile.TemporaryDirectory(prefix="Windows parity ") as tmp:
         version, _ = exercise([str(exe)], Path(tmp), os.environ.copy(), cases, reference, "Windows build")
-    check(version == "1.7.0", "Unexpected release")
+    check(version == "1.8.0", "Unexpected release")
     dest = ROOT / "dist"
     dest.mkdir(exist_ok=True)
     folder = f"ZCL-{version}-Windows-x64"
@@ -29,7 +29,7 @@ def main():
             check(src.is_relative_to(ROOT) and hashlib.sha256(src.read_bytes()).hexdigest() == digest, name)
             out.write(src, folder + "/" + name)
     with zipfile.ZipFile(archive) as result:
-        check(result.testzip() is None and len(result.namelist()) == 54, "Incomplete Windows archive")
+        check(result.testzip() is None and len(result.namelist()) == 1 + len(manifest.splitlines()), "Incomplete Windows archive")
     digest = hashlib.sha256(archive.read_bytes()).hexdigest()
     (dest / (archive.name + ".sha256")).write_text(digest + "  " + archive.name + "\n",
                                                      encoding="ascii", newline="\n")

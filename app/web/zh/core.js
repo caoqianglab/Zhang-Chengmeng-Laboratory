@@ -15,8 +15,8 @@ function parse(text,sep=','){
  if(quotes)throw Error('有字段缺少结束引号。');if(v||r.length)rows.push([...r,v]);return rows
 }
 function file64(file){return new Promise((ok,fail)=>{let r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.onerror=()=>fail(Error('无法读取此文件。'));r.readAsDataURL(file)})}
-async function api(path,payload={}){let res;try{res=await fetch('/api/'+path,{method:'POST',headers:{'Content-Type':'application/json','X-ZCL-Language':'zh-CN','X-Prism':document.querySelector('meta[name=prism]').content},body:JSON.stringify(payload)})}catch{throw Error('无法连接本地服务。请保存项目后重新启动张橙萌的实验室。')}
- if(res.ok&&path==='report')return res.blob()
+async function api(path,payload={}){let res;try{res=await fetch('/api/'+path,{method:'POST',keepalive:path==='pilot/stop',headers:{'Content-Type':'application/json','X-ZCL-Language':'zh-CN','X-Prism':document.querySelector('meta[name=prism]').content},body:JSON.stringify(payload)})}catch{throw Error('无法连接本地服务。请保存项目后重新启动张橙萌的实验室。')}
+ if(res.ok&&(path==='report'||path==='pilot/export'))return res.blob()
  let obj=await res.json();if(!res.ok)throw Error(obj.error||'本地请求失败。');return obj}
 function show(html){let d=el('dialog');if(d.open)d.close();d.innerHTML=html;d.showModal();d.querySelectorAll('[data-cancel]').forEach(b=>b.onclick=()=>d.close());return d}
 function header(){el('project').innerHTML=icon('folder-open')+'<span>'+esc(s.title)+'</span>'+(dirty?'<b title="更改尚未保存" style="color:#bd4a7d">•</b>':'')+icon('chevron-down');el('local').innerHTML=icon(live?'shield-check':'wifi-off')+'<span class="lbl">'+(live?'本地会话':'连接已断开')+'</span>';el('local').classList.toggle('off',!live)}
@@ -54,6 +54,7 @@ const nav=[
  ['screen','证据评阅','list-filter','筛选文献，逐项关联提取的研究发现与原始出处。'],
  '分析',['identity','应答核查','list-checks','保留多项自我描述，比较不同分母所纳入的回答。'],
  ['data','数据分析','chart-no-axes-combined','探索数据分布，比较结局，分析多种特征交叉形成的群体。'],
+ ['pilot','问卷预试','list-checks','用 200 个虚构成年角色探索问卷题意、选项覆盖和作答差异。'],
  ['paired','配对应答','blend','研究可能同时发生的两种经历，判断已发表的百分比能支持哪些结论。'],
  ['synthesis','荟萃分析','chart-no-axes-column','合并可比较的效应量，并检验各项研究对合并估计的影响。'],
  ['voices','质性研究','messages-square','利用编码手册、独立编码和联合展示解读获准使用的摘录。'],
@@ -67,7 +68,7 @@ function refresh(){
  const [title,,caption]=info[active];document.title=title+' · 张橙萌的实验室';header()
  el('nav').querySelectorAll('a').forEach(a=>{a.classList.toggle('active',a.hash==='#'+active);if(a.hash==='#'+active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})
  document.body.classList.remove('show-nav');let root=el('main');root.innerHTML=(active==='home'?'':'<div class="page-intro"><h1>'+esc(title)+'</h1><p>'+esc(caption)+'</p></div>')+'<div id="mount"></div>'
- if(pages[active])pages[active](el('mount'),s)
+ if(pages[active]){pages[active](el('mount'),s);if(active==='home')P.pilotEntry?.(el('mount'))}
  else el('mount').textContent='组件不可用，请重新打开完整的应用程序。'
 }
 function go(page){if(page===active)refresh();else location.hash=page}
@@ -83,7 +84,7 @@ function project(fresh=false){
  d.querySelector('form').onsubmit=e=>{e.preventDefault();let t=el('studyTitle').value.trim();if(!t)return el('studyTitle').focus()
  if(fresh&&dirty&&!confirm('要替换本标签页中尚未保存的研究吗？如需保留，请先保存副本。'))return
  q.title=t;q.question=el('studyQuestion').value.trim();q.area=el('studyArea').value.trim()
- if(fresh){openRequest++;s=q;onchange?.()}save(fresh?'已创建研究':'已更新研究信息');d.close();go('home')}
+ if(fresh){openRequest++;s=q;P.pilotReset?.();onchange?.()}save(fresh?'已创建研究':'已更新研究信息');d.close();go('home')}
 }
 const enc=new TextEncoder(),decode=new TextDecoder('utf-8',{fatal:true})
 function keyOf(pass,salt){return crypto.subtle.importKey('raw',enc.encode(pass),'PBKDF2',false,['deriveKey']).then(k=>crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',iterations:600000,salt},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt']))}
@@ -139,12 +140,12 @@ async function openFile(f){
  try{doc=JSON.parse(data,safe)}catch{throw Error('项目文件无效，请确认已完整下载。')}
  if(!doc||doc.format!=='prism-1')throw Error('请选择张橙萌的实验室创建的 .prism 项目文件。')
  function safe(k,v){return ['__proto__','constructor','prototype'].includes(k)?undefined:v}
- function load(q){if(token!==openRequest)return;validate(q);if(dirty&&!confirm('要替换本标签页中尚未保存的更改吗？'))return;if(el('dialog').open)el('dialog').close();s=q;dirty=false;onchange?.();go('home');toast('已打开项目。')}
+ function load(q){if(token!==openRequest)return;validate(q);if(dirty&&!confirm('要替换本标签页中尚未保存的更改吗？'))return;if(el('dialog').open)el('dialog').close();s=q;dirty=false;P.pilotReset?.();onchange?.();go('home');toast('已打开项目。')}
  if(doc.ciphertext){let d=show('<form class="stack"><h2>解锁项目</h2><label class="field">加密口令<input type="password" required autofocus id="unlock" autocomplete="off"></label><p role="alert"></p><div class="row"><button type="button" data-cancel>取消</button><button class="primary">解锁</button></div></form>')
  d.querySelector('form').onsubmit=async e=>{e.preventDefault();let b=e.submitter;b.disabled=true;try{let k=await keyOf(el('unlock').value,bytes(doc.salt)),data=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes(doc.iv)},k,bytes(doc.ciphertext));if(d.open&&d.contains(b)){load(JSON.parse(decode.decode(data),safe));d.close()}}catch{if(d.open&&d.contains(b))d.querySelector('[role=alert]').textContent='请检查口令是否正确、文件是否完整。'}finally{b.disabled=false}}}
  else load(doc.project)}catch(err){if(token===openRequest)toast(err.message,'error')}
 }
-async function status(){try{const res=await api('status');system=res.system;live=true}catch{live=false}header()}
+async function status(){try{const res=await api('status');system=res.system;live=true}catch{live=false;P.forgetKeys?.()}header()}
 function init(){
  document.querySelector('.skip').onclick=e=>{e.preventDefault();el('main').focus({preventScroll:true});window.scrollTo(0,0)}
  el('nav').innerHTML=nav.map(x=>Array.isArray(x)?'<a href="#'+x[0]+'">'+icon(x[2])+x[1]+'</a>':'<div class="section">'+x+'</div>').join('')
@@ -152,7 +153,7 @@ function init(){
  el('open').onclick=()=>el('projectFile').click();el('projectFile').onchange=e=>{openFile(e.target.files[0]);e.target.value=''}
  el('save').onclick=saveAs;el('project').onclick=()=>project();el('menu').onclick=()=>document.body.classList.toggle('show-nav');el('cover').onclick=el('nav').onclick=()=>document.body.classList.remove('show-nav')
  el('local').onclick=()=>{let d=show(`<div class="stack"><h2>本地会话</h2><p>本标签页将项目保存在内存中。刷新或关闭前请先保存。项目文件可以加密，报告和电子表格未加密。</p><p>在线检索会发送你提交的检索词。调用模型时只发送你授权的内容。请移除可识别身份的信息，分享前确认已获许可。软件不收集使用数据，也不自动同步至云端。</p><p>关闭标签页即可结束当前工作。连续 30 分钟未收到心跳信号后，本地服务将退出。请在所有标签页完成工作后再手动停止服务。</p><div class="row"><button class="danger" id="stop">停止本地服务</button><button data-cancel>关闭</button></div></div>`)
- el('stop').onclick=async()=>{if(!confirm('要停止所有标签页的本地服务吗？关闭前请先下载尚未保存的项目。'))return;try{await api('shutdown');d.close();live=false;header();toast('服务已停止，可以关闭本标签页。')}catch(err){toast(err.message,'error')}}}
+ el('stop').onclick=async()=>{if(!confirm('要停止所有标签页的本地服务吗？关闭前请先下载尚未保存的项目。'))return;try{P.forgetKeys?.();await api('shutdown');d.close();live=false;header();toast('服务已停止，可以关闭本标签页。')}catch(err){toast(err.message,'error')}}}
  el('dialog').addEventListener('close',()=>{if(!el('dialog').open)el('dialog').replaceChildren()})
  window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}})
  window.addEventListener('hashchange',()=>{if(el('dialog').open)el('dialog').close();refresh();window.scrollTo(0,0);el('main').focus({preventScroll:true})})

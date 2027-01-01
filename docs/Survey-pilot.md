@@ -1,0 +1,214 @@
+# Questionnaire pretesting with simulated profiles
+
+[中文版](#中文使用指南) · [Profile design](Pilot-profiles.md) · [Model connections](Models-and-data.md)
+
+A question about the privacy of a video appointment may assume that everyone who wants one can find a quiet room. A question about missed appointments may give someone who never booked a visit no way to answer. The pretest makes these assumptions easier to spot before a questionnaire reaches participants.
+
+The workbench contains 200 fictional adult profiles with different circumstances in China. Some describe reliable support. Others describe family pressure, coercive attempts to change gender identity or confinement. The scenarios are written for questionnaire review. **All answers are synthetic.** Their distribution cannot establish a population estimate, consent, lived experience, reliability or validity in people. Keep a separate record of community review and any subsequent participant study.
+
+## A first run
+
+1. In **Profiles**, select a few contrasting profiles. For example, P001 shares a room, P006 shares a phone and P007 has reasons to approach counselling cautiously. Read the descriptions before selecting them and press **Apply selection**.
+2. In **Questionnaire**, import a blank DOCX or XLSX. Check every item, response choice and skip instruction. The example below fits on one worksheet.
+3. Use **Connect API key** at the top of the window. Select a provider, check the destination and enter the exact model ID. Local models require a running compatible server. In **Pretest**, review the outgoing prompt and estimated call count before approving the batch and selecting **Run pretest**.
+4. In **Results**, compare the missing, declined and substantive responses. Inspect individual forms, download the ZIP and note the wording you plan to revise. Save the archive before closing the workbench.
+
+### An example worksheet
+
+Use one row per item. In the last column, separate choices with a vertical bar. Leave the choices cell empty for free text. The following example tests whether a form distinguishes access from privacy.
+
+| ID | Question | Type | Options |
+|---|---|---|---|
+| 1 | In the past four weeks, did you try to arrange a video appointment? | single | Yes &#124; No &#124; Prefer not to answer |
+| 2 | If you selected Yes in Q1, what made booking difficult? Select all that apply. | multi | Finding a private space &#124; Device access &#124; Cost &#124; Other &#124; No difficulty |
+| 3 | If you selected Yes in Q1, how much control did you have over who could hear you? | scale | None &#124; A little &#124; Some &#124; A lot &#124; Full control &#124; Not applicable |
+| 4 | What wording would make the previous questions easier to answer? | text | |
+
+To try the same form in Word, copy the table as an editable table, or use numbered paragraphs with lettered choices on separate lines. In Excel, alternatives include **Question**, **Type**, **Option A**, **Option B** and **Option C** as distinct columns. For a rating matrix, put **Question** in the first column and the ordered categories across the rest of the header row.
+
+The example has one ordinal item. Review its category use and skip patterns. It has no multi-item scale to score. When a real instrument contains several items for one construct, give them the same construct label and verify every reverse-keyed item.
+
+## 1. Profiles and sampling
+
+A profile identifier such as P006 always refers to a fictional scenario in the current profile revision. Review the [profile notes](Pilot-profiles.md) when choosing the range of circumstances to cover. Filters narrow the eligible frame. Multiple values within a field are alternatives, and different fields must all match. The fields are identity group, age band (18–24, 25–34, 35+), region, setting, support and recorded experience. An experience left unspecified in a sketch does not rule it out.
+
+For a first pass, try a small manual set or a maximum-variation draw. For a comparison of wording, save the selected IDs and hold the sampling frame, instructions, model and scoring rules constant. The sampling seed is an integer from 0 to 4,294,967,295. It controls selection within the local frame. Repeating a model request may produce different wording or choices.
+
+| Method | What to set and what it selects |
+|---|---|
+| Manual | Choose distinct eligible IDs. |
+| All eligible profiles | Use **All 200** to clear the filters and include the full panel. |
+| Simple random | Draw *n* distinct eligible profiles with equal probability. |
+| Systematic | Order by ID or age, then take *n* evenly spaced positions from a random start. |
+| Proportional stratification | Choose a grouping field. Divide *n* among strata in proportion to eligible counts. |
+| Equal allocation | Distribute *n* as evenly as available stratum sizes allow. |
+| Quota | Enter a nonnegative integer per eligible stratum. The sum determines the draw size. No stratum can exceed its available count. |
+| Neyman allocation | Supply a nonnegative anticipated standard deviation for each stratum. Allocation is proportional to eligible count times that value. |
+| Sequential weighted draw without replacement | Assign a size or weight per profile or stratum. Draw according to remaining weights and remove each selected profile. |
+| Uniform sampling with replacement | Take *n* equal-probability draws. IDs can recur. |
+| Weighted sampling with replacement | Take *n* draws using the supplied profile or stratum weights. IDs can recur. |
+| Cluster | Choose a grouping field and a number of clusters. Include all profiles in the selected clusters. |
+| Two-stage | Select clusters, then draw up to the requested count per cluster. |
+| Maximum variation | Start with a random profile. Add profiles whose nearest selected neighbour differs on the most of the six fields. |
+| Bernoulli | Set an inclusion probability greater than 0 and at most 1. Each eligible profile has a separate draw. A draw may be empty. |
+| Snowball | Supply starting IDs and a fictional referral list. Traverse new links until the target or the reachable set is exhausted. |
+| Convenience | Take the first *n* in frame order. Useful for a quick check of file parsing and model output. |
+
+For methods with an editable JSON field, keep the field names shown by the interface. For example, with all three support categories eligible, `{"high":2,"mixed":3,"low":3}` assigns eight quota places. For a fictional referral graph, choose P001 as a starting ID and try `{"P001":["P006","P007"]}` with all three IDs eligible and a target of three.
+
+Use a target size from 1 to 200 where applicable. For sampling without replacement, stay within the eligible pool. Positive weights range from 0.000001 to 1,000,000. A weight of zero excludes a unit, and at least one weight must be positive. A stratum weight in a weighted draw applies to each eligible member. For example, a weight of 2 on a group of five gives that group a total starting weight of 10.
+
+The audit distinguishes draw order, repeated draws, distinct IDs and completed forms. A profile drawn three times receives **one** questionnaire. Analysis uses each returned profile once, without survey weights. No method here converts the profile library into a representative sample.
+
+## 2. Questionnaire preparation
+
+Use a **blank** local form with no participant information, contact details, credentials, links or embedded files. The parser extracts editable candidate questions. Keep the original blank file for comparison.
+
+- Supported inputs are unencrypted DOCX and XLSX files up to **8 MiB**. Convert older DOC and XLS files first. Macros, external relationships and embedded objects are rejected. Scanned pages and pictures require transcription into editable text.
+- Word import reads body paragraphs and tables. Excel import reads visible worksheets in workbook order. Hidden rows and columns and formula cells are skipped. Use literal text for all prompts and choices. The parser reads up to 64 visible worksheets, 256 columns and 60,000 cells. Package expansion limits also apply.
+- Review 1–200 items. Each stem can contain up to 1,200 characters. Closed items need 2–50 distinct choices of up to 240 characters each. All stems and choices together can contain up to 65,000 characters. Use at most 1,000 characters in the shared instructions and 80 in a construct name.
+- Confirm the type of each item. Single choice accepts one category, multiple choice accepts a set, ordinal scales use the displayed order and text accepts an open response. Confirm that response choices have not become questions or headings. Recheck all references to Q1, Q2 and later items after inserting or removing rows.
+- Put recall windows and skip rules in the relevant prompts. Keep dependent items together. A model interprets these rules in language. Compare its answers against them, especially when a branch spans several blocks. Preserve explicit options to decline, self-describe or indicate that a question does not apply.
+
+## 3. Pretest and data handling
+
+**Connect API key** opens the connection settings. Enter a key in the designated field, never in the questionnaire, model name or shared instructions. Check the host, provider policy and expected costs. A custom JSON connection must include both `{system}` and `{message}`. The pilot holds its key in memory for the batch. It clears the connection when the batch ends. You can also select **Clear connection** before running. Project and pretest exports omit the key. Close the application when finished. A provider may retain requests under its own policy.
+
+File parsing and sampling run locally. Once the batch is approved, each request sends a single fictional profile, shared directions, a block of questions, a reminder and a bounded excerpt of that profile’s recent answers to the chosen destination. The original Office file and other profiles’ responses stay out of that request. The model is asked to respect the profile’s circumstances and boundaries. Agreement is allowed. The workbench reports similar patterns without editing answers to manufacture differences.
+
+The context settings are **4,096, 8,192, 16,384 and 32,768**. The planner estimates space conservatively using UTF-8 bytes and reserves room for the profile, directions, recent answers and output. A block contains at most 12 whole items. Shorten an oversized item or increase the setting within the model’s supported window. Each block repeats the scenario and notes how many earlier items are omitted. A long-distance skip rule can fall outside this excerpt.
+
+Choose a concurrency limit of 1, 2, 4, 8, 16 or 24. The default of 4 leaves room for slower connections. Check the service's quota and costs before increasing concurrency. Runs pause on access or rate errors, or after repeated failures. A new connection is needed to resume. A ZIP can contain up to four million answer characters. Split long free-text tests into smaller panels.
+
+The initial number of requests is the number of distinct selected profiles times the number of blocks. For example, 8 profiles and 3 blocks start at 24 calls. Invalid or truncated multi-item responses may be split into smaller requests with up to eight extra requests per profile. This can increase cost. **Stop** waits for an in-flight request to finish. With an unchanged batch and some completed forms, reconnect and select **Run missing profiles** to resume. Inspect the completed IDs and call counts in the audit before interpreting results. Download completed forms before changing the questionnaire, sample or context settings.
+
+## 4. Results and revision
+
+| Diagnostic | Reading the output |
+|---|---|
+| Item coverage | Check completed forms, blanks, invalid responses, explicit opt-outs and scored observations separately. A blank may reflect a skip rule. A selected refusal is a recorded category. |
+| Choice shares | The denominator is valid responses to that item, including valid opt-out categories. Multiple selections can sum to more than 100%. |
+| Floor and ceiling | For a scored item, inspect the proportions at the lowest and highest ordered ranks after reverse coding. Recognised opt-outs are excluded from scoring. |
+| Scale consistency | Group ordinal items by construct. Use complete forms for that construct. Review raw and standardised Cronbach’s α, odd–even correlation and the Spearman–Brown adjustment for equal-length halves. At least two items and three complete forms are required. An unavailable estimate is displayed as a dash. |
+| Item review | Corrected item–rest correlation compares an item with the sum of the others. The recalculated α after removal uses the same complete forms. Examine polarity, item content and repeated wording before editing. |
+| Structure | KMO and the component screen require at least three items, 20 complete forms, more forms than items and a usable correlation matrix. Parallel analysis uses up to 30 items, 199 independent within-item permutations and seed 3719. Leading observed eigenvalues must exceed the corresponding 190th ordered values. |
+| Similarity | Exact matches require substantive agreement on every item. Near matches need at least 10 comparable items and agreement on at least 90% of all items. Blank, invalid and explicit opt-out responses never produce matches. Counts cover all pairs. Up to 200 pairs are listed. |
+
+For the example above, examine whether anyone selected both “No difficulty” and a barrier in Q2. If so, make the exclusivity rule clearer. Inspect anyone who answered Q3 after reporting no booking attempt. Consider moving the screening instruction closer to Q3. These checks identify wording and routing questions to discuss with community partners.
+
+### Download and verification
+
+The ZIP includes a newly generated DOCX or XLSX for every completed profile in the same file format as the input. Each carries a simulation label. The layout is rebuilt from the reviewed questions so original document metadata, hidden objects and formulas are left behind.
+
+- **SYNTHETIC-summary.xlsx** contains a reading guide, settings, item codebook, ordered choices, response rows and diagnostics. Very long cells have a separate reading view.
+- **SYNTHETIC-summary.json** records the simulation notice, item definitions, diagnostics, sampling details, model identifiers, call counts and SHA-256 checksums for the other archive files.
+- A batch can contain up to four million answer characters. The ZIP limit is 64 MiB. Use smaller batches for long questionnaires. Keep the synthetic labels and archive separate from any data collected from people.
+
+
+---
+
+# 中文使用指南
+
+[English](#questionnaire-pretesting-with-simulated-profiles) · [角色设计依据](Pilot-profiles.md) · [模型连接](Models-and-data.md)
+
+“视频问诊时，你有隐私吗？”这道题隐含了两个前提。答题者曾经尝试预约，也有可供选择的通话空间。若有人与家人共用手机，或从未预约成功，现有选项能否容纳这种处境？问卷预试可以帮助研究团队在正式发放前发现这些问题。
+
+工作台内置 200 位生活在中国不同地区的虚构成年角色。有人拥有稳定的支持网络，也有人经历过家庭施压、强制改变性别认同的干预或机构限制。**所有回答均为合成模拟。** 它们不能代表真人经历、知情同意或人群分布，也不能确立问卷在真实人群中的信度与效度。请另行记录社群审阅意见和后续的真人研究结果。
+
+## 首次使用
+
+1. 在**角色与抽样**中选几位处境不同的角色。可先读读 P001、P006 和 P007 的介绍。这三位角色分别面临宿舍隐私、共用手机及既往不良咨询经历带来的不同问题。勾选后点击**应用抽样**。
+2. 在**问卷**中导入空白 DOCX 或 XLSX 文件，逐题核对题干、选项和跳题条件。可先试用下方四道题。
+3. 点击窗口上方的**接入 API 密钥**，选择服务商，确认请求地址并填写准确的模型标识。使用本地模型时需先启动兼容服务。在**预试**中审阅将要发送的内容和预计请求数，确认后点击**开始预试**。
+4. 在**结果**中对照空白、明确拒答和有效作答，查看单份模拟问卷，记录需要改写的题目。关闭工作台前先下载 ZIP。
+
+### 可直接试用的表头与示例
+
+一行一道题，多个选项用竖线分隔。开放题的选项列留空。这组示例用于区分预约可及性与通话隐私。
+
+| 题号 | 题目 | 题型 | 选项 |
+|---|---|---|---|
+| 1 | 过去四周里，你是否尝试预约视频问诊？ | 单选 | 是 &#124; 否 &#124; 不愿回答 |
+| 2 | 如果第 1 题选“是”，预约时遇到了哪些困难？可多选。 | 多选 | 找不到私密空间 &#124; 设备使用受限 &#124; 费用 &#124; 其他 &#124; 没有困难 |
+| 3 | 如果第 1 题选“是”，你能在多大程度上决定谁能听到通话内容？ | 量表 | 完全不能 &#124; 很少 &#124; 一般 &#124; 大部分时候能 &#124; 完全能 &#124; 不适用 |
+| 4 | 前面几道题怎样改写会更容易回答？ | 文本 | |
+
+Word 可直接使用可编辑表格，也可以按题号分段，在题干之后逐行填写 A、B、C 等选项。Excel 也可以分列设置“题目”“题型”“选项 A”“选项 B”“选项 C”。矩阵量表可在首列写“题目”，其余表头依次写出各个等级。
+
+本例有一道等级题，适合查看选项分布和跳题情况。多题量表分析需要同一构念下有多道测量题。导入真实量表时，请为同一维度的各题填写一致的构念名，并逐一核对反向计分。
+
+## 一、角色与抽样
+
+P006 这样的编号在当前角色库版本中指向固定的虚构情境。可先阅读[角色设计说明](Pilot-profiles.md)，再决定希望覆盖的生活处境。筛选时，同一字段内满足任一选项即可，不同字段则需要同时满足。可用字段包括性别认同分组、年龄组（18–24 岁、25–34 岁、35 岁及以上）、区域、城乡环境、支持情况和已写入角色描述的经历。某段经历未被提及，不等于它一定没有发生过。
+
+第一次试用可先手动挑选几位角色，或使用最大差异抽样。比较两种问法时，保存抽中的编号，尽量固定角色范围、答题说明、模型和评分方法。随机种子可取 0 至 4,294,967,295 的整数。它控制本地抽样过程，模型重复作答时仍可能出现差异。
+
+| 抽样方式 | 设置和含义 |
+|---|---|
+| 手动选择 | 从符合条件的角色中逐一勾选，每个编号选一次。 |
+| 全部纳入 | 纳入筛选范围内的所有角色。点击“全部 200 人”即可清除筛选条件并纳入全库。 |
+| 简单随机 | 从符合条件的角色中等概率抽取 *n* 位，不放回。 |
+| 系统抽样 | 按编号或年龄排序，随机选取起点，再等间隔抽取 *n* 位。 |
+| 按比例分层 | 选定分层字段，按各层符合条件的角色数分配总数 *n*。 |
+| 等额分层 | 在每层可用人数允许的范围内尽量平均分配名额。 |
+| 配额抽样 | 为每层填写非负整数，配额之和决定抽取总数。每层配额不能超过该层可用人数。 |
+| 奈曼分配 | 填入各层预期标准差，根据层内可用人数与预期标准差的乘积分配名额。 |
+| 逐次加权不放回 | 为角色或组指定权重。每次按剩余权重抽取，抽中后从候选范围移除。 |
+| 等概率有放回 | 等概率抽取 *n* 次，同一编号可以重复出现。 |
+| 加权有放回 | 按角色权重或组权重抽取 *n* 次，同一编号可以重复出现。 |
+| 整群抽样 | 选择分组字段和抽取的群数，纳入被抽中群内的全部角色。 |
+| 两阶段抽样 | 先抽群，再从每个抽中的群里抽取指定人数。群内人数不足时全部纳入。 |
+| 最大差异 | 随机选择首位角色，随后优先选择在六个字段上与已有角色差异较大的情境。 |
+| 伯努利抽样 | 设置大于 0 且不超过 1 的纳入概率，每位角色独立抽取。可能无人入选。 |
+| 滚雪球抽样 | 提供起始编号和虚构转介关系表，沿关系逐步抽取，直至达到目标或没有可继续访问的角色。 |
+| 便利抽样 | 取当前角色顺序中的前 *n* 位，便于快速检查文件和模型返回格式。 |
+
+使用可编辑 JSON 输入框时，请保留界面显示的字段名。若三个支持水平都在候选范围内，填写 `{"high":2,"mixed":3,"low":3}` 即可设置合计八个配额。若要试用虚构转介关系，可在 P001、P006、P007 均符合条件时选 P001 作为起始编号，设置目标数为三，并填入 `{"P001":["P006","P007"]}`。
+
+需要填写目标数量时，取值范围为 1–200。不放回抽样不得超过可用角色数。正权重范围为 0.000001 至 1,000,000，权重为零则不纳入，至少一项须为正。加权抽样中的组权重适用于组内每一位角色。例如，某组有五位角色，每位权重为 2，该组初始权重合计为 10。
+
+审计记录会区分抽取顺序、重复次数、不同编号和完成答卷的角色。同一角色即使被抽中三次，也只生成**一份**问卷。每份完成的模拟答卷在分析中计一次，不套用抽样权重。各种抽样方法用于改变预试所覆盖的情境，不能把虚构角色库转换为具有总体代表性的样本。
+
+## 二、准备问卷
+
+请使用**空白**问卷，提前移除参与者资料、联系方式、凭据、链接和嵌入文件。导入后得到的是可编辑的候选题目，请保留原始空白文件以便核对。
+
+- 支持不超过 **8 MiB** 的未加密 DOCX 和 XLSX。旧版 DOC、XLS 需先转换。带宏、外部链接或嵌入对象的文件会被拒绝。扫描件和图片请先转为可编辑文字。
+- Word 读取正文段落和表格。Excel 按工作簿顺序读取可见工作表，跳过隐藏行列和公式单元格。题干和选项请使用固定文本。最多读取 64 张可见工作表、256 列和 60,000 个单元格。压缩包另有解压体积限制。
+- 每次可用 1–200 道题，每道题干不超过 1,200 字符。封闭题须有 2–50 个不同选项，每个选项不超过 240 字符。所有题干和选项合计上限为 65,000 字符。统一答题说明上限为 1,000 字符，构念名上限为 80 字符。
+- 单选题选一项，多选题选若干项，量表题按显示顺序计分，文本题接受开放回答。请核对题型，特别留意被误识别为题目的选项或小标题。增删题目后，重新检查 Q1、Q2 等题号引用。
+- 在相关题干内写清回忆时间窗和跳题要求，尽量将有依赖关系的题目放在一起。模型按自然语言理解跳题条件，跨区块的跳题尤其需要复核。保留拒答、自行描述和不适用等必要选项。
+
+## 三、预试和信息处理
+
+点击**接入 API 密钥**打开连接设置。密钥应填入专用栏，请勿写入问卷、模型名或答题说明。核对请求地址、服务商的数据处理政策和可能产生的费用。自定义 JSON 连接需要同时包含 `{system}` 与 `{message}`。预试密钥仅保存在本批次运行内存中，批次结束即清除连接。发送前也可点击**清除连接**。密钥不随项目或预试结果导出。结束后请关闭程序。服务商是否留存请求由其自身政策决定。
+
+问卷解析和抽样在本机执行。确认批次后，每次请求会向所选服务发送一位虚构角色的资料、统一答题说明、一组题目、角色提醒以及该角色近期作答的有限摘要。原始 Office 文件及其他角色的回答不包含在该请求内。模型应依据不同处境和表达边界作答。不同角色可以自然地得出相同答案。系统标记相似模式，不会为了制造差异去改写答案。
+
+上下文设置有 **4,096、8,192、16,384、32,768** 四档。程序按 UTF-8 字节保守估算容量，为角色、答题说明、近期回答和模型输出预留空间，每个区块最多包含 12 道完整题目。单题过长时，可缩短该题，或在模型支持的范围内调高上限。每个区块都会重申角色情境，并说明有多少道更早题目未随本次请求传递。间隔较远的跳题条件有可能超出近期摘要范围。
+
+并行角色上限可设为 1、2、4、8、16 或 24。默认值为 4。提高并发前请检查服务商配额和费用。遇到权限、限流或多次失败时批次会暂停，继续前需重新接入。单次压缩包最多容纳 400 万个作答字符，含大量长文本的问卷请分批测试。
+
+初始请求数等于不同角色数乘以区块数。例如，8 位角色、每份问卷 3 个区块，初始共需 24 次请求。多题回答格式不合规或遭到截断时，程序可拆成更小的区块，每位角色最多增加八次请求，可能增加费用。点击**停止**会等待在途请求结束。已有部分答卷完成且批次设置未变时，可重新接入模型并点击**补跑未完成角色**。解释结果前先核对审计表里的已完成编号和实际请求次数。改动问卷、抽样或上下文设置前，先下载本轮完成的问卷。
+
+## 四、结果和修订
+
+| 指标 | 解读方法 |
+|---|---|
+| 题目覆盖 | 分开核对完成答卷数、空白、无效、明确拒答以及可计分数。空白可能由跳题产生，明确选中的拒答选项则单独保留。 |
+| 选项占比 | 分母为该题有效回答数，包括明确选择的有效拒答选项。多选题各选项的占比之和可能超过 100%。 |
+| 地板与天花板 | 量表题按选项顺序和反向计分设置计算最低、最高得分占比。已识别的拒答及不适用类别不进入量表计分。 |
+| 量表一致性 | 按构念分组，采用该构念下完整作答的问卷。查看原始及标准化 Cronbach’s α、奇偶分半相关和两半等长时的 Spearman–Brown 校正。至少需要两道题和三份完整答卷。无法计算时显示横线。 |
+| 逐题检查 | 校正题总相关比较某题与其余各题总分。删题后重算 α 使用相同的一组完整答卷。先检查方向、题意和重复措辞，再决定是否修订。 |
+| 结构检查 | KMO 与主成分检查至少需要三道题、20 份完整问卷，完整问卷数要大于题数，相关矩阵须可用。平行分析最多支持 30 题，每题独立置换 199 次，种子为 3719。依序比较实测特征值与对应置换值从小到大的第 190 个，遇到未超出阈值的成分即停止累计。 |
+| 相似作答 | 完全一致要求每道题都有实质回答且相同。高度相似要求至少 10 道可比题，回答相同的题目占全部题目的 90% 及以上。空白、无效和明确拒答不算一致。统计涵盖所有角色对，明细最多展示 200 对。 |
+
+以上方示例为例，可检查第 2 题是否同时勾选了“没有困难”和具体困难。如有这种回答，可把互斥规则写得更清楚。也可以找出第 1 题回答“否”却填写了第 3 题的情况，考虑在第 3 题附近再次提示筛选条件。这些具体问题可交给社群伙伴进一步审阅。
+
+### 下载与核对
+
+ZIP 中每位完成预试的角色对应一份明确标为模拟的 DOCX 或 XLSX，文件类型与导入时一致。程序依据核对后的题目重新排版，不复制原文件的元数据、隐藏对象或公式。
+
+- **SYNTHETIC-summary.xlsx** 提供阅读说明、设置、题目编码、选项顺序、模拟应答明细和统计结果。超长单元格另有分段阅读视图。
+- **SYNTHETIC-summary.json** 保留模拟标记、题目定义、诊断结果、抽样细节、模型标识、调用次数，以及包内其他文件的 SHA-256 校验值。
+- 每批最多导出 400 万个作答字符，ZIP 上限为 64 MiB。长问卷可分批运行。请保留合成模拟标识，将压缩包与真人研究数据分开保存。

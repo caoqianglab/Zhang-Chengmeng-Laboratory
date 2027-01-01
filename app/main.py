@@ -7,7 +7,7 @@ from urllib.error import HTTPError,URLError
 from urllib import request
 WEB=Path(__file__).resolve().parent/'web'
 TOKEN=secrets.token_urlsafe(32)
-VERSION='1.7.0'
+VERSION='1.8.0'
 LIMIT=48*1024**2
 import gateway
 ENDPOINTS=gateway.ENDPOINTS
@@ -22,9 +22,11 @@ def chinese_default():
 
 class NoRedirect(request.HTTPRedirectHandler):
     def redirect_request(self,*args):return None
-def model(data,system=SYSTEM):
+def model(data,system=SYSTEM,*,pilot=False):
     from http.client import HTTPException
     url,local,headers,body,wire,path,key=gateway.prepare(data,system)
+    if pilot and data.get('provider')=='deepseek':
+        body.update(thinking={'type':'disabled'},response_format={'type':'json_object'},max_tokens=2048)
     try:
         handlers=[NoRedirect()]
         if local:handlers.append(request.ProxyHandler({}))
@@ -112,7 +114,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         zh=self.headers.get('X-ZCL-Language')=='zh-CN'
         def failure(code,message):
-            if zh:
+            if zh and not any('\u4e00'<=x<='\u9fff' for x in message):
                 import zh_messages
                 message=zh_messages.error(message)
             self.output(code,{'error':message[:400]})
@@ -126,6 +128,9 @@ class Handler(BaseHTTPRequestHandler):
             self.server.touch=time.monotonic()
             path=self.path[5:]
             if path=='status':result={'version':VERSION,'system':SYSTEM_ZH if zh else SYSTEM}
+            elif path.startswith('pilot/'):
+                import pilot
+                result=pilot.handle(path[6:],data,model,zh)
             elif zh and path=='model':result=model(data,SYSTEM_ZH)
             elif zh and path=='report':
                 import report
@@ -147,7 +152,7 @@ class Handler(BaseHTTPRequestHandler):
                 elif zh and (path.startswith(('methods/','quant/')) or path in ('demand','paired')):
                     import zh_results
                     result=zh_results.localize(path,result)
-            if isinstance(result,bytes):return self.output(200,result,'application/vnd.openxmlformats-officedocument.wordprocessingml.document')
+            if isinstance(result,bytes):return self.output(200,result,'application/zip' if path=='pilot/export' else 'application/vnd.openxmlformats-officedocument.wordprocessingml.document')
             self.output(200,result)
         except (BrokenPipeError,ConnectionResetError):pass
         except ValueError as exc:failure(400,str(exc) or 'Invalid values. Check the input.')

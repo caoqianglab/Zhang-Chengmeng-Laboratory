@@ -47,6 +47,8 @@ Response audit|应答核查
 Preserve multiple self-descriptions and compare which responses enter each denominator.|保留多项自我描述，比较不同分母所纳入的回答。
 Data analysis|数据分析
 Explore distributions, compare outcomes and examine intersecting groups.|探索数据分布，比较结局，分析多种特征交叉形成的群体。
+Survey pilot|问卷预试
+Explore how 200 fictional adults might interpret a questionnaire.|用 200 个虚构成年角色探索问卷题意、选项覆盖和作答差异。
 Paired reports|配对应答
 Study two experiences that can coexist. Check what can be learned from the published percentages.|研究可能同时发生的两种经历，判断已发表的百分比能支持哪些结论。
 Meta-analysis|荟萃分析
