@@ -4,7 +4,7 @@
 
 **A research workspace for transgender and gender-diverse health on Windows and Linux**　[简体中文 ↓](#zh-cn)
 
-**[Survey pilot](docs/Survey-pilot.md)** · Explore a blank Word or Excel questionnaire with [200 fictional adult profiles](docs/Pilot-profiles.md) and 17 sampling options. Check which items invite refusals or near-identical answers. Review scale structure and download a labelled ZIP of synthetic forms. Use the pilot to design a human study. Simulated results do not establish reliability, validity or population estimates.
+**[New in 1.8.6 · Survey pilot](#pilot-186)** · Pretest a Word or Excel questionnaire with 200 fictional profiles and 17 sampling methods. Inspect skip patterns and compare [six independent runs](#pilot-checks-186).
 
 | System | English edition | Simplified Chinese edition |
 | --- | --- | --- |
@@ -19,6 +19,19 @@
 Who had an opportunity to receive care? Who wanted it? Who answered the question? Each choice of denominator changes what a study can say about access. The distinction becomes particularly important when respondents may describe themselves in several ways, when survey tables combine counts with weighted estimates, or when a service was received without having been requested.
 
 Zhang Chengmeng’s Laboratory brings these decisions into the same research record as the estimates they produce. A team can agree on a question with community partners, retrieve the published evidence, check the cells underlying an estimate, examine alternative interpretations and prepare separate reports for researchers and community readers. The statistical and qualitative workspaces run locally. **No account, model subscription or Python installation is required to use either portable edition.**
+
+<a name="pilot-186"></a>
+
+## What’s new in 1.8.6 · Survey pilot
+
+A person may have a partner and still prefer to attend an appointment alone. A questionnaire that treats one answer as evidence for the other can send a respondent past a relevant question. The [survey pilot](docs/Survey-pilot.md) lets a research team trace that decision from the profile to the completed form.
+
+[![Survey pilot in four steps. Read the profile, set up the model and questionnaire, check which follow-ups apply and compare independent runs.](figures/survey-pilot.png)](docs/Survey-pilot.md)
+
+1. **Read the profile.** In **Profiles**, select a name to read **Routines and decisions**. Each of the [200 bilingual profiles](docs/Pilot-profiles.md#reading-a-profile) now describes everyday choices alongside family acceptance, financial independence, education and relationships. The same circumstances accompany each block and retry. Each new run starts without answers from earlier runs.
+2. **Choose how to run the pretest.** Import a blank Word or Excel form in **Questionnaire**. Choose **Connect API key**. With DeepSeek selected, **Pretest → Preflight** offers **Lower variation · temperature 0.35** by default and **Provider default** as an alternative. Review the destination, prompt and estimated calls before selecting **Run pretest**.
+3. **Trace a blank response.** A follow-up can become eligible when two answers arrive together or when a corrected answer opens a new branch. The workbench can ask once about an unexplained blank. It respects explicit refusals and preserves a repeated blank. In **Results**, **Responses before targeted review** shows the original answer, the reason for the check and the final response.
+4. **Compare independent runs.** In **Results**, review the scale diagnostics and select **Download ZIP**. Each archive contains labelled synthetic forms in the original file format. In **Compare runs**, load `SYNTHETIC-summary.json` from two to five exports with the same questionnaire, profiles, model and settings. Compare each setting separately. [See the six-run test](#pilot-checks-186).
 
 ## Start with a study
 
@@ -122,9 +135,21 @@ Open **Model assistant → Add API key**. Choose a provider and model, configure
 
 **Project memory** can hold agreed terminology, analytical choices and reporting preferences. Select each entry for the request that needs it. **Recent conversation** can supply up to five previous exchanges. Reopening a project restores saved entries with no memory selected. Memories derived from a response with supporting context require review after a source changes or a project is reopened. Keys, connection settings and temporary conversation history stay outside the project file. A response enters the findings notebook as a draft after an explicit action. [Connection and data handling guide](docs/Models-and-data.md)
 
+<a name="pilot-checks-186"></a>
+
+## Six runs of the same questionnaire
+
+In six runs with DeepSeek Flash, 200 fictional profiles answered the same 120-item questionnaire concurrently. Three runs used the provider default and three requested a temperature of 0.35. The settings alternated across runs. **Same-profile agreement was 55.14% at the provider default and 78.76% at 0.35.**
+
+[![Six synthetic runs. Same-profile agreement exceeded agreement between different profiles by 5.86 and 14.54 percentage points respectively. Of 42,000 conditional items, 18,922 were answered and 23,078 were skipped as required.](figures/pilot-agreement.png)](validation/survey-pilot/README.md)
+
+Different profiles also chose the same answer more often at 0.35. To distinguish that tendency from consistency within a profile, **Compare runs** compares the same and different profiles on items they answered in both runs. The gap widened from **5.86 to 14.54 percentage points**.
+
+Nine forms needed another pass. All 1,200 forms passed the final routing and choice-count checks. These checks concern simulated responses. Community review and participant studies address how people interpret the questions and how well the instrument measures their experiences. [Methods and counts](validation/survey-pilot/README.md) · [Pairwise results (CSV)](validation/survey-pilot/agreement-1.8.6.csv)
+
 ## Verification and source
 
-The 1.8.6 source passes **404 Python tests**. [Release checks](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/actions/runs/53170466715) cover Windows x64 and both Linux architectures. Survey tests exercise all 17 sampling methods, agreement diagnostics, interrupted responses and two file formats. Open a profile by name to read its history, family circumstances and everyday decisions. Filter or stratify by family acceptance, financial independence, education or relationship status. Compare two to five exports locally to assess repeated agreement, concentrated choices and differences between same-profile and cross-profile responses. A 120-item test checks long-range routing, selective recovery and unanswered optional items. The [browser test](tests/pilot.cjs) runs both languages against a local model fixture at a concurrency setting of 200, with a simulated HTTP 503 and automatic recovery. Browser checks cover paired reports, project reopening, community outputs and changes to linked evidence. In the Canadian example, independent calculations check **304 table cells and 138 numerical values**. [Verification and replication instructions](validation/linux/README.md)
+The 1.8.6 source passes **404 Python tests**. [Release checks](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/actions/runs/53170466715) cover Windows x64 and both Linux architectures. Survey tests exercise all 17 sampling methods, agreement diagnostics, interrupted responses and two file formats. A 120-item test checks long-range routing, selective recovery and unanswered optional items. The [browser test](tests/pilot.cjs) runs both languages against a local model fixture at a concurrency setting of 200, with a simulated HTTP 503 and automatic recovery. Browser checks cover paired reports, project reopening, community outputs and changes to linked evidence. In the Canadian example, independent calculations check **304 table cells and 138 numerical values**. [Verification and replication instructions](validation/linux/README.md)
 
 A [cross-platform test of version 1.6.1](validation/linux/README.md#what-travels-with-a-project) exercised two hosted models with synthetic study data in the Windows x64, Linux x86_64 and Linux aarch64 applications. All 24 requests met the expected checks for selected context, follow-up, clearing and reuse of an edited denominator.
 
@@ -165,7 +190,7 @@ If you use Zhang Chengmeng’s Laboratory in research, we welcome a citation to 
 
 **面向跨性别与多元性别健康研究的工作台，支持 Windows 和 Linux**　[English ↑](#en)
 
-**[问卷预试](docs/Survey-pilot.md#中文使用指南)** · 导入空白 Word 或 Excel 问卷，从 [200 个虚构成年角色](docs/Pilot-profiles.md)中按 17 种方式抽样，检查哪些题目容易被跳过、哪些回答过于相似，核对量表结构，并下载带合成标识的答卷压缩包。预试用于完善真人研究设计。模拟结果无法确立真人信效度或推算人群比例。
+**[1.8.6 版新功能 · 问卷预试](#pilot-186-zh)** · 导入 Word 或 Excel 问卷，从 200 位虚构角色中按 17 种方式抽样，核对跳题路径，查看[六轮独立预试结果](#pilot-checks-186-zh)。
 
 | 操作系统 | 英文版 | 简体中文版 |
 | --- | --- | --- |
@@ -180,6 +205,19 @@ If you use Zhang Chengmeng’s Laboratory in research, we welcome a citation to 
 谁有机会获得医疗服务？谁希望获得这些服务？又有谁回答了问卷中的这道题？分母选得不同，研究能说明的医疗服务可及性问题也随之改变。当受访者可以从多个角度描述自己的身份、调查表同时列出实际人数与加权估计值，或有人虽未提出需求却已获得服务时，区分这些人群尤其重要。
 
 张橙萌的实验室将每一项分析决策与由此得出的估计值保存在同一份研究记录中。研究团队可以与社群伙伴共同确定研究问题，检索已发表的证据，逐格核对估计值所依据的原始表格，考察其他可能的解释，并分别为研究者和社群读者编写报告。统计分析和质性研究都在本机完成。**使用任一语言的便携版均无需注册账号、订阅模型或安装 Python。**
+
+<a name="pilot-186-zh"></a>
+
+## 1.8.6 版新功能 · 问卷预试
+
+有伴侣的人也可能更愿意独自就诊。如果问卷把“是否有伴侣”当成“是否希望伴侣陪同”的答案，就可能跳过本应询问的问题。研究团队可以通过[问卷预试](docs/Survey-pilot.md#中文使用指南)，从人物小传一路追溯到最终答卷，查看每道后续题为什么出现或被跳过。
+
+[![问卷预试分为四步。阅读人物小传，设置模型与问卷，核对后续题的适用条件，再比较多轮独立作答。](figures/survey-pilot-zh-CN.png)](docs/Survey-pilot.md#中文使用指南)
+
+1. **阅读人物小传。** 在 **角色与抽样** 中点击姓名，阅读 **日常习惯与取舍**。[200 位角色的双语档案](docs/Pilot-profiles.md#阅读人物档案)在家庭接纳、经济独立程度、教育经历和婚恋状况之外，新增了各自日常做决定的具体情境。分段作答和补跑时，角色的生活背景保持一致。新一轮预试不会带入上一轮答案。
+2. **设置预试。** 在 **问卷** 中导入空白 Word 或 Excel 问卷，点击 **接入 API 密钥**。选择 DeepSeek 后，在 **预试 → 发送前检查** 中可设置作答随机性。界面默认选用 **较低随机性 · 温度 0.35**，也可改选 **服务商默认**。核对接收地址、提示词和预计调用次数，再点击 **开始预试**。
+3. **核对空答。** 如果前题和后续题在同一批次返回，或修正前题后开启了新分支，工作台会重新判断后续题是否适用。对于符合条件但未说明原因的空答，工作台可单独复核一次。明确拒答不再追问，复核后仍留空则保留空白。在 **结果** 页的 **定向复核前的原答** 表中，可以对照原答、复核原因与最终回答。
+4. **比较独立轮次。** 每轮结束后，在 **结果** 页查看量表诊断并点击 **下载压缩包**。包内的答卷沿用原问卷的文件格式，均标有合成数据标识。选取问卷、角色、模型与设置相同的 2 至 5 轮预试，从各自的压缩包中提取 `SYNTHETIC-summary.json`，在 **跨轮比较** 中载入。不同随机性设置分别比较。[查看六轮实测](#pilot-checks-186-zh)。
 
 ## 开始一项研究
 
@@ -283,9 +321,21 @@ sha256sum -c "$folder.tar.gz.sha256" &&
 
 **项目记忆** 可保存团队商定的术语、分析选择和报告偏好。每次请求时，请逐项勾选本次需要的记忆。**近期对话** 最多可附加此前五轮问答。重新打开项目时，已保存的记忆会恢复，默认均未勾选。若某条记忆来自结合所附材料生成的模型回答，在来源发生变化或重新打开项目后，需要再次审核。项目文件不保存密钥、连接设置或临时对话记录。只有主动选择 **添加为研究发现草稿**，回答才会以草稿形式写入研究发现。[模型连接与数据处理指南](docs/Models-and-data.md)
 
+<a name="pilot-checks-186-zh"></a>
+
+## 同一份问卷的六轮实测
+
+使用 DeepSeek Flash 对同一份 120 题问卷开展六轮预试，每轮由 200 位虚构角色并发作答。两种设置交替使用，服务商默认设置和温度 0.35 各三轮。**在可比较的作答中，同一角色跨轮选择相同答案的比例分别为 55.14% 和 78.76%。**
+
+[![六轮模拟预试中，同角色同答率分别比异角色同答率高出 5.86 和 14.54 个百分点。42,000 个条件题位中，18,922 个符合条件并作答，23,078 个按规则跳过。](figures/pilot-agreement-zh-CN.png)](validation/survey-pilot/README.md#zh-cn)
+
+温度为 0.35 时，不同角色也更常给出相同的答案。为区分这种共同倾向和每位角色自身的稳定性，**跨轮比较** 会逐题找出两轮均有效作答的角色，再分别计算同一角色和不同角色的同答率。两者的差值从 **5.86 个百分点扩大到 14.54 个百分点**。
+
+有 9 份答卷需要补跑，最终 1,200 份答卷均通过跳题与选项数量校验。这些结果反映模拟作答的表现。研究者还需通过社群审阅与真人参与的研究，了解参与者如何理解问题，以及问卷能否准确反映他们的经历。[实测方法与计数](validation/survey-pilot/README.md#zh-cn) · [各轮配对结果（CSV）](validation/survey-pilot/agreement-1.8.6.csv)
+
 ## 验证与源代码
 
-1.8.6 版源代码通过了 **404 项 Python 测试**。[发布检查](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/actions/runs/53170466715)覆盖 Windows x64 和两种 Linux 架构。问卷测试覆盖 17 种抽样方式、相似作答诊断、中断处理及两种文件格式。点击姓名可阅读人物小传，查看成长经历、家庭关系与日常取舍。可以按家庭接纳、经济独立程度、教育经历和婚恋状况筛选或分层。可在本机比较 2 至 5 轮导出，核查重复高相似组合、集中选择和同角色与异角色的一致率差异。120 题回归测试核查远距离跳题、定向恢复与可选题留空。[浏览器测试](tests/pilot.cjs)使用本机模型替身，对两个语言版本分别验证 200 个角色并发及 HTTP 503 故障后的自动补跑。浏览器测试涵盖配对应答、重新打开项目、生成面向社群的材料及关联证据的变更。加拿大调查实例还通过独立计算核对了 **304 个表格单元格和 138 个数值**。[验证记录与复现说明](validation/linux/README.md)
+1.8.6 版源代码通过了 **404 项 Python 测试**。[发布检查](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/actions/runs/53170466715)覆盖 Windows x64 和两种 Linux 架构。问卷测试覆盖 17 种抽样方式、相似作答诊断、中断处理及两种文件格式。120 题回归测试核查远距离跳题、定向恢复与可选题留空。[浏览器测试](tests/pilot.cjs)使用本机模型替身，对两个语言版本分别验证 200 个角色并发及 HTTP 503 故障后的自动补跑。浏览器测试涵盖配对应答、重新打开项目、生成面向社群的材料及关联证据的变更。加拿大调查实例还通过独立计算核对了 **304 个表格单元格和 138 个数值**。[验证记录与复现说明](validation/linux/README.md)
 
 [1.6.1 版跨平台测试](validation/linux/README.md#what-travels-with-a-project)在 Windows x64、Linux x86_64 和 Linux aarch64 上使用模拟研究数据测试了两个托管模型。全部 24 次请求均通过了相应检查，涵盖选定上下文、连续追问、清除对话，以及修改分母后再次使用该定义。
 

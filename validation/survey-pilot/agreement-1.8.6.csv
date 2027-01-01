@@ -1,0 +1,7 @@
+DeepSeek Flash setting,Run 1,Run 2,Same-profile matches,Comparable profile-item pairs,Same-profile agreement (%),Matched same-profile count,Matched denominator,Matched same-profile agreement (%),Cross-profile agreement (%),Difference (percentage points)
+Provider default,A,C,9478,17096,55.43986898,9478,17095,55.44311202,49.36427350,6.07883852
+Provider default,A,E,9356,17076,54.79034903,9356,17076,54.79034903,49.21333482,5.57701421
+Provider default,C,E,9407,17042,55.19892031,9407,17040,55.20539906,49.28366639,5.92173267
+Temperature 0.35,B,D,14059,17841,78.80163668,14057,17839,78.79926005,64.20657631,14.59268374
+Temperature 0.35,B,F,13977,17832,78.38156124,13977,17832,78.38156124,64.22674901,14.15481223
+Temperature 0.35,D,F,14082,17801,79.10791529,14082,17801,79.10791529,64.22092065,14.88699464
