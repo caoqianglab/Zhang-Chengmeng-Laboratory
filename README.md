@@ -124,7 +124,7 @@ Open **Model assistant → Add API key**. Choose a provider and model, configure
 
 ## Verification and source
 
-The 1.8.1 source passes **362 Python tests**. [Release checks](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/actions/runs/53140689191) cover Windows x64 and both Linux architectures. Survey tests exercise all 17 sampling methods, agreement detection, interrupted responses and two file formats. The [browser test](tests/pilot.cjs) runs both languages against a local model fixture at a concurrency setting of 200, with a simulated HTTP 503 and automatic recovery. Browser checks cover paired reports, project reopening, community outputs and changes to linked evidence. In the Canadian example, independent calculations check **304 table cells and 138 numerical values**. [Verification and replication instructions](validation/linux/README.md)
+The 1.8.1 source passes **362 Python tests**. [Release checks](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/actions/runs/53145439495) cover Windows x64 and both Linux architectures. Survey tests exercise all 17 sampling methods, agreement detection, interrupted responses and two file formats. The [browser test](tests/pilot.cjs) runs both languages against a local model fixture at a concurrency setting of 200, with a simulated HTTP 503 and automatic recovery. Browser checks cover paired reports, project reopening, community outputs and changes to linked evidence. In the Canadian example, independent calculations check **304 table cells and 138 numerical values**. [Verification and replication instructions](validation/linux/README.md)
 
 A [cross-platform test of version 1.6.1](validation/linux/README.md#what-travels-with-a-project) exercised two hosted models with synthetic study data in the Windows x64, Linux x86_64 and Linux aarch64 applications. All 24 requests met the expected checks for selected context, follow-up, clearing and reuse of an edited denominator.
 
@@ -285,7 +285,7 @@ sha256sum -c "$folder.tar.gz.sha256" &&
 
 ## 验证与源代码
 
-1.8.1 版源代码通过了 **362 项 Python 测试**。[发布检查](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/actions/runs/53140689191)覆盖 Windows x64 和两种 Linux 架构。问卷测试覆盖 17 种抽样方式、相似作答识别、中断处理及两种文件格式。[浏览器测试](tests/pilot.cjs)使用本机模型替身，对两个语言版本分别验证 200 个角色并发及 HTTP 503 故障后的自动补跑。浏览器测试涵盖配对应答、重新打开项目、生成面向社群的材料及关联证据的变更。加拿大调查实例还通过独立计算核对了 **304 个表格单元格和 138 个数值**。[验证记录与复现说明](validation/linux/README.md)
+1.8.1 版源代码通过了 **362 项 Python 测试**。[发布检查](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/actions/runs/53145439495)覆盖 Windows x64 和两种 Linux 架构。问卷测试覆盖 17 种抽样方式、相似作答识别、中断处理及两种文件格式。[浏览器测试](tests/pilot.cjs)使用本机模型替身，对两个语言版本分别验证 200 个角色并发及 HTTP 503 故障后的自动补跑。浏览器测试涵盖配对应答、重新打开项目、生成面向社群的材料及关联证据的变更。加拿大调查实例还通过独立计算核对了 **304 个表格单元格和 138 个数值**。[验证记录与复现说明](validation/linux/README.md)
 
 [1.6.1 版跨平台测试](validation/linux/README.md#what-travels-with-a-project)在 Windows x64、Linux x86_64 和 Linux aarch64 上使用模拟研究数据测试了两个托管模型。全部 24 次请求均通过了相应检查，涵盖选定上下文、连续追问、清除对话，以及修改分母后再次使用该定义。
 
