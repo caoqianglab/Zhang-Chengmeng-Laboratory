@@ -7,7 +7,7 @@ from urllib.error import HTTPError,URLError
 from urllib import request
 WEB=Path(__file__).resolve().parent/'web'
 TOKEN=secrets.token_urlsafe(32)
-VERSION='1.8.2'
+VERSION='1.8.3'
 LIMIT=48*1024**2
 import gateway
 ENDPOINTS=gateway.ENDPOINTS

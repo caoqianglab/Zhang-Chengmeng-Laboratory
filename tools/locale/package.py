@@ -1,6 +1,6 @@
 """Build the Simplified Chinese edition from a verified desktop release.
 
-Run python -B tools/locale/package.py dist/ZCL-1.8.2-Windows-x64.zip
+Run python -B tools/locale/package.py dist/ZCL-1.8.3-Windows-x64.zip
 or supply the matching Linux .tar.gz. No executable is rebuilt or extracted.
 """
 import argparse

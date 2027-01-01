@@ -14,7 +14,7 @@ class ProfileRevisionTests(unittest.TestCase):
             "en": "849d9d77b911abb190967f36893df21f2b7b3e80311b99b0a656554994a6a569",
             "zh": "fb86f5502efbb3bf7c5fcfdabc524d803d14d40f90cf866acfce45f8056db772",
         }
-        self.assertEqual(REVISION, "CN-200-v2")
+        self.assertEqual(REVISION, "CN-200-v3")
         for lang, expected in digests.items():
             rows = [[card[k] for k in keys] for card in profiles(lang)]
             raw = json.dumps(rows, ensure_ascii=False, separators=(",", ":")).encode()
@@ -41,6 +41,12 @@ class ProfileRevisionTests(unittest.TestCase):
             self.assertIn(terminal, rows["P134"])
             self.assertIn(alone, rows["P188"])
             self.assertIn(call, rows["P188"])
+            for pid, en, zh in (("P106", ("payroll", "regulars"), ("财务", "常客")),
+                                ("P125", ("tablet", "bedtime"), ("平板", "睡后")),
+                                ("P169", ("shuttle", "clinic"), ("校车", "就诊")),
+                                ("P172", ("office", "home"), ("工位", "回家"))):
+                for clue in (en if lang == "en" else zh):
+                    self.assertIn(clue, rows[pid].lower())
 
 
 if __name__ == "__main__":

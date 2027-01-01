@@ -696,5 +696,40 @@ class PilotBatchTest(unittest.TestCase):
         self.assertEqual(packets[-1]["current_items"][0]["branch"],"open")
 
 
+    def test_explicit_blank_and_unresolved_downstream_are_not_retried(self):
+        data = dict(form(items=120), retryRounds=2)
+        data["questions"][104].update(type="multi",text='Only if Q43 is "A" or Q69 is "B". Which?')
+        data["questions"][115]["text"] = 'Only if Q104 is "B" or Q105 includes "B". Follow up?'
+        packets = []
+        def answer(connection, system, *, pilot):
+            packet = json.loads(connection["message"])
+            packets.append(packet)
+            answers = {q["id"]:1 for q in packet["current_items"]}
+            if "Q105" in answers:
+                answers["Q105"] = {"blank":"optional"}
+            if "Q116" in answers:
+                answers["Q116"] = None
+            return reply(answers)
+        rec, state = self.run_one(data,answer)
+        self.assertEqual(len(packets),10)
+        items = {q["id"]:q for p in packets for q in p["current_items"]}
+        self.assertEqual(items["Q105"]["matched"],["Q43"])
+        self.assertEqual(items["Q116"]["branch"],"unresolved")
+        self.assertEqual(items["Q116"]["unresolved"],["Q105"])
+        self.assertNotIn("Q116",packets[-1].get("skip_ids",[]))
+        audit = handle("analyze",dict(data,responses=[rec],receipts=[state["receipt"]]))["audit"]
+        self.assertEqual(audit["blankCodes"],{"P001":{"Q105":"optional"}})
+        self.assertEqual(audit["branchCounts"],dict(conditionalItems=2,outsideBlank=0,
+                                                   outsideAnswered=0,eligibleBlank=1,unknown=1))
+
+    def test_unreported_blank_motives_are_not_inferred(self):
+        data = form(items=2)
+        def answer(connection,system,*,pilot):
+            return reply(dict(Q1=None,Q2=dict(blank="uncertain")))
+        rec, state = self.run_one(data,answer)
+        self.assertEqual(rec["blankCodes"],{"Q2":"uncertain"})
+        self.assertEqual(rec["answers"],{"Q1":"","Q2":""})
+
+
 if __name__ == "__main__":
     unittest.main()

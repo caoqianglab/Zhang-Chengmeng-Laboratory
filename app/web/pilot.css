@@ -18,7 +18,7 @@
 #plShell{scroll-margin-top:15px}
 #plShell,#plPane,#plShell .stack,#plShell .card,.pl-fields>*,.pl-cards>*,.pl-q>*,.pl-tabs>*,#plShell details,.pl-table{min-width:0;max-width:100%;overflow-wrap:anywhere}
 #plShell .between{flex-wrap:wrap;gap:12px}
-.pl-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.pl-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(148px,100%),1fr));gap:8px}
 .pl-tabs button{justify-content:flex-start;padding:12px;gap:10px}
 .pl-tabs button b{color:var(--pink);font-variant-numeric:tabular-nums}
 .pl-tabs button span{margin-left:auto}
@@ -51,7 +51,9 @@
 .pl-table{overflow:auto;margin:12px 0}
 .pl-table table{width:100%;font-variant-numeric:tabular-nums}
 .pl-table th,.pl-table td{text-align:left;min-width:78px;white-space:normal}
-#plStats .card{margin:0}
+#plStats .card,#plCompareStats .card{margin:0}
+#plFiles span{min-width:0;overflow-wrap:anywhere}
+#plSummaries{max-width:100%}
 #plShell pre{max-height:310px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
 #plShell [hidden],#plEditor [hidden]{display:none!important}
 @media(max-width:710px){

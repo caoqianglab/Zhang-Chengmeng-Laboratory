@@ -111,12 +111,15 @@ def compile_routes(questions):
     for q in questions:
         condition, error = _condition(q["text"], previous)
         if condition or error:
-            routes[q["id"]] = (condition, error)
+            # Match the audit's treatment of ambiguous choice limits, including
+            # their effect on downstream eligibility.
+            _, count_error = _limits(q)
+            routes[q["id"]] = (condition, error or count_error)
         previous[q["id"]] = q
     return routes
 
 
-def _evaluate(condition, questions, answers, states, blank_is_false):
+def _evaluate(condition, questions, answers, states):
     """Three-valued tests. An excluded upstream answer cannot open a later branch."""
     operator, tests = condition
     unknown = None
@@ -132,7 +135,7 @@ def _evaluate(condition, questions, answers, states, blank_is_false):
             continue
         else:
             values = _values(questions[src], answers[src])
-            if values is None or (not values and not blank_is_false):
+            if not values:
                 unknown = "source_invalid" if values is None else "source_blank"
                 continue
             hit = option in values
@@ -148,15 +151,43 @@ def _evaluate(condition, questions, answers, states, blank_is_false):
 def route_status(questions, answers, compiled=None):
     """Map only conditional item IDs to True/False/None for a partial response.
 
-    A recorded blank does not activate a positive match. An unsubmitted or
-    invalid parent is unknown unless another clause already decides the test.
+    A missing, blank or invalid parent leaves the route unknown unless another
+    clause determines it. Only a structurally excluded parent is a definite miss.
     """
     routes = compile_routes(questions) if compiled is None else compiled
     indexed = {q["id"]: q for q in questions}
     states = {}
     for item, (condition, error) in routes.items():
-        states[item] = None if error else _evaluate(condition, indexed, answers, states, True)[0]
+        states[item] = None if error else _evaluate(condition, indexed, answers, states)[0]
     return states
+
+
+def decision_details(block, answers, compiled, states):
+    """Attach evidence only for rules that can be resolved outside this block."""
+    evidence = {}
+    for q in block:
+        key = q['id']
+        rule, error = compiled.get(key, (None, None))
+        if not rule or error:
+            continue
+        op, terms = rule
+        matched, missing, pending = [], [], False
+        for src, label in terms:
+            if states.get(src, True) is False:
+                continue
+            if src not in answers:
+                pending = True
+                continue
+            value = answers[src]
+            if states.get(src, True) is None or not value:
+                missing.append(src)
+            elif (label in value if isinstance(value, list) else label == value):
+                matched.append(src)
+        if states.get(key) is True:
+            evidence[key] = dict(matched=list(dict.fromkeys(matched)))
+        elif states.get(key) is None and missing and not pending:
+            evidence[key] = dict(unresolved=list(dict.fromkeys(missing)))
+    return evidence
 
 
 def _number(word):
@@ -224,7 +255,7 @@ def _review(rule, q, condition, indexed, states, responses, flags):
         value = _values(q, answers.get(q["id"]))
         active = True
         if condition:
-            active, reason = _evaluate(condition, indexed, answers, state, False)
+            active, reason = _evaluate(condition, indexed, answers, state)
             state[q["id"]] = active
         if active is None:
             rule["unknown"] += 1

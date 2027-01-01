@@ -110,6 +110,8 @@ Blanks, invalid responses and recognised opt-outs do not count as matches. The w
 
 In Q2, check whether a response combines “No difficulty” with a barrier. The answer may satisfy the two-choice limit and still reveal a wording problem. In Q3, review any answer after a “No” in Q1. These are concrete issues to discuss with community partners.
 
+A triggered question shows which earlier item opened the branch. A blank parent leaves its clause unresolved. An independent true clause can still open an OR branch, and an independent false clause closes an AND branch. An unresolved branch remains separate from an expected skip. The audit records only voluntary blank codes explicitly returned by the model. A plain null carries no evidence about motive. The queue repairs broken formats or interrupted requests and preserves valid answers, including genuine agreement.
+
 ### Download and verification
 
 The ZIP includes a newly generated DOCX or XLSX for every completed profile in the same file format as the input. Each carries a simulation label. The layout is rebuilt from the reviewed questions so original document metadata, hidden objects and formulas are left behind.
@@ -120,6 +122,12 @@ The ZIP includes a newly generated DOCX or XLSX for every completed profile in t
 
 
 ---
+
+## 5. Compare runs
+
+Extract **SYNTHETIC-summary.json** from each of two to five independent ZIP exports. Open **Compare runs**, add the files and compare the full form or specify the first N questions. Keep profiles, order settings, questionnaire, model and prompt constant. The analysis runs locally without a key. It checks the option positions against the recorded hashes and rejects duplicate exports and mismatched settings. Save the comparison as JSON.
+
+For each pair of runs, the same-profile agreement uses all closed items answered substantively in both. To check how much agreement comes from common choices, compare each profile with every other eligible profile on the same item. This contrast uses items with at least two shared profiles, weighted by the number of shared profiles per item. Multi-select answers match as complete sets. Review recurring pairs alongside item concentration. A shared constraint can produce a common answer. Repeated synthetic answers describe model behavior, not population prevalence or human test–retest reliability.
 
 # 中文使用指南
 
@@ -233,6 +241,8 @@ P006 这样的编号在当前角色库版本中指向固定的虚构情境。可
 
 以 Q2 为例，可检查是否同时勾选了“没有困难”和某个具体困难。这种回答可能符合“最多选两项”的要求，却提示选项之间缺少互斥说明。Q3 则可检查 Q1 已选“否”时是否仍然作答。两种情况都值得交给社群伙伴进一步审阅。
 
+条件成立时，预试请求会标记触发该题的前题。前题留空时，该条件保持未定。“或”条件中任一项成立即可进入，“且”条件中任一项不成立即可跳过。无法判定的分支单列，和确认跳题分开。核查记录只保存模型明确报告的留空原因，普通空值不推测动机。自动补跑处理格式错误和请求中断，保留有效的相同选择及自主留空。
+
 ### 下载与核对
 
 ZIP 中每位完成预试的角色对应一份明确标为模拟的 DOCX 或 XLSX，文件类型与导入时一致。程序依据核对后的题目重新排版，不复制原文件的元数据、隐藏对象或公式。
@@ -240,3 +250,9 @@ ZIP 中每位完成预试的角色对应一份明确标为模拟的 DOCX 或 XLS
 - **SYNTHETIC-summary.xlsx** 提供设置、题目编码、选项顺序、模拟应答明细和统计结果。应答明细标明选项位置或空白、文本状态。超长单元格另有分段阅读视图。
 - **SYNTHETIC-summary.json** 保留题目定义、抽样细节、模型标识、调用次数及诊断表。`answerIndex` 记录原问卷中的选项位置、空白题号及逐角色逐题的 SHA-256 校验值。`audit.optionLeftShifts` 记录选项向左轮换的位置数。例如，A、B、C 左移一位后显示为 B、C、A，此时选择 B 仍记作原问卷第 2 项。`answerEncoding` 说明了校验值的计算输入。文件还列出包内其他文件的 SHA-256 校验值。
 - 每批最多导出 400 万个作答字符，ZIP 上限为 64 MiB。长问卷可分批运行。请保留合成模拟标识，将压缩包与真人研究数据分开保存。
+
+## 五、跨轮比较
+
+从 2 至 5 次独立预试的 ZIP 文件中分别解压 **SYNTHETIC-summary.json**，在“跨轮比较”中一次选入或逐一添加。保持问卷、角色、选项顺序设置、提示词和模型一致。留空可比较全卷，填写 N 可限定为前 N 题。计算在本机完成，无需密钥。软件核对选项位置与作答校验值，检查重复导出及设置差异。结果可另存为 JSON。
+
+每两轮按同一角色共同有效作答的封闭题统计一致率。为了解常见选项本身产生的一致程度，每题再将同一批角色与其他角色逐一错配，限至少两位共同有效角色的题目，按每题共同有效人数加权。多选按完整集合比较。将反复出现的高相似组合与集中题一起审阅。同样的实际约束可能产生同样的回答。重复模拟反映模型在特定问卷上的表现，不能推算人群比例或真人重测信度。

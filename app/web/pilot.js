@@ -68,13 +68,13 @@ function move(tab){u.tab=tab;render();el('plShell')?.scrollIntoView({block:'star
 function render(){
  if(!here()||!u.rows.length)return
  if(u.busy)u.tab=2
- const labels=[t('Profiles','角色与抽样'),t('Questionnaire','问卷'),t('Pretest','预试'),t('Results','结果')]
+ const labels=[t('Profiles','角色与抽样'),t('Questionnaire','问卷'),t('Pretest','预试'),t('Results','结果'),t('Compare runs','跨轮比较')]
  el('plShell').innerHTML=`<div class="pl-strip"><div><strong>${t('Synthetic pretest','合成预试')}</strong><p>${t('Explore survey design. Simulated answers cannot establish population estimates, lived experience or human validity.','用于改进问卷设计。模拟回答不能代表真人经历、总体比例或真人信效度。')}</p></div><button id="plReset" ${u.busy?'disabled':''}>${i('rotate-ccw')}${t('Clear','清空')}</button></div>
  <div class="pl-tabs">${labels.map((x,j)=>`<button data-tab="${j}" aria-pressed="${u.tab===j}" ${u.busy&&j!==2?'disabled':''}><b>0${j+1}</b>${x}<span>${[nReady(),u.questions.length,u.busy?'…':'',u.results.length][j]||''}</span></button>`).join('')}</div>
  <div id="plPane" class="stack"></div>`
  el('plShell').querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>move(+b.dataset.tab))
  el('plReset').onclick=()=>{if(confirm(t('Clear this pretest and connection?','清空本次预试和连接？'))){P.pilotReset();P.refresh()}}
- ;[profiles,questionnaire,review,results][u.tab]()
+ ;[profiles,questionnaire,review,results,repeat][u.tab]()
 }
 const clearResults=()=>{u.resume={};u.receipts=[];u.stats=null;u.snapshot=null;u.results=[];u.failed=[];u.summary=null;u.plan=null;u.run=''}
 function allowEdit(){
@@ -321,6 +321,90 @@ async function run(){
  }
 }
 document.addEventListener('click',ev=>{if(ev.target.closest?.('#plRun'))run().catch(error)})
+function showTables(box,summary){
+   box.innerHTML=`<div class="stack">${summary.notes.map(n=>`<p class="callout">${e(n)}</p>`).join('')}</div>`+summary.sections.map((section,j)=>`<details class="card" data-section="${j}"><summary>${e(section.title)} · ${section.rows.length}</summary><p>${e(section.note)}</p><div class="pl-table"></div></details>`).join('')
+   box.querySelectorAll('[data-section]').forEach((d,j)=>{
+     d.ontoggle=()=>{
+       const {columns,rows}=summary.sections[j],table=d.querySelector('.pl-table')
+       if(!d.open){table.innerHTML='';return}
+       let page=0
+       function fill(){
+         table.innerHTML=`<table><thead><tr>${columns.map(v=>`<th>${e(v)}</th>`).join('')}</tr></thead><tbody>${rows.slice(page*50,page*50+50).map(r=>`<tr>${r.map(v=>`<td>${e(v)}</td>`).join('')}</tr>`).join('')}</tbody></table>`
+         if(rows.length>50)for(const delta of [-1,1]){
+           const btn=document.createElement('button');btn.textContent=delta<0?t('Previous','上一页'):t('Next','下一页')
+           btn.disabled=delta<0?!page:(page+1)*50>=rows.length
+           btn.onclick=()=>{page+=delta;fill();table.scrollIntoView({block:'start'})};table.append(btn)
+         }
+       }
+       fill()
+     };if(!j)d.open=true
+   })
+}
+function repeat(){
+ const pane=el('plPane'),here=u
+ pane.innerHTML=`<div class="card stack">
+ <div class="between"><h2>${t('Repeatability across survey runs','跨轮稳定性')}</h2>
+ <span class="pill">${t('Local analysis · no API key','本机分析 · 无需 API 密钥')}</span></div>
+ <p>${t('Extract SYNTHETIC-summary.json from each of two to five separate pretest ZIP files. Select together or add one at a time. Use the same questionnaire, profiles, order settings, prompt and model.','从同一问卷的 2 至 5 份独立预试压缩包中分别解压 SYNTHETIC-summary.json。可一次选择多份，或从不同文件夹逐份添加。各轮须使用相同角色、选项顺序设置、提示词和模型。')}</p>
+ <div class="pl-fields">${field('plSummaries',t('Synthetic summaries · JSON','合成问卷汇总 · JSON'),'<input id="plSummaries" type="file" accept=".json,application/json" multiple>')}
+ ${field('plPrefix',t('First N items · leave empty for all','比较前 N 道题 · 留空为全卷'),'<input id="plPrefix" type="number" min="1" max="200" step="1">')}</div>
+ <div id="plFiles" class="stack"></div><div class="row">
+ <button id="plCompare" class="primary" disabled>${t('Compare runs','比较各轮')}</button>
+ <button id="plCompareClear">${t('Remove files','移除文件')}</button>
+ <button id="plCompareDownload" hidden>${i('download')}${t('Save comparison','保存比较结果')}</button></div>
+ <p id="plCompareMsg" role="status"></p></div><div id="plCompareStats" class="stack"></div>`
+ const picker=el('plSummaries'),list=el('plFiles'),prefix=el('plPrefix'),run=el('plCompare'),
+       save=el('plCompareDownload'),msg=el('plCompareMsg'),stats=el('plCompareStats'),clear=el('plCompareClear')
+ let files=[],summary=null,serial=0
+ function reset(){
+   serial++;summary=null;save.hidden=true;msg.textContent='';stats.replaceChildren()
+   run.disabled=files.length<2;clear.disabled=!files.length
+ }
+ function refresh(){
+   reset();list.replaceChildren()
+   files.forEach((file,n)=>{
+     const row=document.createElement('div'),label=document.createElement('span'),remove=document.createElement('button')
+     row.className='between'
+     label.textContent=t('Run ','第 ')+(n+1)+t(' · ',' 轮 · ')+file.name+' · '+(file.size/1048576).toFixed(2)+' MiB'
+     remove.textContent=t('Remove','移除');remove.onclick=()=>{files.splice(n,1);refresh()}
+     row.append(label,remove);list.append(row)
+   })
+ }
+ picker.onchange=()=>{
+   const next=files.concat(Array.from(picker.files));picker.value=''
+   if(next.length>5||next.reduce((n,f)=>n+f.size,0)>42*1048576||next.some(f=>!f.size||!/\.json$/i.test(f.name))){
+     msg.textContent=t('Choose up to five non-empty JSON summaries, at most 42 MiB combined.','请添加不超过五份非空 JSON 汇总，总大小不超过 42 MiB。')
+     return
+   }
+   files=next;refresh()
+ }
+ clear.onclick=()=>{files=[];prefix.value='';refresh()}
+ prefix.oninput=reset
+ run.onclick=async()=>{
+   if(files.length<2||!prefix.reportValidity())return
+   reset()
+   const id=serial,chosen=files.slice(),limit=prefix.value?Number(prefix.value):0
+   run.disabled=true;msg.textContent=t('Checking forms and matching profiles…','正在核对问卷和匹配角色…')
+   try{
+     const runs=[]
+     for(const file of chosen){
+       if(u!==here||id!==serial||!stats.isConnected)return
+       const doc=JSON.parse(await file.text())
+       if(!doc||doc.synthetic!==true||!doc.answerIndex||!Array.isArray(doc.questions))throw new SyntaxError()
+       runs.push(doc)
+     }
+     if(u!==here||id!==serial||!stats.isConnected)return
+     const value=await api('compare',{runs,prefix:limit})
+     if(u!==here||id!==serial||!stats.isConnected)return
+     summary=value;showTables(stats,summary);save.hidden=false
+     msg.textContent=t('Comparison ready. Simulated answers only.','比较完成。结果仅反映模拟作答。')
+   }catch(err){
+     if(id===serial)msg.textContent=err instanceof SyntaxError?t('Use the original SYNTHETIC-summary.json files.','请使用原始 SYNTHETIC-summary.json 文件。'):err.message
+   }finally{if(id===serial)run.disabled=false}
+ }
+ save.onclick=()=>{if(summary)P.download('ZCL-SYNTHETIC-repeatability.json',JSON.stringify(summary,null,2),'application/json')}
+ refresh()
+}
 async function results(){
  const current=u,results=u.results
  if(!results.length){
@@ -354,23 +438,7 @@ async function results(){
    const summary=u.summary||await api('analyze',request)
    if(!box.isConnected||u!==current)return
    u.summary=summary
-   box.innerHTML=`<div class="stack">${summary.notes.map(n=>`<p class="callout">${e(n)}</p>`).join('')}</div>`+summary.sections.map((section,j)=>`<details class="card" data-section="${j}"><summary>${e(section.title)} · ${section.rows.length}</summary><p>${e(section.note)}</p><div class="pl-table"></div></details>`).join('')
-   box.querySelectorAll('[data-section]').forEach((d,j)=>{
-     d.ontoggle=()=>{
-       const {columns,rows}=summary.sections[j],table=d.querySelector('.pl-table')
-       if(!d.open){table.innerHTML='';return}
-       let page=0
-       function fill(){
-         table.innerHTML=`<table><thead><tr>${columns.map(v=>`<th>${e(v)}</th>`).join('')}</tr></thead><tbody>${rows.slice(page*50,page*50+50).map(r=>`<tr>${r.map(v=>`<td>${e(v)}</td>`).join('')}</tr>`).join('')}</tbody></table>`
-         if(rows.length>50)for(const delta of [-1,1]){
-           const btn=document.createElement('button');btn.textContent=delta<0?t('Previous','上一页'):t('Next','下一页')
-           btn.disabled=delta<0?!page:(page+1)*50>=rows.length
-           btn.onclick=()=>{page+=delta;fill();table.scrollIntoView({block:'start'})};table.append(btn)
-         }
-       }
-       fill()
-     };if(!j)d.open=true
-   })
+   showTables(box,summary)
  }catch(err){box.textContent=err.message}
 }
 })()

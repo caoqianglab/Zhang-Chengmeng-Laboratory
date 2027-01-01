@@ -10,7 +10,9 @@ The 200 adults in [the bilingual panel](../app/pilot_profiles.py) have stable ID
 
 P025 shares a phone for orders and can use an older personal device after dinner. P134 has a locked phone yet uses a shared terminal for printing. Both could value privacy. Asking about the device in use, the setting and the last occasion can distinguish control over a screen from control over a stored record. P188 can prepare lessons alone and still be interrupted by a call. Access to a private space and a stretch of uninterrupted time are separate observations.
 
-The export records the panel revision. In `CN-200-v2`, 13 sketches include more detail on daily routines and the places or devices people use. Three descriptions replace references to particular questionnaire features with everyday habits. IDs, demographics, sampling strata and coercion histories are unchanged. Treat details absent from a sketch as unknown. When comparing runs, keep the panel revision, wording, option order and model settings with the results. Agreement on widely shared priorities can be informative. Review the items that account for it and the responses that differ before drawing conclusions about the profiles.
+The export records the panel revision. In `CN-200-v3`, four sketches distinguish everyday settings more clearly and seven recast response instructions as everyday habits. A name used by a payroll department need not be the name used by customers. Sharing a tablet for homework tells us little about who can unlock a phone. A clinic preference does not determine where someone would complete an online questionnaire. Each sketch leaves other details open.
+
+In `CN-200-v2`, 13 sketches include more detail on daily routines and the places or devices people use. Three descriptions replace references to particular questionnaire features with everyday habits. IDs, demographics, sampling strata and coercion histories are unchanged. Treat details absent from a sketch as unknown. When comparing runs, keep the panel revision, wording, option order and model settings with the results. Agreement on widely shared priorities can be informative. Review the items that account for it and the responses that differ before drawing conclusions about the profiles.
 
 ## How the panel was composed
 
@@ -47,7 +49,9 @@ Use these outputs to examine wording, response options, skip paths, omissions an
 
 P025 和家人轮用接单手机，晚饭后能独用一部旧手机。P134 的手机有锁，打印材料时却要在公用电脑上登录邮箱。两人都可能重视隐私。追问上一次具体用了什么设备、在哪里使用，可以帮助区分谁能看到屏幕和谁能查到记录。P188 可以独自备课，但朋友来电时仍会停下来。能否独处、能否连续支配一段时间也应分别考察。
 
-导出结果会记录角色库版本。`CN-200-v2` 补充了 13 个场景中的日常安排、使用场所或设备细节，另有 3 条性格描述改用生活习惯表达，减少对问卷功能的暗示。编号、人口特征、抽样分层和既有强制干预经历均保持不变。角色资料未提及的经历视为未知。对照多次预试时，请同时保留角色库版本、题干、选项顺序和模型设置。共同需求可能带来相似回答，宜逐项查看一致与分歧分别出现在哪里。
+导出结果会记录角色库版本。`CN-200-v3` 在 4 个角色中进一步区分不同生活场景，并把另外 7 个角色中暗示作答方式的描述改为日常习惯。结算单上的姓名和顾客平日的称呼可能不同。共用平板做功课，不能说明谁能解锁手机。偏好的就诊地点也不能决定在哪里填写线上问卷。其余未说明的信息保留为未知。
+
+`CN-200-v2` 补充了 13 个场景中的日常安排、使用场所或设备细节，另有 3 条性格描述改用生活习惯表达，减少对问卷功能的暗示。编号、人口特征、抽样分层和既有强制干预经历均保持不变。角色资料未提及的经历视为未知。对照多次预试时，请同时保留角色库版本、题干、选项顺序和模型设置。共同需求可能带来相似回答，宜逐项查看一致与分歧分别出现在哪里。
 
 ## 构成依据
 

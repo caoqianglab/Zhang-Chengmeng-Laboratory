@@ -60,7 +60,7 @@ class CompoundRouting(unittest.TestCase):
               q(4, "Only if Q1 is “A” or Q2 is “B”.")]
         cases = [({}, None, None), ({"Q1":"A"}, None, True), ({"Q2":"A"}, False, None),
                  ({"Q2":"B"}, None, True), ({"Q1":"?"}, None, None),
-                 ({"Q1":"", "Q2":None}, False, False)]
+                 ({"Q1":"", "Q2":None}, None, None)]
         for row, and_result, or_result in cases:
             self.assertEqual(route_status(qs, row), {"Q3": and_result, "Q4": or_result})
 
