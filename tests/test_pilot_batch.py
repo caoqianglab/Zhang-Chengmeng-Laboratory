@@ -722,6 +722,33 @@ class PilotBatchTest(unittest.TestCase):
         self.assertEqual(audit["branchCounts"],dict(conditionalItems=2,outsideBlank=0,
                                                    outsideAnswered=0,eligibleBlank=1,unknown=1))
 
+    def test_parent_repair_reopens_only_newly_eligible_descendants(self):
+        data = dict(form(items=120),retryRounds=1)
+        items=data["questions"]
+        items[74].update(type="multi",text="Pick topics. Select 1 to 2.",options=["A","B","C","D","E"])
+        items[85]["text"]='Only if Q75 includes "A". Detail?'
+        items[86]["text"]='Only if Q75 includes "B". Other?'
+        items[105]["text"]='Only if Q75 includes "E". Detail?'
+        items[106]["text"]='Only if Q86 is "A". Detail?'
+        items[107]["text"]='Only if Q75 includes "B" or Q75 includes "E". Other?'
+        packets=[]
+        def answer(cx,system,**kwargs):
+            p=json.loads(cx["message"])
+            packets.append(p)
+            out={q["id"]:1 for q in p["current_items"]}
+            if "Q75" in out:out["Q75"]=[2,3,4] if len(out)>1 else [1,5]
+            if "Q108" in out:out["Q108"]={"blank":"optional"}
+            for q in p["current_items"]:
+                if q.get("branch") in ("skip","unresolved") or q["id"]=="Q107" and len(out)>1:out[q["id"]]=None
+            return reply(out)
+        rec,state=self.run_one(data,answer)
+        self.assertEqual(rec["answers"]["Q75"],["A","E"])
+        for k in ("Q86","Q106","Q107"):self.assertEqual(rec["answers"][k],"A")
+        self.assertEqual(rec["answers"]["Q87"],"")
+        self.assertEqual(rec["blankCodes"],{"Q108":"optional"})
+        self.assertEqual([r["item"]for r in rec["reviews"] if r["reason"]=="reopened"],["Q86","Q106","Q107"])
+        self.assertEqual(sum(1 for p in packets for q in p["current_items"] if q["id"]=="Q108"),1)
+
     def test_open_blank_confirmed_before_child(self):
         data = dict(form(items=25), retryRounds=2)
         data["questions"][1].update(type="multi", options=["alpha","beta"])

@@ -87,7 +87,7 @@ Parsing and sampling run locally. Each approved request sends one fictional prof
 
 In each block, short single-choice items with rotated options or at least eight choices ask for the exact option text. Numeric, long, multiple-choice and scale items use numbered positions. Either representation must identify an unambiguous option. At larger context settings the model sees a longer history from this form. It cannot read another profile or an earlier run through this feature.
 
-When an earlier block has established eligibility and a model returns an unexplained blank, automatic recovery can request one clarification before the next block. The model may leave it blank again. Explicit opt-outs, coded omissions and unresolved routes do not prompt clarification. An item with a completed dependent is left unchanged. The report and `audit.reviewHistory` retain both the reason and the initial answer. Review the final value in the response sheet. Additional requests count toward usage.
+When an earlier block has established eligibility and a model returns an unexplained blank, automatic recovery can request one clarification before the next block. The model may leave it blank again. Explicit opt-outs, coded omissions and unresolved routes do not prompt clarification. An item with a completed dependent is left unchanged. When a corrected response changes eligibility, the workbench checks dependent items in order, including branches opened by the repair. The report and `audit.reviewHistory` retain both the reason and the initial answer. Review the final value in the response sheet. Additional requests count toward usage.
 
 A nonblank answer outside an explicit branch or a choice count outside explicit bounds can trigger a targeted recheck. The prior conflicting value and reason remain available for review. Voluntary blanks, refusals and naturally similar answers are never grounds for rewriting responses. The report distinguishes expected skips, answers outside the branch, eligible blanks and unresolved routes. Check the separate list of format repairs by profile, call and item. The audit records the profile revision and the SHA-256 digest of the system prompt.
 
@@ -224,7 +224,7 @@ P006 这样的编号在当前角色库版本中指向固定的虚构情境。可
 
 对于轮换选项或至少有八个选项、且选项均为非数字短文本的单选题，预试优先请模型按原文返回选项。其余选择题和量表按序号返回。程序只接受能唯一对应选项的回答。较大的上下文预算可保留更多本次答卷的前文。各角色、各轮次之间不共享作答历史。
 
-若先前题段已确认本题符合条件，模型却留空且没有说明原因，自动补跑可在下一段前单独复核一次。复核时仍可留空。明确拒答、有原因码的空答和分支未定不触发此项复核。已有下游回答的题目不追溯改动。复核前的原答和原因保存在报告及 `audit.reviewHistory` 中，最终值可在答卷中核对。额外请求计入使用量。
+若先前题段已确认本题符合条件，模型却留空且没有说明原因，自动补跑可在下一段前单独复核一次。复核时仍可留空。明确拒答、有原因码的空答和分支未定不触发此项复核。已有下游回答的题目不追溯改动。若修正前题改变后续分支，程序会按题号重新检查受影响的题目，补问新开放的题。复核前的原答和原因保存在报告及 `audit.reviewHistory` 中，最终值可在答卷中核对。额外请求计入使用量。
 
 若明确不满足跳题条件却有非空作答，或选择数超出明确规定的范围，程序可针对该题重新核查，保留原冲突值和原因。自主跳过、明确拒答和不同角色自然达成一致都不会触发改写。报告区分按条件跳过、越界作答、符合条件但留空和分支未定。格式修复明细按角色、调用次序和题号列出。审计表同时记录角色库版本和系统提示词的 SHA-256 校验值。
 

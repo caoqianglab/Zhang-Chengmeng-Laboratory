@@ -267,6 +267,8 @@ def execute(row, data, blocks, form, model, t, stopped, resume=None, checkpoint=
         raise ValueError(t('Include the system prompt in the template.', '模板必须包含系统提示。'))
     reports = set()
     reviews, repairs, blank_codes = [], [], {}
+    # Reconcile dependencies if a corrected parent changes a branch.
+    previous_routes = {}
     all_items = [q for b in blocks for q in b]
     route = _route(cx)
     binding = hashlib.sha256(encode([form,row['id'],route])).hexdigest()
@@ -285,6 +287,7 @@ def execute(row, data, blocks, form, model, t, stopped, resume=None, checkpoint=
         reviews = list(saved.get('reviews',[]))
         repairs = list(saved.get('repairs',[]))
         blank_codes = dict(saved.get('blankCodes',{}))
+        previous_routes.update(saved.get('previousRoutes',{}))
         if checkpoint is not None:
             checkpoint['checkpoint'] = resume
     ceiling = calls + len(pending) + 8
@@ -298,7 +301,7 @@ def execute(row, data, blocks, form, model, t, stopped, resume=None, checkpoint=
                 dependents.setdefault(src,set()).add(dest)
     def save_checkpoint():
         if checkpoint is not None:
-            saved = dict(completed=dict(answers),calls=calls,models=sorted(reports),reviews=list(reviews),repairs=list(repairs),blankCodes=dict(blank_codes))
+            saved = dict(completed=dict(answers),calls=calls,models=sorted(reports),reviews=list(reviews),repairs=list(repairs),blankCodes=dict(blank_codes),previousRoutes=dict(previous_routes))
             checkpoint['checkpoint'] = dict(saved,proof=sign(saved,binding))
     while pending:
         if stopped.is_set():
@@ -366,6 +369,26 @@ def execute(row, data, blocks, form, model, t, stopped, resume=None, checkpoint=
                     reviews.append(dict(item=k,reason='open_blank',original=answers.pop(k)))
                 history = [(q,answers[q['id']]) for q in all_items if q['id'] in answers]
                 pending.insert(0,confirm)
+        if not pending and previous_routes:
+            # Re-evaluate in questionnaire order, including the last recovery pass.
+            # Reopening a parent can reveal further levels of the same branch.
+            states = pilot_rules.route_status(data['questions'], answers, compiled=data.get('_compiled'))
+            for q in all_items:
+                k = q['id']
+                if k not in previous_routes or k not in answers or k in blank_codes:
+                    continue
+                before, now = previous_routes[k], states.get(k)
+                opened = before is not True and now is True and not answers[k]
+                closed = before is True and now is False and bool(answers[k])
+                if not (opened or closed):
+                    continue
+                del previous_routes[k]
+                reviews.append(dict(item=k,reason='reopened' if opened else 'unexpected',
+                                    original=answers.pop(k)))
+                history = [(item,answers[item['id']]) for item in all_items if item['id'] in answers]
+                pending.append([dict(q,retryItem=True)])
+                ceiling += 1
+                break
         if pending:
             save_checkpoint()
     if len(answers)!=len(all_items):
@@ -374,7 +397,9 @@ def execute(row, data, blocks, form, model, t, stopped, resume=None, checkpoint=
         flags = pilot_rules.audit(data['questions'], [dict(id=row['id'],answers=answers)],lang=='zh')['flags']
         conflicts = [f for f in flags if f['reason'] in ('unexpected','too_many','too_few','invalid')]
         if conflicts:
+            previous_routes = pilot_rules.route_status(data['questions'],answers,compiled=data.get('_compiled'))
             for f in conflicts:
+                previous_routes.pop(f['item'],None)
                 original = answers.pop(f['item'])
                 blank_codes.pop(f['item'],None)
                 reviews.append(dict(item=f['item'], reason=f['reason'], original=original))
@@ -527,7 +552,7 @@ def handle(action, data, model, zh=False):
             note=t('Review covers routing, choice counts and unmarked eligible blanks. A repeated blank remains blank.',
                    '复核跳题、选择数和已满足条件但未注明原因的空答。再次留空的题目保留空白。'),
             columns=t(['Profile','Item','Reason','Prior','Final'],['角色','题号','原因','原答','最终回答']),
-            rows=[[v['id'],v['item'],({'unexpected':'越过跳题条件','too_few':'选择过少','too_many':'选择过多','invalid':'格式不符','open_blank':'核对未标原因的空答'}.get(v['reason']) if zh else ('Confirm unmarked blank' if v['reason']=='open_blank' else v['reason'])),
+            rows=[[v['id'],v['item'],({'unexpected':'越过跳题条件','too_few':'选择过少','too_many':'选择过多','invalid':'格式不符','open_blank':'核对未标原因的空答','reopened':'前题修正后分支开放'}.get(v['reason']) if zh else ('Confirm unmarked blank' if v['reason']=='open_blank' else 'Opened after source review' if v['reason']=='reopened' else v['reason'])),
                    str(v['original'] or '—'), str(results[v['id']]['answers'][v['item']] or '—')] for v in review_log]))
     repairs = [[r['id'],entry['call'],', '.join(entry['items'])]
                for r in data['responses'] for entry in r.get('repairs',[])]
