@@ -37,7 +37,9 @@ A long waiting time for a first appointment, an unobserved outcome at the last c
 
 **Try a sensitivity analysis.** Open **Single proportion** and load the synthetic example. Calculate the Wilson interval and select **Keep for comparison**. Change the interval method to exact and calculate again. In the first row, zero events among 25 observations give different upper confidence limits even though the observed proportion remains zero. Choose the method on study grounds before drawing conclusions.
 
-Every calculator includes a study design, input instructions and guidance for interpretation. Across the 80 additions and 18 existing calculators, 175 controls let researchers specify assumptions, thresholds or alternatives. **Edit cells** creates a table locally. To use columns 3 and 1 from a wider file, enter `3,1` in that order. Save the full result as CSV and export the settings separately. [Detailed instructions](docs/Methods.md)
+Every calculator includes a study design, input instructions and guidance for interpretation. Across the 80 additions and 18 existing calculators, 175 controls let researchers specify assumptions, thresholds or alternatives. **Edit cells** creates a table locally. To use columns 3 and 1 from a wider file, enter `3,1` in that order. Save the full result as CSV and export the settings separately. [Download the searchable bilingual handbook](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.9.0/ZCL-1.9.0-Handbook.zip) · Extract both HTML files into the same folder and open **Handbook-en.html** in a browser.
+
+[Browse all 120 worked examples](docs/methods/README.md) · [Input and export guide](docs/Methods.md)
 
 <a name="pilot-186"></a>
 
@@ -168,7 +170,7 @@ Nine forms needed another pass. All 1,200 forms passed the final routing and cho
 
 ## Verification and source
 
-The 1.9.0 source passes **520 Python tests**. [Release checks](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/actions/runs/53170466715) cover Windows x64 and both Linux architectures. Survey tests exercise all 17 sampling methods, agreement diagnostics, interrupted responses and two file formats. A 120-item test checks long-range routing, selective recovery and unanswered optional items. The [browser test](tests/pilot.cjs) runs both languages against a local model fixture at a concurrency setting of 200, with a simulated HTTP 503 and automatic recovery. Browser checks cover paired reports, project reopening, community outputs and changes to linked evidence. In the Canadian example, independent calculations check **304 table cells and 138 numerical values**. [Verification and replication instructions](validation/linux/README.md)
+The 1.9.0 source passes **520 Python tests**. [Release checks](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/actions/runs/53181744303) cover Windows x64 and both Linux architectures. Survey tests exercise all 17 sampling methods, agreement diagnostics, interrupted responses and two file formats. A 120-item test checks long-range routing, selective recovery and unanswered optional items. The [browser test](tests/pilot.cjs) runs both languages against a local model fixture at a concurrency setting of 200, with a simulated HTTP 503 and automatic recovery. Browser checks cover paired reports, project reopening, community outputs and changes to linked evidence. In the Canadian example, independent calculations check **304 table cells and 138 numerical values**. [Verification and replication instructions](validation/linux/README.md)
 
 A [cross-platform test of version 1.6.1](validation/linux/README.md#what-travels-with-a-project) exercised two hosted models with synthetic study data in the Windows x64, Linux x86_64 and Linux aarch64 applications. All 24 requests met the expected checks for selected context, follow-up, clearing and reuse of an edited denominator.
 
@@ -242,7 +244,9 @@ If you use Zhang Chengmeng’s Laboratory in research, we welcome a citation to 
 
 **试做一次敏感性分析。** 打开“单组率与区间估计”，载入模拟示例。用 Wilson 得分法计算并点击“保留作对照”。将区间算法改为精确法，再计算一次。第一行 25 个观测中事件数为零，观察比例保持为零，但两种区间的置信上限不同。形成结论前，请根据研究设计选择估计方法。
 
-每项工具都配有适用场景、输入说明和结果解读。80 项新工具和 18 项原有工具共增加 175 个可调参数，涵盖模型假设、分析阈值及备择假设等。“逐格录入”可在本机建立小表。从宽表中依次取第 3 列和第 1 列时，在选列框填入 `3,1`。完整结果可导出为 CSV，分析参数可单独保存。[详细操作说明](docs/Methods.md)
+每项工具都配有适用场景、输入说明和结果解读。80 项新工具和 18 项原有工具共增加 175 个可调参数，涵盖模型假设、分析阈值及备择假设等。“逐格录入”可在本机建立小表。从宽表中依次取第 3 列和第 1 列时，在选列框填入 `3,1`。完整结果可导出为 CSV，分析参数可单独保存。[下载可检索的中英文离线手册](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.9.0/ZCL-1.9.0-Handbook.zip) · 将两份 HTML 文件解压到同一个文件夹，用浏览器打开 **Handbook-zh-CN.html**。
+
+[查阅全部 120 个算例](docs/methods/README-zh.md) · [数据录入与导出](docs/Methods.md)
 
 <a name="pilot-186-zh"></a>
 
@@ -373,7 +377,7 @@ sha256sum -c "$folder.tar.gz.sha256" &&
 
 ## 验证与源代码
 
-1.9.0 版源代码通过了 **520 项 Python 测试**。[发布检查](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/actions/runs/53170466715)覆盖 Windows x64 和两种 Linux 架构。问卷测试覆盖 17 种抽样方式、相似作答诊断、中断处理及两种文件格式。120 题回归测试核查远距离跳题、定向恢复与可选题留空。[浏览器测试](tests/pilot.cjs)使用本机模型替身，对两个语言版本分别验证 200 个角色并发及 HTTP 503 故障后的自动补跑。浏览器测试涵盖配对应答、重新打开项目、生成面向社群的材料及关联证据的变更。加拿大调查实例还通过独立计算核对了 **304 个表格单元格和 138 个数值**。[验证记录与复现说明](validation/linux/README.md)
+1.9.0 版源代码通过了 **520 项 Python 测试**。[发布检查](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/actions/runs/53181744303)覆盖 Windows x64 和两种 Linux 架构。问卷测试覆盖 17 种抽样方式、相似作答诊断、中断处理及两种文件格式。120 题回归测试核查远距离跳题、定向恢复与可选题留空。[浏览器测试](tests/pilot.cjs)使用本机模型替身，对两个语言版本分别验证 200 个角色并发及 HTTP 503 故障后的自动补跑。浏览器测试涵盖配对应答、重新打开项目、生成面向社群的材料及关联证据的变更。加拿大调查实例还通过独立计算核对了 **304 个表格单元格和 138 个数值**。[验证记录与复现说明](validation/linux/README.md)
 
 [1.6.1 版跨平台测试](validation/linux/README.md#what-travels-with-a-project)在 Windows x64、Linux x86_64 和 Linux aarch64 上使用模拟研究数据测试了两个托管模型。全部 24 次请求均通过了相应检查，涵盖选定上下文、连续追问、清除对话，以及修改分母后再次使用该定义。
 
