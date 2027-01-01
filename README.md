@@ -41,84 +41,176 @@ The **Methods toolkit** lets a research team hold the outcome, observation windo
 
 <a name="catalogue-190"></a>
 
-### Find a method by research task
+### All 120 calculators
 
-The catalogue contains **26 basic, 50 intermediate and 44 advanced calculators**. Select **New in 1.9** to see the 80 additions, or search across all 120. Expand a field below and select any calculator to see its input order, assumptions and worked result.
+The catalogue contains **26 basic, 50 intermediate and 44 advanced calculators**. Select **New in 1.9** to see the 80 additions, or search across all 120. Select a calculator by name to see its inputs, assumptions and worked result. The numbers match across both languages.
 
-<details>
-<summary><strong>General statistics</strong> · 20 new</summary>
+[001–020 General statistics](#catalogue-190-statistics) · [021–040 Epidemiology](#catalogue-190-epidemiology) · [041–060 Meta-analysis](#catalogue-190-synthesis) · [061–080 Clinical studies](#catalogue-190-clinical) · [081–120 Existing calculators](#catalogue-190-design)
 
-| Research task | Calculators and worked examples |
-|---|---|
-| Distributions and reference values | [Distribution summary](docs/methods/statistics.md#stat_summary) · [Single proportion](docs/methods/statistics.md#stat_binomial) · [One-sample t test](docs/methods/statistics.md#stat_one_t) · [Normality assessment](docs/methods/statistics.md#stat_normal) · [Quantile interval](docs/methods/statistics.md#stat_quantile) |
-| Associations and measurement | [Correlation and concordance](docs/methods/statistics.md#stat_corr) · [Partial correlation](docs/methods/statistics.md#stat_partial) · [Deming measurement regression](docs/methods/statistics.md#stat_deming) |
-| Independent groups | [One-way ANOVA](docs/methods/statistics.md#stat_anova) · [Equality of variances](docs/methods/statistics.md#stat_variance) · [Pairwise mean comparisons](docs/methods/statistics.md#stat_posthoc) · [Kruskal–Wallis test](docs/methods/statistics.md#stat_kw) |
-| Paired and repeated observations | [Wilcoxon signed ranks](docs/methods/statistics.md#stat_signed) · [Friedman repeated ranks](docs/methods/statistics.md#stat_friedman) · [Cochran Q for paired proportions](docs/methods/statistics.md#stat_cochran) · [Repeated-measures ANOVA](docs/methods/statistics.md#stat_repeated) |
-| Categorical data | [Contingency table residuals](docs/methods/statistics.md#stat_contingency) · [Goodness of fit](docs/methods/statistics.md#stat_gof) |
-| Structure of a scale | [Principal component analysis](docs/methods/statistics.md#stat_pca) · [Factorability diagnostics](docs/methods/statistics.md#stat_kmo) |
+<a name="catalogue-190-statistics"></a>
 
-</details>
+#### General statistics · 20 new
 
-<details>
-<summary><strong>Epidemiology</strong> · 20 new</summary>
+| No. | Calculator | Level | Research task |
+|---:|---|---|---|
+| 001 | [Distribution summary](docs/methods/statistics.md#stat_summary) | Basic | Distributions and reference values |
+| 002 | [Single proportion](docs/methods/statistics.md#stat_binomial) | Basic | Distributions and reference values |
+| 003 | [One-sample t test](docs/methods/statistics.md#stat_one_t) | Basic | Distributions and reference values |
+| 004 | [Normality assessment](docs/methods/statistics.md#stat_normal) | Basic | Distributions and reference values |
+| 005 | [Quantile interval](docs/methods/statistics.md#stat_quantile) | Intermediate | Distributions and reference values |
+| 006 | [Correlation and concordance](docs/methods/statistics.md#stat_corr) | Basic | Associations and measurement |
+| 007 | [Partial correlation](docs/methods/statistics.md#stat_partial) | Advanced | Associations and measurement |
+| 008 | [Deming measurement regression](docs/methods/statistics.md#stat_deming) | Advanced | Associations and measurement |
+| 009 | [One-way ANOVA](docs/methods/statistics.md#stat_anova) | Intermediate | Independent groups |
+| 010 | [Equality of variances](docs/methods/statistics.md#stat_variance) | Basic | Independent groups |
+| 011 | [Pairwise mean comparisons](docs/methods/statistics.md#stat_posthoc) | Intermediate | Independent groups |
+| 012 | [Kruskal–Wallis test](docs/methods/statistics.md#stat_kw) | Intermediate | Independent groups |
+| 013 | [Wilcoxon signed ranks](docs/methods/statistics.md#stat_signed) | Intermediate | Paired and repeated observations |
+| 014 | [Friedman repeated ranks](docs/methods/statistics.md#stat_friedman) | Intermediate | Paired and repeated observations |
+| 015 | [Cochran Q for paired proportions](docs/methods/statistics.md#stat_cochran) | Intermediate | Paired and repeated observations |
+| 016 | [Repeated-measures ANOVA](docs/methods/statistics.md#stat_repeated) | Advanced | Paired and repeated observations |
+| 017 | [Contingency table residuals](docs/methods/statistics.md#stat_contingency) | Intermediate | Categorical data |
+| 018 | [Goodness of fit](docs/methods/statistics.md#stat_gof) | Basic | Categorical data |
+| 019 | [Principal component analysis](docs/methods/statistics.md#stat_pca) | Advanced | Structure of a scale |
+| 020 | [Factorability diagnostics](docs/methods/statistics.md#stat_kmo) | Advanced | Structure of a scale |
 
-| Research task | Calculators and worked examples |
-|---|---|
-| Incidence and standardisation | [Person-time incidence](docs/methods/epidemiology.md#epi_rate) · [Exact incidence rate ratio](docs/methods/epidemiology.md#epi_irr) · [Age-standardized incidence](docs/methods/epidemiology.md#epi_dsr) · [Indirect standardization](docs/methods/epidemiology.md#epi_smr) · [Stratified incidence ratio](docs/methods/epidemiology.md#epi_mh_rate) |
-| Attribution and interaction | [Population attributable fraction](docs/methods/epidemiology.md#epi_paf) · [Potential impact fraction](docs/methods/epidemiology.md#epi_pif) · [Joint exposure interaction](docs/methods/epidemiology.md#epi_interaction) |
-| Bias and sensitivity | [E-value sensitivity](docs/methods/epidemiology.md#epi_evalue) · [Binary confounder correction](docs/methods/epidemiology.md#epi_confounder) · [Outcome misclassification](docs/methods/epidemiology.md#epi_misclass) · [Case–control selection bias](docs/methods/epidemiology.md#epi_selection) |
-| Survey sampling | [Stratified survey prevalence](docs/methods/epidemiology.md#epi_strata) · [Replicate-weight analysis](docs/methods/epidemiology.md#epi_brr) · [Two-margin raking](docs/methods/epidemiology.md#epi_rake) |
-| Weighting and balance | [Propensity score weighting](docs/methods/epidemiology.md#epi_ipw) · [Covariate balance](docs/methods/epidemiology.md#epi_balance) |
-| Inequality and population size | [Health concentration index](docs/methods/epidemiology.md#epi_concentration) · [Theil inequality decomposition](docs/methods/epidemiology.md#epi_theil) · [Two-source population size](docs/methods/epidemiology.md#epi_capture) |
+[Back to the catalogue](#catalogue-190)
 
-</details>
+<a name="catalogue-190-epidemiology"></a>
 
-<details>
-<summary><strong>Meta-analysis</strong> · 20 new</summary>
+#### Epidemiology · 20 new
 
-| Research task | Calculators and worked examples |
-|---|---|
-| Prepare study estimates | [Ratio interval to log SE](docs/methods/synthesis.md#meta_ratio_se) · [Combine study arms](docs/methods/synthesis.md#meta_combine_arms) · [Recover change-score SD](docs/methods/synthesis.md#meta_change_sd) |
-| Continuous outcomes | [Hedges’ g](docs/methods/synthesis.md#meta_hedges) · [Ratio of means](docs/methods/synthesis.md#meta_rom) |
-| Binary outcomes and correlations | [Peto odds ratio](docs/methods/synthesis.md#meta_peto) · [Mantel–Haenszel risk ratio](docs/methods/synthesis.md#meta_mh_rr) · [Prevalence synthesis](docs/methods/synthesis.md#meta_prevalence) · [Correlation synthesis](docs/methods/synthesis.md#meta_fisher_z) |
-| Accumulation and heterogeneity | [Cumulative synthesis](docs/methods/synthesis.md#meta_cumulative) · [Subgroup heterogeneity](docs/methods/synthesis.md#meta_subgroups) · [Q-profile interval for τ²](docs/methods/synthesis.md#meta_q_profile) · [Heterogeneity estimator sensitivity](docs/methods/synthesis.md#meta_tau_sensitivity) |
-| Small-study effects | [Egger regression test](docs/methods/synthesis.md#meta_egger) · [Begg–Mazumdar rank test](docs/methods/synthesis.md#meta_begg) · [PET and PEESE extrapolation](docs/methods/synthesis.md#meta_pet_peese) |
-| Synthesis across study designs | [Combine independent p-values](docs/methods/synthesis.md#meta_combine_p) · [Anchored indirect comparison](docs/methods/synthesis.md#meta_bucher) · [Correlated effects within studies](docs/methods/synthesis.md#meta_correlated) · [Bayesian synthesis with known τ](docs/methods/synthesis.md#meta_bayes) |
+| No. | Calculator | Level | Research task |
+|---:|---|---|---|
+| 021 | [Person-time incidence](docs/methods/epidemiology.md#epi_rate) | Basic | Incidence and standardisation |
+| 022 | [Exact incidence rate ratio](docs/methods/epidemiology.md#epi_irr) | Intermediate | Incidence and standardisation |
+| 023 | [Age-standardized incidence](docs/methods/epidemiology.md#epi_dsr) | Advanced | Incidence and standardisation |
+| 024 | [Indirect standardization](docs/methods/epidemiology.md#epi_smr) | Intermediate | Incidence and standardisation |
+| 025 | [Stratified incidence ratio](docs/methods/epidemiology.md#epi_mh_rate) | Advanced | Incidence and standardisation |
+| 026 | [Population attributable fraction](docs/methods/epidemiology.md#epi_paf) | Intermediate | Attribution and interaction |
+| 027 | [Potential impact fraction](docs/methods/epidemiology.md#epi_pif) | Intermediate | Attribution and interaction |
+| 028 | [Joint exposure interaction](docs/methods/epidemiology.md#epi_interaction) | Advanced | Attribution and interaction |
+| 029 | [E-value sensitivity](docs/methods/epidemiology.md#epi_evalue) | Intermediate | Bias and sensitivity |
+| 030 | [Binary confounder correction](docs/methods/epidemiology.md#epi_confounder) | Intermediate | Bias and sensitivity |
+| 031 | [Outcome misclassification](docs/methods/epidemiology.md#epi_misclass) | Intermediate | Bias and sensitivity |
+| 032 | [Case–control selection bias](docs/methods/epidemiology.md#epi_selection) | Advanced | Bias and sensitivity |
+| 033 | [Stratified survey prevalence](docs/methods/epidemiology.md#epi_strata) | Intermediate | Survey sampling |
+| 034 | [Replicate-weight analysis](docs/methods/epidemiology.md#epi_brr) | Advanced | Survey sampling |
+| 035 | [Two-margin raking](docs/methods/epidemiology.md#epi_rake) | Advanced | Survey sampling |
+| 036 | [Propensity score weighting](docs/methods/epidemiology.md#epi_ipw) | Advanced | Weighting and balance |
+| 037 | [Covariate balance](docs/methods/epidemiology.md#epi_balance) | Intermediate | Weighting and balance |
+| 038 | [Health concentration index](docs/methods/epidemiology.md#epi_concentration) | Intermediate | Inequality and population size |
+| 039 | [Theil inequality decomposition](docs/methods/epidemiology.md#epi_theil) | Advanced | Inequality and population size |
+| 040 | [Two-source population size](docs/methods/epidemiology.md#epi_capture) | Advanced | Inequality and population size |
 
-</details>
+[Back to the catalogue](#catalogue-190)
 
-<details>
-<summary><strong>Clinical studies</strong> · 20 new</summary>
+<a name="catalogue-190-synthesis"></a>
 
-| Research task | Calculators and worked examples |
-|---|---|
-| Survival and follow-up | [Kaplan–Meier survival](docs/methods/clinical.md#clin_km) · [Reverse Kaplan–Meier follow-up](docs/methods/clinical.md#clin_followup) · [Log-rank test](docs/methods/clinical.md#clin_logrank) · [Restricted mean survival](docs/methods/clinical.md#clin_rmst) · [Competing risks](docs/methods/clinical.md#clin_competing) · [Cox proportional hazards](docs/methods/clinical.md#clin_cox) |
-| Diagnostic accuracy | [Diagnostic accuracy](docs/methods/clinical.md#clin_accuracy) · [Predictive values across settings](docs/methods/clinical.md#clin_transport) · [Diagnostic study size](docs/methods/clinical.md#clin_diag_size) · [Paired ROC comparison](docs/methods/clinical.md#clin_delong) |
-| Prediction and calibration | [Logistic recalibration](docs/methods/clinical.md#clin_calibration) · [Calibration by risk band](docs/methods/clinical.md#clin_reliability) · [Probability scoring](docs/methods/clinical.md#clin_scores) · [Precision–recall analysis](docs/methods/clinical.md#clin_pr) |
-| Decision thresholds | [Decision curve analysis](docs/methods/clinical.md#clin_netbenefit) |
-| Trial design and inference | [Survival trial event target](docs/methods/clinical.md#clin_schoenfeld) · [Binary superiority trial size](docs/methods/clinical.md#clin_binary_size) · [Noninferiority by risk difference](docs/methods/clinical.md#clin_noninferiority) |
-| Robustness of conclusions | [Missing outcome tipping point](docs/methods/clinical.md#clin_tipping) · [Fragility index](docs/methods/clinical.md#clin_fragility) |
+#### Meta-analysis · 20 new
 
-</details>
+| No. | Calculator | Level | Research task |
+|---:|---|---|---|
+| 041 | [Ratio interval to log SE](docs/methods/synthesis.md#meta_ratio_se) | Basic | Prepare study estimates |
+| 042 | [Combine study arms](docs/methods/synthesis.md#meta_combine_arms) | Basic | Prepare study estimates |
+| 043 | [Recover change-score SD](docs/methods/synthesis.md#meta_change_sd) | Basic | Prepare study estimates |
+| 044 | [Hedges’ g](docs/methods/synthesis.md#meta_hedges) | Intermediate | Continuous outcomes |
+| 045 | [Ratio of means](docs/methods/synthesis.md#meta_rom) | Intermediate | Continuous outcomes |
+| 046 | [Peto odds ratio](docs/methods/synthesis.md#meta_peto) | Intermediate | Binary outcomes and correlations |
+| 047 | [Mantel–Haenszel risk ratio](docs/methods/synthesis.md#meta_mh_rr) | Intermediate | Binary outcomes and correlations |
+| 048 | [Prevalence synthesis](docs/methods/synthesis.md#meta_prevalence) | Intermediate | Binary outcomes and correlations |
+| 049 | [Correlation synthesis](docs/methods/synthesis.md#meta_fisher_z) | Intermediate | Binary outcomes and correlations |
+| 050 | [Cumulative synthesis](docs/methods/synthesis.md#meta_cumulative) | Intermediate | Accumulation and heterogeneity |
+| 051 | [Subgroup heterogeneity](docs/methods/synthesis.md#meta_subgroups) | Intermediate | Accumulation and heterogeneity |
+| 052 | [Q-profile interval for τ²](docs/methods/synthesis.md#meta_q_profile) | Advanced | Accumulation and heterogeneity |
+| 053 | [Heterogeneity estimator sensitivity](docs/methods/synthesis.md#meta_tau_sensitivity) | Advanced | Accumulation and heterogeneity |
+| 054 | [Egger regression test](docs/methods/synthesis.md#meta_egger) | Advanced | Small-study effects |
+| 055 | [Begg–Mazumdar rank test](docs/methods/synthesis.md#meta_begg) | Advanced | Small-study effects |
+| 056 | [PET and PEESE extrapolation](docs/methods/synthesis.md#meta_pet_peese) | Advanced | Small-study effects |
+| 057 | [Combine independent p-values](docs/methods/synthesis.md#meta_combine_p) | Intermediate | Synthesis across study designs |
+| 058 | [Anchored indirect comparison](docs/methods/synthesis.md#meta_bucher) | Advanced | Synthesis across study designs |
+| 059 | [Correlated effects within studies](docs/methods/synthesis.md#meta_correlated) | Advanced | Synthesis across study designs |
+| 060 | [Bayesian synthesis with known τ](docs/methods/synthesis.md#meta_bayes) | Advanced | Synthesis across study designs |
 
-<details>
-<summary><strong>Study design, measurement, equity and inference</strong> · 40 existing</summary>
+[Back to the catalogue](#catalogue-190)
 
-| Research task | Calculators and worked examples |
-|---|---|
-| Study planning and privacy | [Power & sample size](docs/methods/design.md#power) · [Survey precision](docs/methods/design.md#precision) · [Intersectional privacy](docs/methods/design.md#intersection) |
-| Measurement and agreement | [Scale reliability](docs/methods/design.md#scale) · [Interrater reliability · ICC](docs/methods/design.md#reliability_icc) · [Bland–Altman agreement](docs/methods/design.md#agreement) · [Ordinal agreement](docs/methods/design.md#ordinal) · [Multiple coders](docs/methods/design.md#multi_rater) |
-| Service access and recorded counts | [Service preference & receipt](docs/methods/design.md#care) · [Service pathway](docs/methods/design.md#cascade) · [Reported denominator check](docs/methods/design.md#rounding) |
-| Missing outcomes and nonresponse | [Missing outcome bounds](docs/methods/design.md#missing) · [Nonresponse sensitivity](docs/methods/design.md#selection) · [Multiple imputation pooling](docs/methods/design.md#rubin) |
-| Survey design and population composition | [Survey weights](docs/methods/design.md#weights) · [Clustered survey proportion](docs/methods/design.md#clustered) · [Direct standardization](docs/methods/design.md#standardize) · [Composition of a gap](docs/methods/design.md#composition_gap) |
-| Policy and inequality | [Policy comparison](docs/methods/design.md#policy) · [Ordered trend test](docs/methods/design.md#trend) · [Slope & relative inequality](docs/methods/design.md#equity_index) |
-| Comparisons of proportions | [Two-group effects](docs/methods/design.md#binary) · [Fisher exact test](docs/methods/design.md#fisher) · [Independent group proportions](docs/methods/design.md#omnibus) · [Stratified odds ratio](docs/methods/design.md#mh) · [Paired prevalence change](docs/methods/design.md#paired_rates) · [Paired binary change](docs/methods/design.md#mcnemar) |
-| Means, ranks and multiple testing | [Welch mean difference](docs/methods/design.md#welch) · [Rank sum comparison](docs/methods/design.md#rank_sum) · [Multiplicity control](docs/methods/design.md#adjust) |
-| Equivalence | [Equivalence testing](docs/methods/design.md#equivalence) · [Paired equivalence](docs/methods/design.md#paired_tost) · [Proportion equivalence](docs/methods/design.md#agreement_limits) |
-| Regression and discrimination | [Logistic regression](docs/methods/design.md#logistic) · [Modified Poisson](docs/methods/design.md#modified_poisson) · [ROC discrimination · AUC](docs/methods/design.md#auc) |
-| Evidence review and synthesis | [Screening agreement](docs/methods/design.md#screening) · [Search overlap](docs/methods/design.md#overlap) · [Random-effects meta-regression](docs/methods/design.md#meta_regression) · [Prediction intervals for ratios](docs/methods/design.md#prediction_interval) |
+<a name="catalogue-190-clinical"></a>
 
-</details>
+#### Clinical studies · 20 new
+
+| No. | Calculator | Level | Research task |
+|---:|---|---|---|
+| 061 | [Kaplan–Meier survival](docs/methods/clinical.md#clin_km) | Intermediate | Survival and follow-up |
+| 062 | [Reverse Kaplan–Meier follow-up](docs/methods/clinical.md#clin_followup) | Intermediate | Survival and follow-up |
+| 063 | [Log-rank test](docs/methods/clinical.md#clin_logrank) | Intermediate | Survival and follow-up |
+| 064 | [Restricted mean survival](docs/methods/clinical.md#clin_rmst) | Advanced | Survival and follow-up |
+| 065 | [Competing risks](docs/methods/clinical.md#clin_competing) | Advanced | Survival and follow-up |
+| 066 | [Cox proportional hazards](docs/methods/clinical.md#clin_cox) | Advanced | Survival and follow-up |
+| 067 | [Diagnostic accuracy](docs/methods/clinical.md#clin_accuracy) | Basic | Diagnostic accuracy |
+| 068 | [Predictive values across settings](docs/methods/clinical.md#clin_transport) | Intermediate | Diagnostic accuracy |
+| 069 | [Diagnostic study size](docs/methods/clinical.md#clin_diag_size) | Intermediate | Diagnostic accuracy |
+| 070 | [Paired ROC comparison](docs/methods/clinical.md#clin_delong) | Advanced | Diagnostic accuracy |
+| 071 | [Logistic recalibration](docs/methods/clinical.md#clin_calibration) | Advanced | Prediction and calibration |
+| 072 | [Calibration by risk band](docs/methods/clinical.md#clin_reliability) | Intermediate | Prediction and calibration |
+| 073 | [Probability scoring](docs/methods/clinical.md#clin_scores) | Basic | Prediction and calibration |
+| 074 | [Precision–recall analysis](docs/methods/clinical.md#clin_pr) | Intermediate | Prediction and calibration |
+| 075 | [Decision curve analysis](docs/methods/clinical.md#clin_netbenefit) | Advanced | Decision thresholds |
+| 076 | [Survival trial event target](docs/methods/clinical.md#clin_schoenfeld) | Intermediate | Trial design and inference |
+| 077 | [Binary superiority trial size](docs/methods/clinical.md#clin_binary_size) | Intermediate | Trial design and inference |
+| 078 | [Noninferiority by risk difference](docs/methods/clinical.md#clin_noninferiority) | Advanced | Trial design and inference |
+| 079 | [Missing outcome tipping point](docs/methods/clinical.md#clin_tipping) | Intermediate | Robustness of conclusions |
+| 080 | [Fragility index](docs/methods/clinical.md#clin_fragility) | Advanced | Robustness of conclusions |
+
+[Back to the catalogue](#catalogue-190)
+
+<a name="catalogue-190-design"></a>
+
+#### Study design, measurement, equity and inference · 40 existing
+
+| No. | Calculator | Level | Research task |
+|---:|---|---|---|
+| 081 | [Power & sample size](docs/methods/design.md#power) | Basic | Study planning and privacy |
+| 082 | [Survey precision](docs/methods/design.md#precision) | Basic | Study planning and privacy |
+| 083 | [Intersectional privacy](docs/methods/design.md#intersection) | Basic | Study planning and privacy |
+| 084 | [Scale reliability](docs/methods/design.md#scale) | Intermediate | Measurement and agreement |
+| 085 | [Interrater reliability · ICC](docs/methods/design.md#reliability_icc) | Advanced | Measurement and agreement |
+| 086 | [Bland–Altman agreement](docs/methods/design.md#agreement) | Intermediate | Measurement and agreement |
+| 087 | [Ordinal agreement](docs/methods/design.md#ordinal) | Intermediate | Measurement and agreement |
+| 088 | [Multiple coders](docs/methods/design.md#multi_rater) | Advanced | Measurement and agreement |
+| 089 | [Service preference & receipt](docs/methods/design.md#care) | Basic | Service access and recorded counts |
+| 090 | [Service pathway](docs/methods/design.md#cascade) | Basic | Service access and recorded counts |
+| 091 | [Reported denominator check](docs/methods/design.md#rounding) | Basic | Service access and recorded counts |
+| 092 | [Missing outcome bounds](docs/methods/design.md#missing) | Basic | Missing outcomes and nonresponse |
+| 093 | [Nonresponse sensitivity](docs/methods/design.md#selection) | Advanced | Missing outcomes and nonresponse |
+| 094 | [Multiple imputation pooling](docs/methods/design.md#rubin) | Advanced | Missing outcomes and nonresponse |
+| 095 | [Survey weights](docs/methods/design.md#weights) | Intermediate | Survey design and population composition |
+| 096 | [Clustered survey proportion](docs/methods/design.md#clustered) | Advanced | Survey design and population composition |
+| 097 | [Direct standardization](docs/methods/design.md#standardize) | Advanced | Survey design and population composition |
+| 098 | [Composition of a gap](docs/methods/design.md#composition_gap) | Advanced | Survey design and population composition |
+| 099 | [Policy comparison](docs/methods/design.md#policy) | Advanced | Policy and inequality |
+| 100 | [Ordered trend test](docs/methods/design.md#trend) | Intermediate | Policy and inequality |
+| 101 | [Slope & relative inequality](docs/methods/design.md#equity_index) | Advanced | Policy and inequality |
+| 102 | [Two-group effects](docs/methods/design.md#binary) | Basic | Comparisons of proportions |
+| 103 | [Fisher exact test](docs/methods/design.md#fisher) | Basic | Comparisons of proportions |
+| 104 | [Independent group proportions](docs/methods/design.md#omnibus) | Basic | Comparisons of proportions |
+| 105 | [Stratified odds ratio](docs/methods/design.md#mh) | Advanced | Comparisons of proportions |
+| 106 | [Paired prevalence change](docs/methods/design.md#paired_rates) | Intermediate | Comparisons of proportions |
+| 107 | [Paired binary change](docs/methods/design.md#mcnemar) | Intermediate | Comparisons of proportions |
+| 108 | [Welch mean difference](docs/methods/design.md#welch) | Intermediate | Means, ranks and multiple testing |
+| 109 | [Rank sum comparison](docs/methods/design.md#rank_sum) | Intermediate | Means, ranks and multiple testing |
+| 110 | [Multiplicity control](docs/methods/design.md#adjust) | Basic | Means, ranks and multiple testing |
+| 111 | [Equivalence testing](docs/methods/design.md#equivalence) | Intermediate | Equivalence |
+| 112 | [Paired equivalence](docs/methods/design.md#paired_tost) | Intermediate | Equivalence |
+| 113 | [Proportion equivalence](docs/methods/design.md#agreement_limits) | Intermediate | Equivalence |
+| 114 | [Logistic regression](docs/methods/design.md#logistic) | Advanced | Regression and discrimination |
+| 115 | [Modified Poisson](docs/methods/design.md#modified_poisson) | Advanced | Regression and discrimination |
+| 116 | [ROC discrimination · AUC](docs/methods/design.md#auc) | Intermediate | Regression and discrimination |
+| 117 | [Screening agreement](docs/methods/design.md#screening) | Basic | Evidence review and synthesis |
+| 118 | [Search overlap](docs/methods/design.md#overlap) | Basic | Evidence review and synthesis |
+| 119 | [Random-effects meta-regression](docs/methods/design.md#meta_regression) | Advanced | Evidence review and synthesis |
+| 120 | [Prediction intervals for ratios](docs/methods/design.md#prediction_interval) | Advanced | Evidence review and synthesis |
+
+[Back to the catalogue](#catalogue-190)
 
 **Six workspace links** open related tasks directly from the toolkit. **Protocol history** and **Inclusive instruments** support study planning. **Response audit** and **Regression & contrasts** connect survey definitions to estimates. **Evidence synthesis** and **Coding agreement** support quantitative and qualitative review. These links are counted separately from the 120 calculators.
 
@@ -337,84 +429,176 @@ If you use Zhang Chengmeng’s Laboratory in research, we welcome a citation to 
 
 <a name="catalogue-190-zh"></a>
 
-### 按研究任务查找方法
+### 120 个计算工具完整清单
 
-工具箱包含**基础 26 项、中级 50 项、高级 44 项**。勾选“1.9 版新增”即可集中查看本次新增的 80 项，也可在全部 120 项中检索。展开下方任一领域，点击工具名称即可查阅输入顺序、方法假设和计算实例。
+工具箱包含**基础 26 项、中级 50 项、高级 44 项**。勾选“1.9 版新增”即可集中查看本次新增的 80 项，也可在全部 120 项中检索。点击工具名称可查看输入顺序、方法假设和计算实例。中英文目录的编号一一对应。
 
-<details>
-<summary><strong>基础与多元统计</strong> · 新增 20 项</summary>
+[001–020 基础与多元统计](#catalogue-190-zh-statistics) · [021–040 流行病学](#catalogue-190-zh-epidemiology) · [041–060 Meta 分析](#catalogue-190-zh-synthesis) · [061–080 临床研究](#catalogue-190-zh-clinical) · [081–120 原有工具](#catalogue-190-zh-design)
 
-| 研究任务 | 计算工具与算例 |
-|---|---|
-| 分布与参照值 | [分布与离散程度](docs/methods/statistics-zh.md#stat_summary) · [单组率与区间估计](docs/methods/statistics-zh.md#stat_binomial) · [单样本 t 检验](docs/methods/statistics-zh.md#stat_one_t) · [正态性检验](docs/methods/statistics-zh.md#stat_normal) · [分位数的次序统计量区间](docs/methods/statistics-zh.md#stat_quantile) |
-| 关联与测量 | [相关性与秩相关](docs/methods/statistics-zh.md#stat_corr) · [偏相关分析](docs/methods/statistics-zh.md#stat_partial) · [Deming 测量误差回归](docs/methods/statistics-zh.md#stat_deming) |
-| 独立组比较 | [单因素方差分析](docs/methods/statistics-zh.md#stat_anova) · [方差齐性检验](docs/methods/statistics-zh.md#stat_variance) · [多组均值的事后比较](docs/methods/statistics-zh.md#stat_posthoc) · [Kruskal–Wallis 多组秩检验](docs/methods/statistics-zh.md#stat_kw) |
-| 配对与重复测量 | [Wilcoxon 配对符号秩检验](docs/methods/statistics-zh.md#stat_signed) · [Friedman 重复测量秩检验](docs/methods/statistics-zh.md#stat_friedman) · [Cochran Q 多组配对率检验](docs/methods/statistics-zh.md#stat_cochran) · [单因素重复测量方差分析](docs/methods/statistics-zh.md#stat_repeated) |
-| 分类资料 | [列联表残差诊断](docs/methods/statistics-zh.md#stat_contingency) · [分类分布拟合优度](docs/methods/statistics-zh.md#stat_gof) |
-| 量表结构 | [主成分分析](docs/methods/statistics-zh.md#stat_pca) · [因子分析适用性诊断](docs/methods/statistics-zh.md#stat_kmo) |
+<a name="catalogue-190-zh-statistics"></a>
 
-</details>
+#### 基础与多元统计 · 新增 20 项
 
-<details>
-<summary><strong>流行病学</strong> · 新增 20 项</summary>
+| 编号 | 计算工具 | 层级 | 研究任务 |
+|---:|---|---|---|
+| 001 | [分布与离散程度](docs/methods/statistics-zh.md#stat_summary) | 基础 | 分布与参照值 |
+| 002 | [单组率与区间估计](docs/methods/statistics-zh.md#stat_binomial) | 基础 | 分布与参照值 |
+| 003 | [单样本 t 检验](docs/methods/statistics-zh.md#stat_one_t) | 基础 | 分布与参照值 |
+| 004 | [正态性检验](docs/methods/statistics-zh.md#stat_normal) | 基础 | 分布与参照值 |
+| 005 | [分位数的次序统计量区间](docs/methods/statistics-zh.md#stat_quantile) | 中级 | 分布与参照值 |
+| 006 | [相关性与秩相关](docs/methods/statistics-zh.md#stat_corr) | 基础 | 关联与测量 |
+| 007 | [偏相关分析](docs/methods/statistics-zh.md#stat_partial) | 高级 | 关联与测量 |
+| 008 | [Deming 测量误差回归](docs/methods/statistics-zh.md#stat_deming) | 高级 | 关联与测量 |
+| 009 | [单因素方差分析](docs/methods/statistics-zh.md#stat_anova) | 中级 | 独立组比较 |
+| 010 | [方差齐性检验](docs/methods/statistics-zh.md#stat_variance) | 基础 | 独立组比较 |
+| 011 | [多组均值的事后比较](docs/methods/statistics-zh.md#stat_posthoc) | 中级 | 独立组比较 |
+| 012 | [Kruskal–Wallis 多组秩检验](docs/methods/statistics-zh.md#stat_kw) | 中级 | 独立组比较 |
+| 013 | [Wilcoxon 配对符号秩检验](docs/methods/statistics-zh.md#stat_signed) | 中级 | 配对与重复测量 |
+| 014 | [Friedman 重复测量秩检验](docs/methods/statistics-zh.md#stat_friedman) | 中级 | 配对与重复测量 |
+| 015 | [Cochran Q 多组配对率检验](docs/methods/statistics-zh.md#stat_cochran) | 中级 | 配对与重复测量 |
+| 016 | [单因素重复测量方差分析](docs/methods/statistics-zh.md#stat_repeated) | 高级 | 配对与重复测量 |
+| 017 | [列联表残差诊断](docs/methods/statistics-zh.md#stat_contingency) | 中级 | 分类资料 |
+| 018 | [分类分布拟合优度](docs/methods/statistics-zh.md#stat_gof) | 基础 | 分类资料 |
+| 019 | [主成分分析](docs/methods/statistics-zh.md#stat_pca) | 高级 | 量表结构 |
+| 020 | [因子分析适用性诊断](docs/methods/statistics-zh.md#stat_kmo) | 高级 | 量表结构 |
 
-| 研究任务 | 计算工具与算例 |
-|---|---|
-| 发生率与标化 | [人时发生率](docs/methods/epidemiology-zh.md#epi_rate) · [发生率比精确推断](docs/methods/epidemiology-zh.md#epi_irr) · [年龄标化发生率](docs/methods/epidemiology-zh.md#epi_dsr) · [间接标化比](docs/methods/epidemiology-zh.md#epi_smr) · [分层发生率比](docs/methods/epidemiology-zh.md#epi_mh_rate) |
-| 归因与交互作用 | [人群归因分值](docs/methods/epidemiology-zh.md#epi_paf) · [潜在影响分值](docs/methods/epidemiology-zh.md#epi_pif) · [联合暴露交互作用](docs/methods/epidemiology-zh.md#epi_interaction) |
-| 偏倚与敏感性 | [E 值敏感性分析](docs/methods/epidemiology-zh.md#epi_evalue) · [二元混杂因素校正](docs/methods/epidemiology-zh.md#epi_confounder) · [结局错分校正](docs/methods/epidemiology-zh.md#epi_misclass) · [病例对照研究选择偏倚](docs/methods/epidemiology-zh.md#epi_selection) |
-| 调查抽样与校准 | [分层调查现患率](docs/methods/epidemiology-zh.md#epi_strata) · [重复权重分析](docs/methods/epidemiology-zh.md#epi_brr) · [双边际迭代校准](docs/methods/epidemiology-zh.md#epi_rake) |
-| 加权与平衡 | [倾向评分加权](docs/methods/epidemiology-zh.md#epi_ipw) · [协变量平衡诊断](docs/methods/epidemiology-zh.md#epi_balance) |
-| 健康不平等与总体规模 | [健康集中指数](docs/methods/epidemiology-zh.md#epi_concentration) · [泰尔指数分解](docs/methods/epidemiology-zh.md#epi_theil) · [双来源总体规模估计](docs/methods/epidemiology-zh.md#epi_capture) |
+[返回工具目录](#catalogue-190-zh)
 
-</details>
+<a name="catalogue-190-zh-epidemiology"></a>
 
-<details>
-<summary><strong>Meta 分析</strong> · 新增 20 项</summary>
+#### 流行病学 · 新增 20 项
 
-| 研究任务 | 计算工具与算例 |
-|---|---|
-| 整理研究数据 | [从比值区间反推标准误](docs/methods/synthesis-zh.md#meta_ratio_se) · [合并同一研究的多个组](docs/methods/synthesis-zh.md#meta_combine_arms) · [重建变化值标准差](docs/methods/synthesis-zh.md#meta_change_sd) |
-| 连续型结局 | [Hedges g 标准化均差](docs/methods/synthesis-zh.md#meta_hedges) · [均值比](docs/methods/synthesis-zh.md#meta_rom) |
-| 二分类结局与相关性 | [Peto 法合并比值比](docs/methods/synthesis-zh.md#meta_peto) · [Mantel–Haenszel 法合并风险比](docs/methods/synthesis-zh.md#meta_mh_rr) · [患病率与比例的合并分析](docs/methods/synthesis-zh.md#meta_prevalence) · [相关系数合并](docs/methods/synthesis-zh.md#meta_fisher_z) |
-| 累积证据与异质性 | [累积 Meta 分析](docs/methods/synthesis-zh.md#meta_cumulative) · [亚组间异质性检验](docs/methods/synthesis-zh.md#meta_subgroups) · [τ² 的 Q 剖面区间](docs/methods/synthesis-zh.md#meta_q_profile) · [异质性估计方法敏感性分析](docs/methods/synthesis-zh.md#meta_tau_sensitivity) |
-| 小样本研究效应 | [Egger 回归检验](docs/methods/synthesis-zh.md#meta_egger) · [Begg–Mazumdar 秩相关检验](docs/methods/synthesis-zh.md#meta_begg) · [PET 与 PEESE 外推](docs/methods/synthesis-zh.md#meta_pet_peese) |
-| 不同设计下的证据合并 | [合并独立检验的 p 值](docs/methods/synthesis-zh.md#meta_combine_p) · [基于共同对照的间接比较](docs/methods/synthesis-zh.md#meta_bucher) · [研究内相关效应合并](docs/methods/synthesis-zh.md#meta_correlated) · [给定 τ 的贝叶斯合并](docs/methods/synthesis-zh.md#meta_bayes) |
+| 编号 | 计算工具 | 层级 | 研究任务 |
+|---:|---|---|---|
+| 021 | [人时发生率](docs/methods/epidemiology-zh.md#epi_rate) | 基础 | 发生率与标化 |
+| 022 | [发生率比精确推断](docs/methods/epidemiology-zh.md#epi_irr) | 中级 | 发生率与标化 |
+| 023 | [年龄标化发生率](docs/methods/epidemiology-zh.md#epi_dsr) | 高级 | 发生率与标化 |
+| 024 | [间接标化比](docs/methods/epidemiology-zh.md#epi_smr) | 中级 | 发生率与标化 |
+| 025 | [分层发生率比](docs/methods/epidemiology-zh.md#epi_mh_rate) | 高级 | 发生率与标化 |
+| 026 | [人群归因分值](docs/methods/epidemiology-zh.md#epi_paf) | 中级 | 归因与交互作用 |
+| 027 | [潜在影响分值](docs/methods/epidemiology-zh.md#epi_pif) | 中级 | 归因与交互作用 |
+| 028 | [联合暴露交互作用](docs/methods/epidemiology-zh.md#epi_interaction) | 高级 | 归因与交互作用 |
+| 029 | [E 值敏感性分析](docs/methods/epidemiology-zh.md#epi_evalue) | 中级 | 偏倚与敏感性 |
+| 030 | [二元混杂因素校正](docs/methods/epidemiology-zh.md#epi_confounder) | 中级 | 偏倚与敏感性 |
+| 031 | [结局错分校正](docs/methods/epidemiology-zh.md#epi_misclass) | 中级 | 偏倚与敏感性 |
+| 032 | [病例对照研究选择偏倚](docs/methods/epidemiology-zh.md#epi_selection) | 高级 | 偏倚与敏感性 |
+| 033 | [分层调查现患率](docs/methods/epidemiology-zh.md#epi_strata) | 中级 | 调查抽样与校准 |
+| 034 | [重复权重分析](docs/methods/epidemiology-zh.md#epi_brr) | 高级 | 调查抽样与校准 |
+| 035 | [双边际迭代校准](docs/methods/epidemiology-zh.md#epi_rake) | 高级 | 调查抽样与校准 |
+| 036 | [倾向评分加权](docs/methods/epidemiology-zh.md#epi_ipw) | 高级 | 加权与平衡 |
+| 037 | [协变量平衡诊断](docs/methods/epidemiology-zh.md#epi_balance) | 中级 | 加权与平衡 |
+| 038 | [健康集中指数](docs/methods/epidemiology-zh.md#epi_concentration) | 中级 | 健康不平等与总体规模 |
+| 039 | [泰尔指数分解](docs/methods/epidemiology-zh.md#epi_theil) | 高级 | 健康不平等与总体规模 |
+| 040 | [双来源总体规模估计](docs/methods/epidemiology-zh.md#epi_capture) | 高级 | 健康不平等与总体规模 |
 
-</details>
+[返回工具目录](#catalogue-190-zh)
 
-<details>
-<summary><strong>临床研究</strong> · 新增 20 项</summary>
+<a name="catalogue-190-zh-synthesis"></a>
 
-| 研究任务 | 计算工具与算例 |
-|---|---|
-| 生存与随访 | [Kaplan–Meier 生存估计](docs/methods/clinical-zh.md#clin_km) · [反向 Kaplan–Meier 随访时间](docs/methods/clinical-zh.md#clin_followup) · [对数秩检验](docs/methods/clinical-zh.md#clin_logrank) · [限制平均生存时间差](docs/methods/clinical-zh.md#clin_rmst) · [竞争风险累积发生率](docs/methods/clinical-zh.md#clin_competing) · [Cox 比例风险回归](docs/methods/clinical-zh.md#clin_cox) |
-| 诊断准确性 | [诊断准确性](docs/methods/clinical-zh.md#clin_accuracy) · [不同患病率下的预测值](docs/methods/clinical-zh.md#clin_transport) · [诊断研究样本量](docs/methods/clinical-zh.md#clin_diag_size) · [配对 ROC 曲线比较](docs/methods/clinical-zh.md#clin_delong) |
-| 预测与校准 | [逻辑回归再校准](docs/methods/clinical-zh.md#clin_calibration) · [分段校准分析](docs/methods/clinical-zh.md#clin_reliability) · [概率预测评分](docs/methods/clinical-zh.md#clin_scores) · [精确率与召回率](docs/methods/clinical-zh.md#clin_pr) |
-| 决策阈值 | [决策曲线分析](docs/methods/clinical-zh.md#clin_netbenefit) |
-| 试验设计与推断 | [生存试验目标事件数](docs/methods/clinical-zh.md#clin_schoenfeld) · [二分类结局优效试验样本量](docs/methods/clinical-zh.md#clin_binary_size) · [率差非劣效检验](docs/methods/clinical-zh.md#clin_noninferiority) |
-| 结论稳健性 | [缺失结局临界点](docs/methods/clinical-zh.md#clin_tipping) · [脆弱性指数](docs/methods/clinical-zh.md#clin_fragility) |
+#### Meta 分析 · 新增 20 项
 
-</details>
+| 编号 | 计算工具 | 层级 | 研究任务 |
+|---:|---|---|---|
+| 041 | [从比值区间反推标准误](docs/methods/synthesis-zh.md#meta_ratio_se) | 基础 | 整理研究数据 |
+| 042 | [合并同一研究的多个组](docs/methods/synthesis-zh.md#meta_combine_arms) | 基础 | 整理研究数据 |
+| 043 | [重建变化值标准差](docs/methods/synthesis-zh.md#meta_change_sd) | 基础 | 整理研究数据 |
+| 044 | [Hedges g 标准化均差](docs/methods/synthesis-zh.md#meta_hedges) | 中级 | 连续型结局 |
+| 045 | [均值比](docs/methods/synthesis-zh.md#meta_rom) | 中级 | 连续型结局 |
+| 046 | [Peto 法合并比值比](docs/methods/synthesis-zh.md#meta_peto) | 中级 | 二分类结局与相关性 |
+| 047 | [Mantel–Haenszel 法合并风险比](docs/methods/synthesis-zh.md#meta_mh_rr) | 中级 | 二分类结局与相关性 |
+| 048 | [患病率与比例的合并分析](docs/methods/synthesis-zh.md#meta_prevalence) | 中级 | 二分类结局与相关性 |
+| 049 | [相关系数合并](docs/methods/synthesis-zh.md#meta_fisher_z) | 中级 | 二分类结局与相关性 |
+| 050 | [累积 Meta 分析](docs/methods/synthesis-zh.md#meta_cumulative) | 中级 | 累积证据与异质性 |
+| 051 | [亚组间异质性检验](docs/methods/synthesis-zh.md#meta_subgroups) | 中级 | 累积证据与异质性 |
+| 052 | [τ² 的 Q 剖面区间](docs/methods/synthesis-zh.md#meta_q_profile) | 高级 | 累积证据与异质性 |
+| 053 | [异质性估计方法敏感性分析](docs/methods/synthesis-zh.md#meta_tau_sensitivity) | 高级 | 累积证据与异质性 |
+| 054 | [Egger 回归检验](docs/methods/synthesis-zh.md#meta_egger) | 高级 | 小样本研究效应 |
+| 055 | [Begg–Mazumdar 秩相关检验](docs/methods/synthesis-zh.md#meta_begg) | 高级 | 小样本研究效应 |
+| 056 | [PET 与 PEESE 外推](docs/methods/synthesis-zh.md#meta_pet_peese) | 高级 | 小样本研究效应 |
+| 057 | [合并独立检验的 p 值](docs/methods/synthesis-zh.md#meta_combine_p) | 中级 | 不同设计下的证据合并 |
+| 058 | [基于共同对照的间接比较](docs/methods/synthesis-zh.md#meta_bucher) | 高级 | 不同设计下的证据合并 |
+| 059 | [研究内相关效应合并](docs/methods/synthesis-zh.md#meta_correlated) | 高级 | 不同设计下的证据合并 |
+| 060 | [给定 τ 的贝叶斯合并](docs/methods/synthesis-zh.md#meta_bayes) | 高级 | 不同设计下的证据合并 |
 
-<details>
-<summary><strong>研究设计、测量、公平与统计推断</strong> · 原有 40 项</summary>
+[返回工具目录](#catalogue-190-zh)
 
-| 研究任务 | 计算工具与算例 |
-|---|---|
-| 研究设计与隐私保护 | [统计功效与样本量](docs/methods/design-zh.md#power) · [调查精度](docs/methods/design-zh.md#precision) · [交叉分组隐私](docs/methods/design-zh.md#intersection) |
-| 测量与一致性 | [量表信度](docs/methods/design-zh.md#scale) · [评分者间信度 · ICC](docs/methods/design-zh.md#reliability_icc) · [Bland–Altman 一致性分析](docs/methods/design-zh.md#agreement) · [有序评分一致性](docs/methods/design-zh.md#ordinal) · [多名编码者一致性](docs/methods/design-zh.md#multi_rater) |
-| 服务可及性与人数核对 | [服务意愿与获得情况](docs/methods/design-zh.md#care) · [服务路径](docs/methods/design-zh.md#cascade) · [报告分母核查](docs/methods/design-zh.md#rounding) |
-| 结局缺失与无应答 | [结局缺失时的估计界限](docs/methods/design-zh.md#missing) · [无应答敏感性分析](docs/methods/design-zh.md#selection) · [多重插补结果合并](docs/methods/design-zh.md#rubin) |
-| 调查设计与人群构成 | [调查权重](docs/methods/design-zh.md#weights) · [整群调查比例](docs/methods/design-zh.md#clustered) · [直接标化](docs/methods/design-zh.md#standardize) · [差距构成](docs/methods/design-zh.md#composition_gap) |
-| 政策与健康不平等 | [政策比较](docs/methods/design-zh.md#policy) · [有序趋势检验](docs/methods/design-zh.md#trend) · [斜率不平等指数与相对不平等指数](docs/methods/design-zh.md#equity_index) |
-| 比例比较 | [两组效应](docs/methods/design-zh.md#binary) · [Fisher 精确检验](docs/methods/design-zh.md#fisher) · [独立组比例比较](docs/methods/design-zh.md#omnibus) · [分层比值比](docs/methods/design-zh.md#mh) · [配对患病率变化](docs/methods/design-zh.md#paired_rates) · [配对二分类变化](docs/methods/design-zh.md#mcnemar) |
-| 均值、秩与多重检验 | [Welch 均值差](docs/methods/design-zh.md#welch) · [秩和比较](docs/methods/design-zh.md#rank_sum) · [多重检验校正](docs/methods/design-zh.md#adjust) |
-| 等效性 | [等效性检验](docs/methods/design-zh.md#equivalence) · [配对等效性](docs/methods/design-zh.md#paired_tost) · [比例等效性](docs/methods/design-zh.md#agreement_limits) |
-| 回归与区分度 | [Logistic 回归](docs/methods/design-zh.md#logistic) · [改良 Poisson 回归](docs/methods/design-zh.md#modified_poisson) · [ROC 区分度 · AUC](docs/methods/design-zh.md#auc) |
-| 证据评阅与综合 | [筛选一致性](docs/methods/design-zh.md#screening) · [检索结果重叠](docs/methods/design-zh.md#overlap) · [随机效应元回归](docs/methods/design-zh.md#meta_regression) · [比值预测区间](docs/methods/design-zh.md#prediction_interval) |
+<a name="catalogue-190-zh-clinical"></a>
 
-</details>
+#### 临床研究 · 新增 20 项
+
+| 编号 | 计算工具 | 层级 | 研究任务 |
+|---:|---|---|---|
+| 061 | [Kaplan–Meier 生存估计](docs/methods/clinical-zh.md#clin_km) | 中级 | 生存与随访 |
+| 062 | [反向 Kaplan–Meier 随访时间](docs/methods/clinical-zh.md#clin_followup) | 中级 | 生存与随访 |
+| 063 | [对数秩检验](docs/methods/clinical-zh.md#clin_logrank) | 中级 | 生存与随访 |
+| 064 | [限制平均生存时间差](docs/methods/clinical-zh.md#clin_rmst) | 高级 | 生存与随访 |
+| 065 | [竞争风险累积发生率](docs/methods/clinical-zh.md#clin_competing) | 高级 | 生存与随访 |
+| 066 | [Cox 比例风险回归](docs/methods/clinical-zh.md#clin_cox) | 高级 | 生存与随访 |
+| 067 | [诊断准确性](docs/methods/clinical-zh.md#clin_accuracy) | 基础 | 诊断准确性 |
+| 068 | [不同患病率下的预测值](docs/methods/clinical-zh.md#clin_transport) | 中级 | 诊断准确性 |
+| 069 | [诊断研究样本量](docs/methods/clinical-zh.md#clin_diag_size) | 中级 | 诊断准确性 |
+| 070 | [配对 ROC 曲线比较](docs/methods/clinical-zh.md#clin_delong) | 高级 | 诊断准确性 |
+| 071 | [逻辑回归再校准](docs/methods/clinical-zh.md#clin_calibration) | 高级 | 预测与校准 |
+| 072 | [分段校准分析](docs/methods/clinical-zh.md#clin_reliability) | 中级 | 预测与校准 |
+| 073 | [概率预测评分](docs/methods/clinical-zh.md#clin_scores) | 基础 | 预测与校准 |
+| 074 | [精确率与召回率](docs/methods/clinical-zh.md#clin_pr) | 中级 | 预测与校准 |
+| 075 | [决策曲线分析](docs/methods/clinical-zh.md#clin_netbenefit) | 高级 | 决策阈值 |
+| 076 | [生存试验目标事件数](docs/methods/clinical-zh.md#clin_schoenfeld) | 中级 | 试验设计与推断 |
+| 077 | [二分类结局优效试验样本量](docs/methods/clinical-zh.md#clin_binary_size) | 中级 | 试验设计与推断 |
+| 078 | [率差非劣效检验](docs/methods/clinical-zh.md#clin_noninferiority) | 高级 | 试验设计与推断 |
+| 079 | [缺失结局临界点](docs/methods/clinical-zh.md#clin_tipping) | 中级 | 结论稳健性 |
+| 080 | [脆弱性指数](docs/methods/clinical-zh.md#clin_fragility) | 高级 | 结论稳健性 |
+
+[返回工具目录](#catalogue-190-zh)
+
+<a name="catalogue-190-zh-design"></a>
+
+#### 研究设计、测量、公平与统计推断 · 原有 40 项
+
+| 编号 | 计算工具 | 层级 | 研究任务 |
+|---:|---|---|---|
+| 081 | [统计功效与样本量](docs/methods/design-zh.md#power) | 基础 | 研究设计与隐私保护 |
+| 082 | [调查精度](docs/methods/design-zh.md#precision) | 基础 | 研究设计与隐私保护 |
+| 083 | [交叉分组隐私](docs/methods/design-zh.md#intersection) | 基础 | 研究设计与隐私保护 |
+| 084 | [量表信度](docs/methods/design-zh.md#scale) | 中级 | 测量与一致性 |
+| 085 | [评分者间信度 · ICC](docs/methods/design-zh.md#reliability_icc) | 高级 | 测量与一致性 |
+| 086 | [Bland–Altman 一致性分析](docs/methods/design-zh.md#agreement) | 中级 | 测量与一致性 |
+| 087 | [有序评分一致性](docs/methods/design-zh.md#ordinal) | 中级 | 测量与一致性 |
+| 088 | [多名编码者一致性](docs/methods/design-zh.md#multi_rater) | 高级 | 测量与一致性 |
+| 089 | [服务意愿与获得情况](docs/methods/design-zh.md#care) | 基础 | 服务可及性与人数核对 |
+| 090 | [服务路径](docs/methods/design-zh.md#cascade) | 基础 | 服务可及性与人数核对 |
+| 091 | [报告分母核查](docs/methods/design-zh.md#rounding) | 基础 | 服务可及性与人数核对 |
+| 092 | [结局缺失时的估计界限](docs/methods/design-zh.md#missing) | 基础 | 结局缺失与无应答 |
+| 093 | [无应答敏感性分析](docs/methods/design-zh.md#selection) | 高级 | 结局缺失与无应答 |
+| 094 | [多重插补结果合并](docs/methods/design-zh.md#rubin) | 高级 | 结局缺失与无应答 |
+| 095 | [调查权重](docs/methods/design-zh.md#weights) | 中级 | 调查设计与人群构成 |
+| 096 | [整群调查比例](docs/methods/design-zh.md#clustered) | 高级 | 调查设计与人群构成 |
+| 097 | [直接标化](docs/methods/design-zh.md#standardize) | 高级 | 调查设计与人群构成 |
+| 098 | [差距构成](docs/methods/design-zh.md#composition_gap) | 高级 | 调查设计与人群构成 |
+| 099 | [政策比较](docs/methods/design-zh.md#policy) | 高级 | 政策与健康不平等 |
+| 100 | [有序趋势检验](docs/methods/design-zh.md#trend) | 中级 | 政策与健康不平等 |
+| 101 | [斜率不平等指数与相对不平等指数](docs/methods/design-zh.md#equity_index) | 高级 | 政策与健康不平等 |
+| 102 | [两组效应](docs/methods/design-zh.md#binary) | 基础 | 比例比较 |
+| 103 | [Fisher 精确检验](docs/methods/design-zh.md#fisher) | 基础 | 比例比较 |
+| 104 | [独立组比例比较](docs/methods/design-zh.md#omnibus) | 基础 | 比例比较 |
+| 105 | [分层比值比](docs/methods/design-zh.md#mh) | 高级 | 比例比较 |
+| 106 | [配对患病率变化](docs/methods/design-zh.md#paired_rates) | 中级 | 比例比较 |
+| 107 | [配对二分类变化](docs/methods/design-zh.md#mcnemar) | 中级 | 比例比较 |
+| 108 | [Welch 均值差](docs/methods/design-zh.md#welch) | 中级 | 均值、秩与多重检验 |
+| 109 | [秩和比较](docs/methods/design-zh.md#rank_sum) | 中级 | 均值、秩与多重检验 |
+| 110 | [多重检验校正](docs/methods/design-zh.md#adjust) | 基础 | 均值、秩与多重检验 |
+| 111 | [等效性检验](docs/methods/design-zh.md#equivalence) | 中级 | 等效性 |
+| 112 | [配对等效性](docs/methods/design-zh.md#paired_tost) | 中级 | 等效性 |
+| 113 | [比例等效性](docs/methods/design-zh.md#agreement_limits) | 中级 | 等效性 |
+| 114 | [Logistic 回归](docs/methods/design-zh.md#logistic) | 高级 | 回归与区分度 |
+| 115 | [改良 Poisson 回归](docs/methods/design-zh.md#modified_poisson) | 高级 | 回归与区分度 |
+| 116 | [ROC 区分度 · AUC](docs/methods/design-zh.md#auc) | 中级 | 回归与区分度 |
+| 117 | [筛选一致性](docs/methods/design-zh.md#screening) | 基础 | 证据评阅与综合 |
+| 118 | [检索结果重叠](docs/methods/design-zh.md#overlap) | 基础 | 证据评阅与综合 |
+| 119 | [随机效应元回归](docs/methods/design-zh.md#meta_regression) | 高级 | 证据评阅与综合 |
+| 120 | [比值预测区间](docs/methods/design-zh.md#prediction_interval) | 高级 | 证据评阅与综合 |
+
+[返回工具目录](#catalogue-190-zh)
 
 **六个专题工作区入口**可从工具箱直接打开。“方案历史”和“包容性调查工具”用于研究设计。“应答核查”和“回归与对比”帮助研究团队从核对调查口径进入统计建模。“证据综合”和“编码一致性”分别支持定量证据综合与质性资料评阅。六个入口单独列出，未计入 120 个计算工具。
 
