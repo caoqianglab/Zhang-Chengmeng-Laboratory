@@ -87,7 +87,9 @@ Parsing and sampling run locally. Each approved request sends one fictional prof
 
 In each block, short single-choice items with rotated options or at least eight choices ask for the exact option text. Numeric, long, multiple-choice and scale items use numbered positions. Either representation must identify an unambiguous option. At larger context settings the model sees a longer history from this form. It cannot read another profile or an earlier run through this feature.
 
-When an earlier block has established eligibility and a model returns an unexplained blank, automatic recovery can request one clarification before the next block. The model may leave it blank again. Explicit opt-outs, coded omissions and unresolved routes do not prompt clarification. An item with a completed dependent is left unchanged. When a corrected response changes eligibility, the workbench checks dependent items in order, including branches opened by the repair. The report and `audit.reviewHistory` retain both the reason and the initial answer. Review the final value in the response sheet. Additional requests count toward usage.
+**DeepSeek.** In Preflight, choose lower variation (temperature 0.35, the interface default) or the provider default. The audit records the requested setting. Use the same setting across runs for built-in comparison. Each run starts with the same fictional present and no responses from previous runs. Repetition within a profile and similarity across profiles are separate quantities.
+
+When eligibility is established and a model returns an unexplained blank, automatic recovery can request one clarification. A resolved opening condition in a separate sentence can be omitted from the eligible prompt. The source form retains the complete wording. The model may leave it blank again. Explicit opt-outs, coded omissions and unresolved routes do not prompt clarification. A final pass checks blanks that became eligible within a block or after format recovery. A remaining violation of a known branch or selection limit is held for recovery even on the last automatic pass. When a corrected response changes eligibility, the workbench checks dependent items in order, including branches opened by the repair. The report and `audit.reviewHistory` retain both the reason and the initial answer. Review the final value in the response sheet. Additional requests count toward usage.
 
 A nonblank answer outside an explicit branch or a choice count outside explicit bounds can trigger a targeted recheck. The prior conflicting value and reason remain available for review. Voluntary blanks, refusals and naturally similar answers are never grounds for rewriting responses. The report distinguishes expected skips, answers outside the branch, eligible blanks and unresolved routes. Check the separate list of format repairs by profile, call and item. The audit records the profile revision and the SHA-256 digest of the system prompt.
 
@@ -224,7 +226,9 @@ P006 这样的编号在当前角色库版本中指向固定的虚构情境。可
 
 对于轮换选项或至少有八个选项、且选项均为非数字短文本的单选题，预试优先请模型按原文返回选项。其余选择题和量表按序号返回。程序只接受能唯一对应选项的回答。较大的上下文预算可保留更多本次答卷的前文。各角色、各轮次之间不共享作答历史。
 
-若先前题段已确认本题符合条件，模型却留空且没有说明原因，自动补跑可在下一段前单独复核一次。复核时仍可留空。明确拒答、有原因码的空答和分支未定不触发此项复核。已有下游回答的题目不追溯改动。若修正前题改变后续分支，程序会按题号重新检查受影响的题目，补问新开放的题。复核前的原答和原因保存在报告及 `audit.reviewHistory` 中，最终值可在答卷中核对。额外请求计入使用量。
+**DeepSeek** 在发送前可选择较低随机性（温度 0.35，界面默认）或服务商默认值。导出的核验记录包含请求设置。使用内置跨轮比较时请保持设置相同。每轮从同一虚构生活时点独立开始，不传入前轮答案。应分别考察同一角色的稳定性与不同角色之间的相似性。
+
+若已确认本题符合条件，模型却留空且没有说明原因，自动补跑可单独复核一次。已核实的独立跳题句可在本次提问中省略，原问卷保留全文。复核时仍可留空。明确拒答、有原因码的空答和分支未定不触发此项复核。全卷检查还覆盖同一题段内和格式修复后才确认符合条件的空答。最后一轮补跑后仍有明确跳题冲突或选择数量错误的问卷会保留待处理状态。若修正前题改变后续分支，程序会按题号重新检查受影响的题目，补问新开放的题。复核前的原答和原因保存在报告及 `audit.reviewHistory` 中，最终值可在答卷中核对。额外请求计入使用量。
 
 若明确不满足跳题条件却有非空作答，或选择数超出明确规定的范围，程序可针对该题重新核查，保留原冲突值和原因。自主跳过、明确拒答和不同角色自然达成一致都不会触发改写。报告区分按条件跳过、越界作答、符合条件但留空和分支未定。格式修复明细按角色、调用次序和题号列出。审计表同时记录角色库版本和系统提示词的 SHA-256 校验值。
 

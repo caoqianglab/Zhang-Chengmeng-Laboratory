@@ -3,7 +3,7 @@
 'use strict'
 const {el,esc:e,icon:i,toast}=P, zh=document.documentElement.lang==='zh-CN', t=(en,cn)=>zh?cn:en
 const api=(path,data)=>P.api('pilot/'+path,data), error=err=>toast(err.message||String(err),'error')
-const fresh=()=>({tab:0,rows:[],methods:[],query:'',page:0,config:{method:'random',n:8,seed:2027,field:'group',filters:{},order:'id',ids:[],clusters:2,per:4,probability:.25},params:'',paramStore:{},resume:{},receipts:[],selection:null,questions:[],instructions:'',format:'',parallel:4,budget:8192,results:[],failed:[],summary:null,run:'',busy:false})
+const fresh=()=>({tab:0,rows:[],methods:[],query:'',page:0,config:{method:'random',n:8,seed:2027,field:'group',filters:{},order:'id',ids:[],clusters:2,per:4,probability:.25},params:'',paramStore:{},resume:{},receipts:[],selection:null,questions:[],instructions:'',format:'',parallel:4,budget:8192,style:'focused',results:[],failed:[],summary:null,run:'',busy:false})
 let u=fresh(), cx=null
 const fieldNames={family:t('Family acceptance','家庭接纳'),finances:t('Financial independence','经济独立程度'),education:t('Education','教育经历'),relationship:t('Relationship status','婚恋状况'),group:t('Gender group','身份组'),ageBand:t('Age','年龄'),region:t('Region','地区'),setting:t('Locality','居住地'),support:t('Support','可及支持'),experience:t('Pressure / coercion','施压与强制经历')}
 const names={feminine:t('Trans women','跨性别女性'),masculine:t('Trans men','跨性别男性'),nonbinary:t('Nonbinary / genderqueer','非二元或性别酷儿'),Northeast:t('Northeast','东北'),North:t('North','华北'),East:t('East','华东'),Central:t('Central','华中'),South:t('South','华南'),Southwest:t('Southwest','西南'),Northwest:t('Northwest','西北'),urban:t('City','城市'),town:t('Town','城镇'),rural:t('Rural','乡村'),low:t('Limited','较少'),mixed:t('Mixed','因场景而异'),high:t('Strong','较多'),institution:t('Coercive institution','强制机构'),conversion:t('Conversion attempts','强制扭转'),pressure:t('Pressure','施压'),none:t('Unspecified','未设定')}
@@ -104,7 +104,7 @@ function portrait(list,at,origin){
    back.disabled=!at;forward.disabled=at+1===list.length
    main.innerHTML=`<section class="pl-life-head"><div><h2 id="plLifeName" aria-live="polite">${e(r.label)}</h2><p>${portraitMeta(r)}</p></div><span>${e(r.title)}</span></section>
     <dl>${personal.map(k=>`<div><dt>${e(fieldNames[k])}</dt><dd>${e(r[k])}</dd></div>`).join('')}</dl>
-    ${[[t('Background','成长经历'),r.background],[t('Daily life','生活与人际'),r.context],[t('Formative experiences','性格与经历'),r.voice],[t('Family and everyday choices','家庭与日常取舍'),r.familyStory+t(' ','')+r.choice]].map(([title,paragraph],index)=>`<section class="pl-life-part"><h3><span>0${index+1}</span>${title}</h3><p>${e(paragraph)}</p></section>`).join('')}
+    ${[[t('Background','成长经历'),r.background],[t('Daily life','生活与人际'),r.context],[t('Formative experiences','性格与经历'),r.voice],[t('Family and everyday choices','家庭与日常取舍'),r.familyStory+t(' ','')+r.choice],[t('Routines and decisions','日常习惯与取舍'),r.routine]].map(([title,paragraph],index)=>`<section class="pl-life-part"><h3><span>0${index+1}</span>${title}</h3><p>${e(paragraph)}</p></section>`).join('')}
     <p class="pl-life-end">${t('Support across settings','身边可得的支持')} · ${e(names[r.support])}　/　${t('Fictional names and life histories for survey pretesting.','姓名和经历均为问卷预试创作的虚构情境。')}</p>`
    main.scrollTop=0
    if(document.activeElement?.disabled)main.focus({preventScroll:true})
@@ -281,7 +281,7 @@ function editQuestion(j){
    d.close();render()
  }
 }
-const form=()=>({questions:u.questions,format:u.format||u.manualFormat||'docx',sample:u.selection.config,budget:u.budget,instructions:u.instructions})
+const form=()=>({questions:u.questions,format:u.format||u.manualFormat||'docx',sample:u.selection.config,budget:u.budget,instructions:u.instructions,generation:cx?.provider==='deepseek'?u.style:'standard'})
 function review(){
  const ready=nReady()&&u.questions.length
  el('plPane').innerHTML=`<section class="card stack">
@@ -289,8 +289,9 @@ function review(){
  <div class="pl-counts"><span>${nReady()} ${t('profiles','个角色')}</span><span>${u.questions.length} ${t('items','道题')}</span><span>${e((u.format||u.manualFormat||'docx').toUpperCase())}</span></div>
  <strong>${cx?e(cx.model)+' · '+e(cx.endpoint||P.vendors[cx.provider][2]):t('No connection selected','尚未接入模型')}</strong>
  ${ready?`<div class="pl-fields">${sel('plBudget',t('Context budget · conservative','上下文预算 · 保守估计'),{4096:'4K',8192:'8K',16384:'16K',32768:'32K'},u.budget)}${sel('plParallel',t('Concurrent profiles','并行角色上限'),{1:'1',2:'2',4:'4',8:'8',16:'16',24:'24',50:'50',100:'100',200:'200'},u.parallel)}</div>
+ ${cx?.provider==='deepseek'?`<div class="stack">${sel('plStyle',t('DeepSeek · response variation','DeepSeek · 作答随机性'),{focused:t('Lower variation · temperature 0.35','较低随机性 · 温度 0.35'),standard:t('Provider default','服务商默认')},u.style)}<small>${t('Same biography in every block. Past runs are never supplied. Compare separate runs at the same setting.','每段使用同一人物档案，不读取上轮答案。跨轮比较请使用相同设置。')}</small></div>`:''}
  <p class="small">${t('Start with 4. Large batches can use substantial quota and memory. Use 50–200 only within the provider’s concurrency and spending limits.','建议从 4 开始。高并发会集中消耗配额与内存。使用 50–200 并发前请核实服务商限额与费用。')}</p>
- <p class="muted">${t('Every block carries the profile’s family circumstances, finances, education, relationship status and an example of a personal decision. A 4K budget or a long routing reference can call for a shorter biography. Recent answers and instructions stay separate. Earlier items named by ID are recalled. Check conditional answers in the results. Invalid or truncated blocks may split and incur up to 8 extra requests per profile.','每段都带上家庭、经济、教育、婚恋资料及个人取舍实例，并附上共用说明和近期作答。4K 或前题引用过长时会精简小传。按题号引用的前题会再次提示，请在结果中核对跳题。遇到截断或格式异常会拆分，每人最多增加 8 次调用。')}</p>
+ <p class="muted">${t('Every block carries the profile’s family circumstances, finances, education, relationship status and everyday routines and an example of a personal decision. A 4K budget or a long routing reference can call for a shorter biography. Recent answers and instructions stay separate. Earlier items named by ID are recalled. Check conditional answers in the results. Invalid or truncated blocks may split and incur up to 8 extra requests per profile.','每段都带上家庭、经济、教育、婚恋资料、日常习惯及个人取舍实例，并附上共用说明和近期作答。4K 或前题引用过长时会精简小传。按题号引用的前题会再次提示，请在结果中核对跳题。遇到截断或格式异常会拆分，每人最多增加 8 次调用。')}</p>
  <p class="small muted">${t('Up to 4 million answer characters per export. Use smaller batches for long free-text forms.','每次导出最多 400 万个作答字符，长篇开放问卷请分批测试。')}</p><div id="plPlan"></div>
  <div class="pl-auto"><strong>${i('shield-check')} ${t('Automatic checks and recovery','自动校验与补跑')}</strong><p>${t('The service checks IDs, item coverage, explicit routing and choice counts. Up to two lower-concurrency retries target unresolved items. An unexplained blank on an open branch may be checked once before the next block. Extra calls may incur fees. Skips, refusals and natural agreement are preserved.','核对角色编号、题目完整性、明确的跳题和选择数量。最多两轮降并发补跑，只处理未通过的部分。符合条件却未说明原因的空答可在下个题段前复核一次。额外请求可能产生费用。保留自主跳答、拒答和自然一致的回答。')}</p></div>
  <label class="pl-check"><input type="checkbox" id="plConsent">${t('I authorize this batch of fictional profiles, blank questions and simulated context to go to the displayed provider. I have checked for sensitive data and understand that charges may apply.','我已检查敏感信息，同意将本批虚构档案、空白题目和模拟上下文发往所示服务商，知悉可能产生费用。')}</label>
@@ -299,6 +300,7 @@ function review(){
  el('plConnect').onclick=connect
  if(!ready){el('plMissing').onclick=()=>move(nReady()?1:0);return}
  el('plParallel').disabled=u.busy;el('plParallel').onchange=ev=>{u.parallel=+ev.target.value;el('plConsent').checked=false;el('plRun').disabled=true}
+ if(el('plStyle')){el('plStyle').disabled=u.busy;el('plStyle').onchange=ev=>{u.style=ev.target.value;review()}}
  el('plBudget').disabled=u.busy;el('plConsent').disabled=u.busy
  el('plStop').onclick=()=>{el('plStop').disabled=true;stop();progress()}
  el('plBudget').onchange=ev=>{u.budget=+ev.target.value;review()}

@@ -14,7 +14,7 @@ class ProfileRevisionTests(unittest.TestCase):
             "en": "849d9d77b911abb190967f36893df21f2b7b3e80311b99b0a656554994a6a569",
             "zh": "fb86f5502efbb3bf7c5fcfdabc524d803d14d40f90cf866acfce45f8056db772",
         }
-        self.assertEqual(REVISION, "CN-200-v4")
+        self.assertEqual(REVISION, "CN-200-v5")
         for lang, expected in digests.items():
             rows = [[card[k] for k in keys] for card in profiles(lang)]
             raw = json.dumps(rows, ensure_ascii=False, separators=(",", ":")).encode()
@@ -28,7 +28,7 @@ class ProfileRevisionTests(unittest.TestCase):
                                         r"(?i)\bQ[1-9]\d*\b|第\d+题|非常(?:不)?同意|strongly (?:dis)?agree")
                     self.assertNotRegex(card["voice"], r"(?i)\bquestionnaire\b|问卷")
                     # Allow room for the reminder and history on each turn.
-                    for compact, limit in ((True, 700), (False, 1500)):
+                    for compact, limit in ((True, 960), (False, 1840)):
                         profile = model_profile(card, lang, compact)
                         raw = json.dumps(profile, ensure_ascii=False, separators=(",", ":")).encode()
                         self.assertLessEqual(len(raw), limit)

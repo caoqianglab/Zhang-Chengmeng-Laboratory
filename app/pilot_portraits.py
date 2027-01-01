@@ -3602,3 +3602,807 @@ BIOGRAPHIES = {
         "Her parents transfer a monthly allowance. Zara wants to learn to keep accounts before negotiating which expenses she can manage herself.",
     ),
 }
+
+# Everyday routines and personal trade-offs. No item or response mappings.
+ROUTINES = {
+    "P001": (
+        "晚自习散了，她会在回寝室的路上认一两颗星，回去才翻星图。碰上暂时叫不出名字的，她宁可隔晚再看一眼，云多时也肯请同学帮忙。",
+        "Walking back from evening study, she picks out a star or two and checks the chart indoors. If she cannot name one, she likes to try again the next night. After several cloudy evenings she will ask a classmate for help.",
+    ),
+    "P002": (
+        "等最后一屉包子出锅，她才腾出手来吃早饭。平时有人想跟她换班，她先算这一天能挣多少。要是对方肯教她调一种新馅，少挣一点也值。",
+        "She eats breakfast once the last tray comes out of the steamer. When someone proposes a shift swap, she works out the difference in pay. A chance to learn a new filling can make a smaller pay packet worthwhile.",
+    ),
+    "P003": (
+        "交完片子，她把电脑合上，牵狗去绕街角。路上冒出个更俏皮的译法，她多半讲给恋人听听就算了。要是突然发觉听反了话里的意思，她会折回去改。",
+        "Once a film is delivered, she shuts her laptop and takes the dog round the corner. A wittier turn of phrase that comes to her on the walk usually goes to her partner for a laugh. Catching a missed irony sends her straight back to work.",
+    ),
+    "P004": (
+        "每晚回到租屋，换下的工装挂在门后，吃过饭才有心思看招聘。看到待遇写得含糊的岗位，怀瑾通常先搁着，老同事真在那儿干过才会多打听几句。",
+        "Work clothes go on a hook behind the door of the flat. Only after supper do they settle down to read the job listings. They pass over vague promises about pay unless an old colleague has worked there and can fill in the gaps.",
+    ),
+    "P005": (
+        "院门边挂着两双鞋，去田里和上球场各穿一双。她答应陪小队员练球就很少改口，除非有人家的农机坏在半路，误了当天的活。",
+        "Two pairs of shoes hang by the courtyard gate, one for the fields and one for football. She keeps her promises to the young players. An urgent call about a broken machine can pull her away if someone stands to lose a day’s work.",
+    ),
+    "P006": (
+        "出门找活时，知行拿旧作业本记店名和工时，晚饭后才用借来的手机联系。碰见老板正好在店里，哪怕还没想好开场白，也会进去问问。",
+        "An old exercise book holds the names of shops and their shift hours. They usually wait until after supper to borrow the phone and call. Spotting the owner behind the counter is enough to draw them inside, even without a rehearsed opening line.",
+    ),
+    "P007": (
+        "她收工前总把当天最意外的一种香气记下来，见了恋人就拿来考对方。和人熟起来，她喜欢有来有往地开玩笑，碰到对方忽然安静下来就会收住。",
+        "Before leaving work, she jots down the day’s most surprising aroma to quiz her partner on later. She enjoys a little back and forth as she gets to know someone. If the other person suddenly goes quiet, she lets the joke drop.",
+    ),
+    "P008": (
+        "从展馆下班，她常在公交车上翻当天的照片，好记住在哪一站换车。临时约饭她很爽快，约到下个月的事却要等回家看过冰箱门上的白板才敢应。",
+        "On the bus home from an exhibition, she flicks through the day’s photos to remember where to change buses. She gladly says yes to a meal that evening. Plans for next month have to wait until she gets home to the whiteboard on the fridge.",
+    ),
+    "P009": (
+        "每逢周日，他和伴侣趁孩子还没摊开书本，在餐桌边合计下一周的事。小额花销各自拿主意，哪怕是免费的课，只要得让对方接孩子，他也要先商量。",
+        "On Sundays he and his spouse plan the week at the table before their child spreads out the schoolbooks. Each handles small purchases independently. Even a free class warrants a conversation if it means asking his spouse to take over school pickup.",
+    ),
+    "P010": (
+        "通勤车上，舒然把沿途看中的配色画成小方格。到了商场，碰到拿不准的搭配，先拿碎布试试看。要给朋友做衣服，最后配什么颜色得听穿衣人的。",
+        "On the train, they sketch little squares of colour inspired by the passing scene. At the mall, they test unfamiliar combinations with fabric scraps. When making clothes for a friend, they leave the final say on colour to the person who will wear them.",
+    ),
+    "P011": (
+        "傍晚歇手，她把看中的纸样夹在窗边，等天亮再看一回颜色。网上看着再漂亮，也得经得住一双沾过茶汁的手来回摸几遍，她才肯多订。",
+        "At dusk she clips paper samples by the window for a second look in daylight. A beautiful photo online will catch her eye. A large order can wait until she has handled the paper several times with tea-stained fingers.",
+    ),
+    "P012": (
+        "晚场散了，弦歌一路哼着和声走回去，快到家门口才放轻脚步。恋人若已经睡了，再有趣的后台见闻也会留到早饭时讲。只有第二天的约会临时改了时间，才会当晚就说。",
+        "They hum a harmony on the walk back from the theatre, stepping lightly as they reach the door. If their partner is asleep, even the best backstage stories keep until breakfast. A change that affects tomorrow’s plans calls for a word straight away.",
+    ),
+    "P013": (
+        "值班包里有一摞裁成巴掌大的废纸，画完楼层图折起来就能装进口袋。她喜欢做完一件事再接下一件，听说电梯里困着人，手头别的活都能等。",
+        "Her duty bag holds scraps of paper cut to palm size. A floor plan folds neatly into a pocket. She likes to finish one job before starting another, but the moment she hears someone is stuck in a lift, everything else can wait.",
+    ),
+    "P014": (
+        "午饭后去练车场转一圈，她常能捡到几句教练教人倒车的俏皮话。忙时两头催着排班，她照样能说笑，真正敲定时间却一定要听双方都答应。",
+        "A lunchtime stroll around the practice ground usually yields a funny line or two from the instructors teaching people to reverse. She can joke even with both sides pressing for a booking. She considers a slot settled only when both have agreed to it.",
+    ),
+    "P015": (
+        "夜里清点完一排货架，他才喝一口保温杯里的茶。少了一两件小东西，他先回头去看相邻的货位。同样的问题接连碰上，他就想弄清是哪一步容易出错。",
+        "He takes a sip of tea from his flask after each row of shelves on the night count. A missing piece or two sends him to the neighbouring bins first. When a shortage keeps recurring, he wants to know where in the process things go astray.",
+    ),
+    "P016": (
+        "画桌旁摞着两本速写簿，一本给约稿，一本留给自己的漫画。赶交稿时她能把连载往后挪几天，但再忙也肯花几分钟，把当天舍不得忘的颜色调出来。",
+        "Two sketchbooks sit by her drawing table, one for commissions and one for her comic. A deadline can push the next instalment back a few days. Even on a crowded day she finds a few minutes to mix a colour she wants to remember.",
+    ),
+    "P017": (
+        "煮粥的早晨，她有工夫坐在灶边翻日历，盘算这一锅要多添几碗水。谁临时来吃饭她都欢迎，轮到送母亲出门那天，可得有人接手做饭才行。",
+        "On mornings when she makes congee she sits by the stove with her calendar, working out how much extra water to add. She loves unexpected guests. On days when she takes her mother out, though, someone else has to look after the cooking.",
+    ),
+    "P018": (
+        "实训课一结束，他爱留在走廊里跟同学比划刚才的接线。独自摆弄旧机器，接错了还想再试一遍。要是动到整间宿舍共用的东西，他会等大家都在再开口。",
+        "After a practical class he lingers in the corridor, tracing the wiring in the air with classmates. Tinkering with an old machine on his own, he enjoys a second attempt. For anything the whole room shares, he waits until everyone is there to bring it up.",
+    ),
+    "P019": (
+        "下班等公交的几分钟，她常顺手把今天路上看见的变化添进手机地图。新路自己走，她乐意绕一点。带初次同行的朋友，她更看重哪条路半途也能折返。",
+        "While waiting for the bus home, she adds changes she noticed that day to the map on her phone. She enjoys a detour when exploring a new route alone. With a first-time companion, she looks for a route that lets them turn back halfway.",
+    ),
+    "P020": (
+        "午后睡醒，他先到厨房烧壶水，趁水开前把夜里没回的私信看完。同屋的人多半还在外头，他难得能放开嗓门打电话，听见隔壁有人补觉就又轻声了。",
+        "On waking in the afternoon he puts the kettle on and reads the messages he missed overnight. Most of his flatmates are out then, a rare chance to talk on the phone at full volume. He lowers his voice if someone next door is catching up on sleep.",
+    ),
+    "P021": (
+        "收拾教室时，砚秋把常用的工具摆到伸手就够得着的地方。手上有力气的日子也会给自己留点余地，碰上学生第一次开窑，倒乐意留下来陪着等。",
+        "As they tidy the studio, they set the tools they use most within easy reach. Even on days when their grip feels strong, they pace themselves. For a student’s first kiln opening, they gladly stay and keep them company.",
+    ),
+    "P022": (
+        "午市过后，知微习惯坐在后门的矮凳上数当天的工钱。有人介绍新活儿，最先打听的是住哪儿、几个人一屋。碰到同事住过的地方，还会问问夜里吵不吵。",
+        "After the lunch rush, they count their wages on a low stool by the back door. A new job lead brings two questions to mind, where they would live and how many people share a room. A colleague who has lived there gets a third question about noise at night.",
+    ),
+    "P023": (
+        "陪孩子读书时，他把手机搁在玄关充电。孩子指着一个生词问起来，他喜欢等孩子先猜一猜。若碰到接送时间临时有变，他倒是一听见电话响就起身。",
+        "His phone charges by the front door while he reads with his child. When a finger lands on an unfamiliar word, he encourages a guess before offering an explanation. On evenings when a school pickup is in flux, he gets up the moment the phone rings.",
+    ),
+    "P024": (
+        "球馆里收拍最晚的常常是他。搭档说今天打得差，他会陪着把那几个丢分的球再过一遍。第二天一早有实训的话，他宁愿约好下次再练。",
+        "He is often the last one to pack up his racket. If a doubles partner feels the game went badly, he stays to replay a few lost points. An early practical class the next morning means setting a date for another session instead.",
+    ),
+    "P025": (
+        "晚饭后接过家里的手机，怀川常挨着插座坐在小板凳上剪片子。风吹葡萄叶的声音舍不得剪掉，赶上邻居在院里聊家常，那几句闲话倒从不往外放。",
+        "After dinner they take a stool over to the power socket to edit footage on the family phone. They hate to lose the rustle of wind in the vines. A neighbour’s conversation picked up in the yard never makes it into the finished film.",
+    ),
+    "P026": (
+        "早班回来，她在窗台边坐一会儿，摘几片薄荷泡水。熟客捎来的上课消息她愿意听，可要约定固定的上课日子，她想先亲自去看看教室和周围的环境。",
+        "Home from the early shift, she sits by the window and picks a few mint leaves for her water. She welcomes news of classes from regular customers. Before committing to a weekly slot, she wants to visit the place and get a feel for it herself.",
+    ),
+    "P027": (
+        "上午在家，他习惯把要讲给徒弟的事画在旧信封背面。学徒头一遍没看懂，他愿意换个角度重画。到了要交班的时候，他会把没讲完的留到明天。",
+        "In the mornings at home he sketches lessons for his apprentices on the backs of used envelopes. If they look puzzled, he will draw the same thing from another angle. Once handover time arrives, he saves the rest of the lesson for tomorrow.",
+    ),
+    "P028": (
+        "散团以后，她爱去收摊的熟人那儿讨教一两个土话。听到有意思的说法，多半当场就记在小本上。若是摊主说起自家的事，她只听，合起本子陪着聊。",
+        "After a tour she likes to catch familiar stallholders as they pack up and ask about a local expression or two. A good turn of phrase goes straight into her pocket notebook. When talk turns to family matters, she closes the book and settles in to listen.",
+    ),
+    "P029": (
+        "第一拨送货车出门后，她才有空吃点热的。谁临时来换班，她先问司机到哪儿了。车还在路上时她肯帮着挪，到了卸货口，再急也得有人接手。",
+        "She gets a hot breakfast once the first delivery vans are out. When someone needs a last-minute shift change, she asks where the driver is. She can juggle the rota while the van is on the road. Once it reaches the loading bay, she needs someone ready to step in.",
+    ),
+    "P030": (
+        "晚课结束，她戴上耳机，把剪好的节目从头听一遍。偶尔有人笑着绊了一下嘴，她觉得留着还挺亲切。要是说话的人自己介意，她就另挑一段。",
+        "After evening class she puts on headphones and listens to the whole edited show. She finds a little stumble followed by a laugh rather endearing and likes to keep it in. If the speaker feels awkward about it, she picks another take.",
+    ),
+    "P031": (
+        "天刚亮，送完第一拨熟客，她会翻旧报纸找连着几期的漫画。遇上缺了一张的，问遍半条街也不怕麻烦。真想打听自己的事，她却能耐着性子等到收摊。",
+        "Once the first regulars have gone, she hunts through old newspapers for consecutive instalments of a comic strip. She will ask half the street about a missing issue. For a question about her own life, she can wait until the stall closes.",
+    ),
+    "P032": (
+        "下班路上，她常在四个人的小群里问一句谁还没吃饭。平常买菜她乐得凭兴致换花样，轮到室友身体不舒服，她就照着对方点的菜做，连葱花都先问过。",
+        "On her way home she often asks in the flat’s group chat who still needs dinner. She usually lets the market inspire her. When a flatmate feels unwell, she cooks exactly what they ask for, right down to checking whether they want spring onions.",
+    ),
+    "P033": (
+        "清点完最后一船鱼，她才摘下手套看手机。遇上恋人发来的长消息，她喜欢等周围安静了慢慢回。要是说到哪天能碰面，她总先看一眼接下来的天气。",
+        "She takes off her gloves to check her phone after the last catch has been counted. A long message from her partner deserves a leisurely reply somewhere quiet. If the subject is when they might meet, she glances at the forecast first.",
+    ),
+    "P034": (
+        "白天在场馆跑前跑后，只有午休那会儿能坐在空台阶上听小样。新歌她爱跟着哼几遍就试弹，真要临时替人上台，开头和收尾却一定找鼓手对过。",
+        "Her lunch break is a rare chance to sit on the empty steps at the venue and listen to demos. She likes to hum a new tune a few times and dive in. When filling in at short notice, she always checks the opening and ending with the drummer.",
+    ),
+    "P035": (
+        "午休时，她挑书库外面最安静的一张长凳，翻手机里攒下的老照片。认不出照片里的人，她喜欢找同事一起猜，真要写进馆藏目录可得有出处。",
+        "At lunch she takes the quietest bench outside the stacks and browses old photographs on her phone. She enjoys guessing with colleagues who might be in a picture. Before a name goes into the library catalogue, she wants a source for it.",
+    ),
+    "P036": (
+        "每天早饭后，她把待改的衣服按能不能中途停针分成两摞。邻居催得再紧，费神的暗缝也得等父亲歇下才做。钉颗纽扣倒是随时都能帮上忙。",
+        "After breakfast she sorts the alterations into two piles according to how easily she can stop mid-seam. Even when a neighbour is in a hurry, a tricky invisible hem waits until her father rests. She can fit in a button almost any time.",
+    ),
+    "P037": (
+        "有早冰的前一晚，他把冰鞋和训练册都摆在门边。计时慢了，他先看哪段弯道丢了速度。要是同一个地方总慢半拍，他才肯把自己的练法放一放，听教练讲。",
+        "The night before an early session he sets his skates and training log by the door. A slow time has him looking for the bend where he lost speed. Only a repeated loss at the same spot persuades him to put his routine aside and hear the coach out.",
+    ),
+    "P038": (
+        "每天送完信回家，长安习惯蹲下来跟猫说说路上碰到的趣事。遇到老街坊打听搬走的人，能聊上半天花木和旧店，问到新住址就得先征求人家同意。",
+        "After the mail round they crouch down and tell the cat the day’s stories. They can talk for ages about gardens and old shops when neighbours ask about someone who moved away. Passing on a new address would take that person’s permission.",
+    ),
+    "P039": (
+        "白天画室里来来往往，清越习惯把长卷铺开来听大家挑毛病。选哪几张画放进作品集，却要等夜里独自翻过一遍，实在拿不准才请恋人当头一个读者。",
+        "With people coming and going all day in the studio, they lay out the scroll for everyone to critique. Choosing pieces for the portfolio takes a quiet evening alone. If the choice still feels too close, their partner gets the first look.",
+    ),
+    "P040": (
+        "每周开局前，嘉树拿书吧的空桌摆一遍道具，给迟到的人留个座。场面冷下来，嘉树有一肚子笑话能救急，碰上有人认真琢磨下一步，却能陪着安静好久。",
+        "Before the weekly game they lay out the pieces on a free table and save a seat for late arrivals. They have a wealth of jokes for an awkward silence. With someone deep in thought over a move, they can sit quietly for ages.",
+    ),
+    "P041": (
+        "室友打游戏的晚上，望舒常把难辨的几处人声记下时间，等隔天上课前再听。碰到两个人同时说话，宁肯多花半小时找另一台相机的录音，也想把话听全。",
+        "While roommates are gaming, they mark the times of muffled voices in a recording and listen again before class the next day. When two people talk at once, they will spend an extra half hour tracking down the other camera’s audio to catch both voices.",
+    ),
+    "P042": (
+        "每天开门，他把等候区的椅子挪到镜头照不到的角落。熟客来拿照片，站着聊一阵也行。碰上第一回来拍照的人，他愿意坐下来陪对方慢慢挑个姿势。",
+        "When he opens the studio he moves the waiting chairs out of shot. Regulars picking up prints often stop for a quick chat on their feet. With a first-time customer he pulls up a chair and takes his time helping them find a comfortable pose.",
+    ),
+    "P043": (
+        "零点过后回到宿舍，他先在走廊里抖掉袖口的灰。工友说哪儿有学叉车的班，他总想第二天就去看。听说要先交钱，他又能等上几天，找学过的人问问。",
+        "Back at the dorm after midnight, he shakes the dust out of his cuffs in the corridor. Word of a forklift course makes him want to visit first thing next morning. A fee due up front makes him willing to wait a few days and talk to a former student.",
+    ),
+    "P044": (
+        "周四晚上，他习惯在短租房里把回县城要带的东西摆在门边。哪怕周五的车还没定，也先腾出周末。恋人有别的安排时，他就留在省城慢慢认路。",
+        "On Thursday nights he sets out what he might need for a trip home by the door of his rented flat. He keeps the weekend free even before Friday’s transport is settled. If his partner has other plans, he stays in the provincial capital and explores at his own pace.",
+    ),
+    "P045": (
+        "清早绕蜂箱走一圈，和风就知道今天能不能腾手去送货。两个人对花期的估计不一样，和风挺乐意各试各的。牵涉到过冬的花费，就得两人都点头。",
+        "A morning round of the hives tells them whether there is time for deliveries. When they and their partner disagree about when the flowers will open, they enjoy testing both guesses. Spending money set aside for winter takes agreement from both of them.",
+    ),
+    "P046": (
+        "晚自习最后一刻钟，如琢把当天没算出的题抄到小本上。第二天早读前喜欢独自再算一遍，同一个地方卡了两次，课间散步就会拉着同桌边走边讲。",
+        "In the last quarter hour of evening study they copy unsolved problems into a small notebook. They try again on their own before morning reading. If the same step trips them up twice, they talk it through with their seatmate on a walk between classes.",
+    ),
+    "P047": (
+        "投完上午那批简历，他就把电脑合上，出去买菜。哪家公司迟迟没回音，他都尽量不往坏处想。碰上快到约定面试的日子还没发地址，他会主动打过去问。",
+        "He closes his laptop after the morning’s applications and goes out for groceries. He tries to keep an open mind about employers who are slow to reply. If an interview date draws near and he still has no address, he picks up the phone himself.",
+    ),
+    "P048": (
+        "磨坊的机器一停，她喜欢搬把椅子去门边歇脚，听街坊讲集市上的见闻。谁问起粮价，她张口就能报出来。要对哪一笔货款，就得请人进屋坐下细看。",
+        "When the mill falls quiet, she takes a chair to the doorway and listens to the day’s market stories. She can quote grain prices off the top of her head. A specific payment is something she invites the person inside to go over in private.",
+    ),
+    "P049": (
+        "宿舍过道没人走动时，她端两只空杯子练转身，偶尔请朋友帮忙拍一小段。自己练习，她喜欢多试几种走法。轮到合练，就得先照顾整队的步子。",
+        "When the dorm corridor empties, she practises turning with two empty cups and sometimes asks a friend to film a few seconds. She enjoys experimenting with different strides on her own. In a group rehearsal she matches her pace to the rest of the team.",
+    ),
+    "P050": (
+        "下班前，攸宁总拿几分钟把散落在小纸条上的事理清。换乘赶时间的旅客只要听个方向就能走，碰上在原地转了好几圈的人，攸宁会多等一会儿，听听哪里没说清。",
+        "They spend the last few minutes of a shift sorting through loose notes. A passenger rushing for a connection usually needs a quick pointer. When someone keeps circling the same spot, they linger to hear which part of the directions was hard to follow.",
+    ),
+    "P051": (
+        "每天开店前，他把隔夜的留言分成问货和找人两摞，趁店里安静回私信。生意上他肯多解释几句，遇到熟人托他传家里的话，却要先问清是谁的意思。",
+        "Before opening up, he sorts overnight messages into shop enquiries and personal ones, answering private notes while the place is quiet. He will happily explain a fabric twice. When a regular brings word from home, he wants to know exactly who sent it.",
+    ),
+    "P052": (
+        "她去田里常带一只耳机，等水的工夫听存好的歌。碰上收成拿不准，返校的事她就往后放一放。从前的同学若问起借书，她当天准会回个信。",
+        "She takes one earbud to the fields and listens to songs saved on her phone while the water runs. An uncertain harvest can put plans for college on hold, but a note from an old classmate about borrowing books gets a reply that day.",
+    ),
+    "P053": (
+        "下班的公交车上，她常把当天听来的建议一条条记下，到家再细想。朋友约她去逛新开的店，她说走就走，牵涉自己今后去留的事却总要睡一晚才答复。",
+        "On the bus home she jots down suggestions people made that day and weighs them up later. A friend can talk her into exploring a new shop in minutes. When a decision involves staying or leaving, she likes to sleep on it.",
+    ),
+    "P054": (
+        "周五收起测绘资料后，澄怀会在纸质地图上找周末的落脚点。单独出门可以沿河走到尽兴，约了人就宁肯少看一处，也要留足换车的时间。",
+        "On Fridays they put away the survey notes and spread out a paper map to plan the weekend. Alone, they can wander along the river for hours. With company, they will drop a stop to leave everyone time to change buses.",
+    ),
+    "P055": (
+        "装好最后一排灯，他总要退到后排坐几分钟，看看观众能看见什么。同行临时借他半天工夫，他多半答应，若有人替他排好了往后几周的去处，他就没那么痛快了。",
+        "After hanging the last row of lights, he spends a few minutes in the back seats taking in the audience’s view. He will usually spare half a day for a colleague. He bristles when someone has already mapped out his next few weeks.",
+    ),
+    "P056": (
+        "她习惯趁早课前工作台空着，把拿不准的接缝先拼一遍。小组讨论时她愿意让出自己的方案，可要是没人试过做不做得出来，她会拿出样件请大家再看一眼。",
+        "She tries tricky joints at an empty workbench before morning classes. She will readily set her own design aside in a group discussion. If nobody has tested whether the alternative will hold together, she brings out a sample for everyone to handle.",
+    ),
+    "P057": (
+        "每逢周一，她把几则招聘启事抄在旧台历背面，连公车换乘也算进去。跟老同事见面，她肯细讲哪家铺子的活儿好做，轮到自己差多少房租，就只肯跟姐姐谈。",
+        "On Mondays she copies job listings onto the back of an old calendar, factoring in bus connections. She gladly tells former colleagues which shops are good places to work. Her sister alone hears how much she is short on rent.",
+    ),
+    "P058": (
+        "午休时他和同桌常拿废零件互相出题，谁输了谁收工具。白天他乐意多试几回，到了晚上，哪怕只差一步就能找到毛病，他也舍得留到明早。",
+        "Over lunch he and his classmate set each other puzzles with scrap parts. The loser puts the tools away. He loves trying different fixes by daylight. Come evening, even a fault he is close to tracing can wait until morning.",
+    ),
+    "P059": (
+        "她常在下班回家的路上顺道看出租告示，记租金时也记下走到车站要多久。每月能稳稳省下一笔的房子，哪怕搬家时得多跑几趟，她也愿意去看。",
+        "She looks out for rooms to rent on her walk home from work, noting the price and the minutes to the bus stop. A reliable monthly saving is enough to draw her to a viewing, even if moving will take several trips.",
+    ),
+    "P060": (
+        "开播前那阵子，她会把手机搁在花架上，空出双手给花换盆。镜头前出了岔子她能现想办法，答应顾客哪天能开花却格外谨慎，宁可再等一个早晨看看。",
+        "Before a broadcast she props her phone on a plant stand to free both hands for repotting. She improvises easily when something goes wrong on camera. Promising a customer a flowering date is another matter. She would sooner watch the buds for one more morning.",
+    ),
+    "P061": (
+        "晚饭后，他在客厅摊开旧相册，给照片补上日期。哪年拍的有分歧，他能约齐半个班来争论。照片里有人还拿不准要不要露面，他却肯把那页一直空着。",
+        "He spreads albums across the living room after dinner to add dates. He can rally half the class to argue about the year of a photograph. If someone in it is unsure about being seen, he is happy to leave the page empty.",
+    ),
+    "P062": (
+        "送完奶回到自己租的小单间，她会把午班的衣服搭在椅背上，躺一小会儿。两份工之间总有人约她顺道办点事，她得算上走错一栋楼的余地才肯应下。",
+        "After the milk round she returns to her rented room, lays out her lunch shift clothes and lies down briefly. People often ask for favours between jobs. She agrees only when there is time to spare, even with a wrong turn.",
+    ),
+    "P063": (
+        "傍晚合上棚门，他常沿河骑一小段，再回家吃饭。有人来取经，他连没长好的苗也肯给人看。说起毕业后想在哪儿安顿，哪怕是相熟的邻居，他也常笑着岔开。",
+        "After closing the greenhouses he often cycles along the river before dinner. He will gladly show a curious visitor even the seedlings that struggled. When neighbours ask where he hopes to settle after graduation, he changes the subject with a smile.",
+    ),
+    "P064": (
+        "晨练那天，她会在出门前给还在睡的伴侣留张字条。平时她最不爱临时变卦，碰到谁连着上了几天晚班，她倒会主动约一段散步，把跑步留到休息好再说。",
+        "On training mornings she leaves a note for her sleeping partner. She likes people to keep to a plan. After a run of late shifts, though, she is the one to suggest a walk together and save the run for a better morning.",
+    ),
+    "P065": (
+        "午后备课，他在琴谱的空白处记下每位学员上次弹到哪里。临近上台，大家想多排一遍，他肯晚些回去。若要固定加课，他得先和伴侣商量两人吃饭的时间。",
+        "Preparing lessons in the afternoon, he notes each student’s progress in the margins of the score. He stays late for an extra rehearsal before a performance. A standing commitment calls for a conversation with his partner about their meals together.",
+    ),
+    "P066": (
+        "午间高峰一过，她就找个能给手机充电的地方吃饭，顺手记下等餐最久的几家店。她愿意跑远路去试一个新片区，赶上交租那周却更信得过走熟的街巷。",
+        "Once the lunch rush subsides, she eats somewhere she can charge her phone and notes which kitchens kept her waiting longest. A long ride into unfamiliar streets appeals to her, though she sticks to familiar routes the week rent falls due.",
+    ),
+    "P067": (
+        "其安常在晚自习前独自去器材室，把一天里想到的新鼓点录下来。排练时有人跟不上，其安会陪着放慢重来。要是有人替还没到场的队友答应演出，其安总要再确认一下。",
+        "Before evening study they often have the equipment room to themselves and record fresh drum patterns. They slow down to help anyone struggling at rehearsal. If someone volunteers an absent teammate for a performance, they check with that person later.",
+    ),
+    "P068": (
+        "她把上午最清静的两小时留给译稿，午饭后才集中回邮件。熟悉的事务所临时添一段，她通常肯挪时间。碰上出处不明的引文，哪怕只剩一行也得等原件。",
+        "She reserves the quietest two hours of the morning for translation and tackles email after lunch. She will find time for a late addition from a familiar firm. Even a single line of unattributed text, though, has to wait for the original.",
+    ),
+    "P069": (
+        "早上头一位客人进门前，她会对着镜子练新学的手势。自己试发型，她常凭第一眼就动手。遇到客人拿着照片说随便剪，她反而会坐到旁边多聊一会儿。",
+        "Before the first customer arrives she practises new hand movements in the mirror. With her own hair she follows her first impulse. A customer who brings a photograph and says anything will do gets a longer chat in the next chair.",
+    ),
+    "P070": (
+        "知秋下了晚课常在排练厅门口等朋友收工，趁这会儿算一算这周的零用钱。有人招呼一起搬道具，知秋立刻就去。轮到自己需要帮忙，往往等到能说准要借多久才开口。",
+        "After evening class they often wait outside the rehearsal room, working out the week’s spending money. They jump at the chance to help friends move props. When they need a favour themselves, they like to know exactly how much time to ask for.",
+    ),
+    "P071": (
+        "她常把讲解时没答上的问题写在书签背面，读完书再翻给同伴看。一起坐着各忙各的，她一点也不嫌冷清。有人想听她讲一件老物件的来历，她又能聊到闭馆。",
+        "She writes questions she couldn’t answer on tours on the backs of bookmarks and shares them with friends after reading. She is quite content with quiet company. Ask about the history of an object and she can talk until closing time.",
+    ),
+    "P072": (
+        "每周出发去听课前，言蹊习惯看一眼阅览室最近的公告，把当天的课件存在电脑里。新工具倒是下载得很爽快，只要旧文件还留着，试坏一份也不心疼。",
+        "Before the weekly trip they check the reading room’s latest notices and save the day’s lecture notes on their laptop. They are quick to try new software. With the originals tucked away, they can afford to spoil a copy.",
+    ),
+    "P073": (
+        "收工前，明川常把拆下来的木条按长短捆好，留一捆放样用。为省钱多花些工夫也乐意，可碰上两家影楼都催着交景，就肯掏钱请人帮忙运一趟。",
+        "At the end of a job they bundle salvaged timber by length and keep a bundle for making patterns. They enjoy finding ways to save money with a little extra labour. When two studios are waiting on sets, they will pay someone to haul the wood.",
+    ),
+    "P074": (
+        "早饭撤了桌，清源喜欢在院里慢慢喝完一壶茶，谁来都能坐下聊两句。客人要晚些退房，通常都好说，唯独牵涉到下一家到店的时间，清源得跟女儿通个气。",
+        "After clearing breakfast they linger over a pot of tea in the courtyard, with room for anyone to join them. A late checkout is usually easy to arrange. If it affects the next arrival, they check in with their daughter first.",
+    ),
+    "P075": (
+        "清晨去水房那段路，她常和对床的室友商量今天怎么穿。两个人独处时她敢试颜色出挑的搭配，班里临时约着出门，她总要先打听会不会有人跟拍。",
+        "On the morning walk to the washroom she and her roommate talk about what to wear that day. Alone with her friend she tries bolder colours. When the class makes last-minute plans, she asks if anyone will be taking pictures.",
+    ),
+    "P076": (
+        "每次交班前，她会在猫舍门口静站一会儿，看看哪只猫先凑过来。她很少凭头一眼下结论，可只要发现平常最爱凑热闹的那只没露面，她就会折回去看看。",
+        "Before handing over a shift she stands quietly at the cattery door to see which cat comes over first. She takes her time forming an opinion. If the most sociable regular fails to appear, though, she goes back for a closer look.",
+    ),
+    "P077": (
+        "店虽关了，她仍习惯天亮就起，在小锅里烙一张饼当早饭。想试新馅儿，她会趁菜市收摊挑点便宜菜。有人提议合伙重开店，她连口头上的准话都不敢轻易给。",
+        "Although the shop is closed, she still gets up at dawn to fry a single flatbread for breakfast. She buys vegetables at closing time to try a new filling on the cheap. She is wary even of a verbal commitment to reopen with a business partner.",
+    ),
+    "P078": (
+        "平日修完一组照片，他会下楼走一圈再回来看肤色。熟人临时喊他去补个机位，他接得快，遇到新人催交成片，他却总要多留一道自己回看的工夫。",
+        "On editing days he takes a walk around the block before checking the skin tones again. He is quick to cover a vacant camera position for a friend. Even with a couple eager for their pictures, he reserves time for one last look.",
+    ),
+    "P079": (
+        "他收完一道毯边，习惯把线头藏好才起身，家里人知道这时候叫他要等一等。赶集日听见邻居的车进院，他倒能立刻停手，剩几针就用别色的线做个记号。",
+        "He tucks in loose ends before getting up from the loom, and the family knows to give him a minute. On market days, the sound of the neighbour’s car brings him straight to his feet. A contrasting thread marks the last few stitches.",
+    ),
+    "P080": (
+        "下班进门，她先换好跑鞋才坐下歇脚。独自跑时她喜欢绕远一点，试试能不能把最后一段跑快些。有人特地赶来陪她，她就把表收起来，跟着对方的步子走。",
+        "When she gets home from work she changes into running shoes before sitting down. On solo outings she likes a longer route and a fast finish. When a friend has made the trip to join her, she puts her watch away and matches their pace.",
+    ),
+    "P081": (
+        "他习惯在班次开始前烧一壶水，给自己和伴侣各倒一杯。接线时他能耐着性子听完一大段闲话，换班到了却从不拖着同事，没了结的事另找时间去问。",
+        "He boils water before his shift and pours a cup each for himself and his partner. He has the patience for a long digression on a call. At handover he lets his colleague get away on time and follows up loose ends later.",
+    ),
+    "P082": (
+        "向晨课间总爱绕路认一认校园里还没走过的楼梯，找个安静的平台歇脚。自己去陌生地方很少犯怵，跟一群刚认识的人说话，却得想好头一句才自在。",
+        "Between classes they take unfamiliar staircases around campus, looking for a quiet landing to rest on. Exploring alone rarely daunts them. In a roomful of new faces, having the first sentence ready helps them feel at ease.",
+    ),
+    "P083": (
+        "每周最后一炉蛋糕出炉，他会把用剩的奶油挤在油纸上练花边。给男友尝的新口味可以随手调，客人订来送人的蛋糕，他宁可少接一单也不临场换配方。",
+        "Once the week’s last cake is out he pipes leftover cream onto baking paper to practise borders. He improvises new flavours for his boyfriend to taste. For a cake someone is giving as a present, he would turn down another order before changing the recipe on the fly.",
+    ),
+    "P084": (
+        "午饭后，她喜欢戴上耳机，把老电影里一段短对白念给自己听。熟悉的搭档在场，读错也能笑着接下去。碰上要给陌生人念的稿子，她就连人名的读音也要事先问准。",
+        "After lunch she puts on headphones and recites a few lines from an old film. Around a familiar classmate she can laugh off a slip. If she will be reading to strangers, she checks even the pronunciation of each name in advance.",
+    ),
+    "P085": (
+        "周三早晨，她照旧把泳镜放进通勤包，去不去游泳等下班再定。采购会上她习惯把交货日敲得很准，留给自己的那点时间却渐渐学会了少排一件事。",
+        "On Wednesday mornings she still slips her goggles into her work bag, leaving the swim itself to a decision after work. In purchasing meetings she pins down precise delivery dates. With her own time she is learning to leave one thing off the calendar.",
+    ),
+    "P086": (
+        "巡完楼回到住处，岑溪常把电台听到片尾曲才摘耳机。路上碰到熟面孔，岑溪愿意停下听人聊几句。要说起自己的近况，倒是隔天散步时并肩走着更容易开口。",
+        "Back from the final patrol, they keep their headphones on until the radio programme’s closing music. They readily stop to listen to familiar faces on the way home. Talking about their own life comes more easily walking side by side the next day.",
+    ),
+    "P087": (
+        "太阳挪出窗框，她就把当天的练习铺在地上，站远些看。备考的作业，老师改得再细她也愿意重画。轮到自己想留的那几张，她喜欢隔几天再看，等心里有了主意才动笔。",
+        "When the sun leaves the window she lays out the day’s studies on the floor and steps back. She gladly reworks exam pieces after detailed criticism. With drawings she wants to keep, she waits a few days for her own ideas to settle.",
+    ),
+    "P088": (
+        "白天在家，她常把课件放大到一屏只读一段，旁边摆着摊开的词典。旧书里的别字她看得手痒，轮到同学用上新鲜说法，她倒愿意先听对方把意思讲完。",
+        "Studying at home by day, she enlarges the lecture notes to one paragraph per screen, dictionary open beside her. She still itches to correct misprints in old books. When a classmate uses an unfamiliar expression, she likes to hear the full explanation first.",
+    ),
+    "P089": (
+        "打烊后，之遥回到隔间，常在灯下画当天拆过的零件，拿不准的位置就空着。修表遇到疑问，之遥敢追着师傅问到底。对自己的事，却喜欢留一点余地，熟了再讲。",
+        "After closing they draw the day’s watch parts by lamplight in the back room, leaving gaps wherever they are unsure. They will follow their mentor around with a technical question. Personal stories can wait until they know someone better.",
+    ),
+    "P090": (
+        "去观测的下午，允恒总在社团活动室先把脚架支好，给新生试试高度。一个人琢磨镜片能忘了饭点，带人出门时却宁愿少看一颗星，也不愿让同伴摸黑找路。",
+        "On observing days they set up the tripod in the clubroom that afternoon for newcomers to try different heights. Working alone on a lens, they can miss a meal. Leading an outing, they will forgo a star rather than leave anyone finding their way in the dark.",
+    ),
+    "P091": (
+        "每回上课她都早到一会儿，在靠过道的位子上摊开画稿。她很愿意听同学挑一张海报的毛病，只是谈起学画的来由，她喜欢自己挑一段合适的往事讲。",
+        "She arrives a little early for class and spreads her sketches out at an aisle seat. She welcomes classmates picking holes in a poster. When the conversation turns to how she started drawing, she likes to choose which story to tell.",
+    ),
+    "P092": (
+        "周末打完球，她习惯等最后一个人换完鞋再走。球场上谁来接下一球，她喊得又快又响，商量赛后去哪儿吃饭，她倒愿意先听平时话最少的队友说。",
+        "After weekend games she waits for the last teammate to change shoes. On court she wastes no time calling out who should take the next ball. Deciding where to eat afterwards, she likes to hear from the quietest player first.",
+    ),
+    "P093": (
+        "她常在答辩材料里夹一张空白纸，记下工作上想请教导师的事。父母明知她的性别认同却仍催她相亲，她跟家里谈到毕业去向时，只说已经定下来的日程。",
+        "She slips a blank sheet among her thesis notes for career questions to put to her supervisor. Her parents know about her gender identity and still press her to go on arranged dates. When they discuss life after graduation she shares only dates that are settled.",
+    ),
+    "P094": (
+        "清早等工车时，她爱看山那边的云压得有多低，再把当天的杂事在心里排一遍。临时换个工地她不在意，若答应替人捎东西，就算没捎成也会早点给个回音。",
+        "Waiting for the crew truck at dawn, she watches how low the clouds hang over the hills and sorts through her errands. A change of worksite barely bothers her. If a promised delivery falls through, she makes a point of letting the person know early.",
+    ),
+    "P095": (
+        "她逛完早市常在厨房门口择一会儿菜，听帮厨聊昨天哪道菜剩得多。有人推荐便宜的新食材，她肯先炒一小盘给大家尝，等吃惯老菜的人也点头了才换菜单。",
+        "After the morning market she picks over vegetables by the kitchen door, listening to which dishes came back half eaten the day before. She will readily try a cheaper ingredient in a small pan. Changing the menu takes a nod from the regulars too.",
+    ),
+    "P096": (
+        "排练散场后，他爱借镜子前最后几分钟试一个新转身，等人走得差不多才肯停。上台穿什么他乐意听队友的怪点子，编排群舞时却先看站在边上的人有没有地方伸展。",
+        "He steals the last few minutes by the mirror to try a turn as everyone heads home. He loves the troupe’s wild ideas for costumes. When arranging a group routine he checks first that the dancers at the edges have room to stretch.",
+    ),
+    "P097": (
+        "下夜班坐上头班车，听澜多半靠窗眯一会儿，睡醒再理会白天的约请。碰上有人打听夜里哪家店还开门，听澜能把沿途招牌说个遍。要问谁去过，就聊到这里了。",
+        "On the first bus home after a night shift they usually doze by the window, leaving daytime invitations until they have slept. They can describe every shop sign along the route for someone seeking late opening hours. Who came through the door stays private.",
+    ),
+    "P098": (
+        "午休铃一响，她就拿着记账的小本子去车间外头找个背静处。工友肯借她过夜的地方，她很感激。眼下她只按说好的那几天打算，周末有空仍会去看房。",
+        "At the lunch bell she takes her pocket ledger somewhere quiet outside the workshop. She appreciates having a colleague’s sofa for the night and counts only on the days they agreed to. Free weekends still go towards looking for a room.",
+    ),
+    "P099": (
+        "她做样衣时爱在缝份里多留半指宽的布，清晨读到合用的窍门就画进纸样本。赶交件也能省掉几处装饰，唯独试穿的人若说抬手费劲，她总会再拆开一次。",
+        "She leaves an extra half finger’s width in the seams of a sample and sketches useful tips from her early reading in her pattern book. On a tight deadline she can spare a few trimmings. A sleeve that restricts movement always gets unpicked again.",
+    ),
+    "P100": (
+        "中午巡完教学楼，他常绕到树荫下吃个饭团，见到什么趣事就拍给朋友看。哪天临时多跑一趟，他肯少歇一会儿，却很少把差事拖到晚饭后的散步时间。",
+        "After his midday rounds he often takes a rice ball into the shade and photographs something amusing for his friend. An extra trip between buildings may cut into his break, but he rarely lets the job eat into his after-dinner walk.",
+    ),
+    "P101": (
+        "下课去食堂的路上，她常拿手机算这周还剩几顿饭钱。凑份子买东西时她肯多跑两家店比价，碰上同学手头紧，也乐意跟人合做一份小礼物。",
+        "Walking to the canteen after class, she often works out on her phone how many meals she can still afford that week. She shops around for group gifts. If a classmate is short of cash, she is happy to make something together.",
+    ),
+    "P102": (
+        "去陌生场馆前，和畅会把地图存到手机里，在车上琢磨哪儿容易走错。实地看过一圈，谁要是指出图上没标的台阶，原定路线就得重想。",
+        "On the way to an unfamiliar venue, they study a map saved on their phone, looking for places where visitors might lose their way. If someone spots steps missing from the map on the walk through, they rethink the route.",
+    ),
+    "P103": (
+        "午休时他习惯独自沿公司围墙走一圈，把上午没谈拢的几件事捋顺。老相识临时求个方便，他肯帮忙周转，但牵涉第三方的交期就得重新商量。",
+        "He walks a lap of the company grounds alone at lunch to sort through the morning’s unfinished business. He can usually accommodate a last-minute favour for an old contact. If another supplier’s deadline is involved, he brings everyone back to the table.",
+    ),
+    "P104": (
+        "实训结束擦台面时，她总会挑一件当天不满意的活儿画在本子上。小地方刻歪了她愿意自己再试，若是连图纸都看不准，就趁老师还在问个明白。",
+        "As she clears her bench after training, she sketches one piece that gave her trouble that day. She likes to try again on her own if a small detail came out crooked. If the drawing itself puzzles her, she catches the instructor before they leave.",
+    ),
+    "P105": (
+        "鱼塘边的值班本搁在窗台上，交班时子乔爱跟接手的人多聊两句水色。平日谁要换班都好商量，连着碰上闷夜，就得把白天搬料的活也一并调开。",
+        "The duty book sits on the windowsill by the ponds. At handover they like to compare notes on the colour of the water. They are easy about swapping shifts, though after several muggy nights they ask for help shifting sacks of feed during the day.",
+    ),
+    "P106": (
+        "交完早班，她常在街边吃碗热汤面，等吃完再回朋友的语音。熟客托她捎句话，她记得牢，话里要是牵涉别人的家事，就请对方自己去说。",
+        "After handing over the cab she often stops for a bowl of noodle soup before answering friends’ voice messages. She has a good memory for messages regulars ask her to pass along. When someone else’s family affairs come up, she leaves the conversation to those involved.",
+    ),
+    "P107": (
+        "早功散了，景初爱趁练功房还空着录一小段，戴上耳机听气口稳不稳。自己听出毛病就留下再练，碰上两种唱法都顺耳，便留到周末和外婆细品。",
+        "When the practice room empties after morning exercises, they record a short passage and listen through headphones for steady breathing. A shaky phrase means another run through. If two versions sound equally good, they save both for a weekend listening session with their grandmother.",
+    ),
+    "P108": (
+        "晚饭后她把招聘网页和公交线路并排开在电脑上，末班车赶不上的岗位先搁一边。真碰上能学到新东西的工作，她愿意打电话问问有没有早班。",
+        "After dinner she opens job listings and bus routes side by side on her computer. She sets aside jobs that would leave her stranded after the last bus. For a chance to learn something new, she will call to ask about an earlier shift.",
+    ),
+    "P109": (
+        "清早开店，她会在进货单背面记下今天该给谁送饭。店里临时缺人，她肯留下来搭把手，前提是亲人里已经有人接过饭盒，免得老人空等。",
+        "When she opens the shop in the morning, she jots down meal deliveries on the back of a stock order. She can stay to cover the till at short notice once a relative has taken the lunch box, so nobody is left waiting for a meal.",
+    ),
+    "P110": (
+        "早到机房的十分钟，向晚常拿一页排坏的表格练手。遇上难处，乐意听同桌讲思路，到了键盘跟前却想自己试一遍，哪怕赶不上课间把它改完。",
+        "They use the ten minutes before class to practise on a badly laid out spreadsheet. They appreciate a classmate talking them through a tricky part, then want a turn at the keyboard themselves, even if the work spills over into the next break.",
+    ),
+    "P111": (
+        "宿舍熄灯前，时雨会把当天的截图按地图分好，另留一栏放偶然遇见的趣事。和朋友聊游戏时这栏最热闹，真要交给项目组的发现，得亲手重现才放心。",
+        "Before lights out in the dorm, they sort screenshots by map and keep a separate folder for amusing surprises. Those make the best stories for friends. They like to reproduce a glitch themselves before reporting it to the team.",
+    ),
+    "P112": (
+        "他在厂里和人商量改样，喜欢找张光线好的桌子，把样张摊在两人中间，抬眼就能看清对方的手势。小改动当场定，若要重印，他会请客户再看一遍实样。",
+        "At the print shop he picks a well-lit table and lays the proof between them so he can look up and see the other person signing. He settles small adjustments on the spot. A reprint calls for another look at a physical sample with the client.",
+    ),
+    "P113": (
+        "搬进新酒店的头一晚，她常把次日要用的东西排在床尾，拍张照给恋人猜明天拍什么。要是剧组有道具还没公开，她就连照片的边角都仔细瞧过才发。",
+        "On her first night in a new room she often lines up tomorrow’s kit at the foot of the bed and sends her partner a photo to guess what the crew will film. When props are still under wraps, she checks even the corners of the frame before sending it.",
+    ),
+    "P114": (
+        "晚饭后收好碗筷，她常到院里走几圈，默算去县城一趟来回要多久。旁人说有个好机会，她先听着，等亲自问清哪天开课、几点能回来，才跟家里商量。",
+        "After the dishes are put away she often walks around the yard, working out the journey to town and back. She listens when someone mentions a promising course and waits until she has checked the dates and return time herself before raising it at home.",
+    ),
+    "P115": (
+        "开课前他常把手机架在墙边，独自试跳一遍，看看最后一排能不能看清脚步。遇上孩子怯场，他会把独舞改成双人练习，等孩子自己说想站到前面来。",
+        "Before class he props his phone against the wall and runs through the dance alone to check how the footwork looks from the back row. For a shy child he turns a solo into a duet until the child asks for a turn out front.",
+    ),
+    "P116": (
+        "早饭过后，怀安习惯在窗边理纸，收音机一响就是半个上午。熟人捎来几页散稿，顺手便能订好，若得拆开旧本重新编页，就约个宽裕的日子慢慢做。",
+        "After breakfast they sort papers by the window with the radio on for much of the morning. A neighbour’s loose pages take moments to bind. If an old volume needs taking apart and renumbering, they set a date that leaves room to work at leisure.",
+    ),
+    "P117": (
+        "下白班的公交车上，之衡喜欢对着窗外认站名，回去再把认错的地名圈在图上。帮人指路时，熟悉的地段能讲到哪边有台阶，生疏的路口会坦白说还没走过。",
+        "On the bus home from a day shift they watch for stop names and later circle the ones they got wrong on a map. Giving directions, they can say which side has steps on a familiar stretch. They freely admit when they have yet to try a junction.",
+    ),
+    "P118": (
+        "她把拆下来的小零件装进一只旧糖盒，出门前一摇就知道带没带。朋友教她新动作，她很快就敢上板试，替别人修轮子时却要把垫片的顺序先拍下来。",
+        "She carries spare parts in an old sweet tin. A quick shake of her bag tells her whether she packed it. She jumps straight on the board to try a trick a friend shows her, but photographs the order of the washers before fixing anyone else’s wheels.",
+    ),
+    "P119": (
+        "午饭过后，老人歇下了，她常在堂屋靠窗的地方穿针引线。邻居来问能否改帘子，她愿意先帮着量一量，交活的日子却要等表亲定下来哪天有空再说。",
+        "When her grandparents rest after lunch, she sits by the front window with her sewing. If a neighbour needs curtains shortened she is glad to help take measurements. She waits to hear when her cousin is free before promising a date for the finished work.",
+    ),
+    "P120": (
+        "换下工装，行简会在更衣柜前翻一下手机日历，看看下回上班得几点起。临时顶半班通常好说，碰上刚下夜班，行简就把能接手的时段往后挪，给自己留足睡觉的工夫。",
+        "After changing out of work clothes, they check their phone calendar by the locker to see when to set the next alarm. They can usually cover half a shift at short notice. Coming off nights, they offer a later start to leave time for sleep.",
+    ),
+    "P121": (
+        "晚课回来，景云会把第二天要交的书按约见时间摞好，最早那本搁在上头。买主想看看书里的批注，景云肯多拍几页，遇到前任书主写的私事就翻过去。",
+        "After evening classes they stack the books for the next day’s handovers, earliest on top. They will gladly photograph extra pages for a buyer curious about notes in the margins, quietly turning past any personal entries left by a previous owner.",
+    ),
+    "P122": (
+        "下班进门，他习惯先把工作手机留在玄关充电，换身衣服再和伴侣聊今天的事。班组遇到临时调动，他肯接电话，自己的休息日却要先和伴侣碰过时间再让出去。",
+        "He plugs his work phone in by the door and changes clothes before catching up with his partner. He takes calls about sudden changes to the rota, though he checks their plans together before giving up a day off.",
+    ),
+    "P123": (
+        "出门跑单前，他常站在车棚边看看地上的积水，估摸哪条小巷还滑。天气好时绕点远能让他高兴半天，雨后多给几块钱也难劝他去赶一趟急单。",
+        "Before a delivery run he studies puddles by the bike shed to judge which alleys might still be slippery. In fine weather a detour can make his day. After rain even a few extra yuan will rarely tempt him to take a rush job.",
+    ),
+    "P124": (
+        "夜课散后，知予爱拿当天学到的东西改一小段旧代码。遇上反复出错的地方，常肯再坐半小时；第二天要对账，就把出错那行标出来，留到周末再看。",
+        "After evening class they try the day’s lesson on a few lines of old code. A persistent error can keep them at the desk for another half hour. If the accounts are due in the morning, they mark the line and leave it for the weekend.",
+    ),
+    "P125": (
+        "接孩子放学时，以宁常在书店橱窗前停一停，听孩子猜新书讲的是什么。挑样书时很信自己的眼光，真要把书买回家，哪怕孩子选中一本看过的也由着他。",
+        "On the walk home from school they often stop at a bookshop window to hear their stepson guess what the new books are about. They trust their own judgement when picking trade samples. At home he gets the final say, even on a book he has already read.",
+    ),
+    "P126": (
+        "中午吃完饭，他爱拿铺里剩下的小木块练画榫眼，量好的尺寸用铅笔写在侧边。自己的练习料画错了就擦掉重来，轮到客人订的料，他总要找师傅核对一回。",
+        "After lunch he practises marking mortises on offcuts, pencilling measurements along the side. He is happy to rub out a bad line and start over on scrap. With timber set aside for a customer, he always gets the master carpenter to check his marks.",
+    ),
+    "P127": (
+        "在花圃干活的日子，她把难记的几句歌词折好塞进口袋，歇脚时拿出来默背。新和声想到了就敢在乐队面前试，还没练稳的那几句，她只愿留在排练室里。",
+        "On nursery shifts she keeps a folded slip of tricky lyrics in her pocket and rehearses them silently on breaks. She will try a new harmony with the band the minute it occurs to her. Until it settles, she likes to keep it in the rehearsal room.",
+    ),
+    "P128": (
+        "周末坐直达车回老城时，她爱翻看手机里存的街景，哪家小店换了招牌都能认出来。约人吃饭她爱挑热闹的街口，想细谈近况时却会绕到安静的背街。",
+        "On weekend rides back to the old town she scrolls through street photos on her phone and notices even a shop’s change of sign. She likes a lively corner for meeting friends over dinner and a quiet side street for catching up properly.",
+    ),
+    "P129": (
+        "实习午休时，言谨常把当天的零碎开销记在饭票背面，晚上再补到账本里。几块钱的差额也要弄明白，碰上临时加班要多吃一顿饭，却肯给自己多留一点。",
+        "During lunch breaks at the internship they jot small expenses on the back of a meal ticket and enter them in the ledger that evening. Even a few yuan out of place merits a second look. They allow a little extra for a meal when work unexpectedly runs late.",
+    ),
+    "P130": (
+        "早班遇上雾天，云舟常泡一壶茶摆在前台，和等船的客人聊岛上的早餐铺。熟门熟路的店能一口气推荐好几家，至于几点能开船，总要等码头传来准信。",
+        "On foggy mornings they put a pot of tea on the front desk and talk breakfast spots with guests waiting for the ferry. They can recommend half a dozen places off the cuff. For a sailing time they wait for word from the pier.",
+    ),
+    "P131": (
+        "早班车上，他爱听熟悉的章节，听漏几句也接得上。新书的开头则要留到晚上独处时细听。手头那副键盘还有几个键不灵，他正攒钱，打算下月发薪再换。",
+        "On the morning bus he revisits familiar chapters, easy to follow even if he misses a few lines. He saves the opening of a new book for a quiet evening alone. A few keys still stick on his keyboard. He plans to replace it after next month’s payday.",
+    ),
+    "P132": (
+        "姐姐在家时，她爱趁午后光线好，把攒下的布头摊在桌上拼颜色。给街坊改衣裳，针脚宽窄她都肯照人家的意思来，自己的春装却早早挑好了喜欢的布样。",
+        "When her sister is home, she likes to lay out scraps of fabric in the afternoon light and play with colours. On alterations she happily follows a neighbour’s wishes down to the stitch length. For her own spring outfit she already has a favourite swatch.",
+    ),
+    "P133": (
+        "公园散步回来，她常同伴侣在厨房尝一小碗当天的糖水。熟客想少放糖，她肯另外盛出一份，遇到谁劝她把整锅都改个味道，就得多听几个人的意见了。",
+        "After her walk in the park she often shares a small bowl of the day’s sweet soup with her partner in the kitchen. She sets aside a less sweet portion for a regular on request. She wants a few more opinions before changing a whole pot.",
+    ),
+    "P134": (
+        "吃过晚饭，他常在球场边的长凳上坐一会儿，用手机看班里的消息。有人凑不齐一队，他乐意上场补位，散场后大家互加好友，他通常只加一起打过几回球的人。",
+        "After dinner he often sits on a courtside bench catching up on class messages on his phone. He readily fills in when a team is short. When everyone exchanges contact details afterwards, he usually adds just the people he has played with a few times.",
+    ),
+    "P135": (
+        "球馆开门前，他喜欢把昨天修好的拍子按取件时间挂好。老顾客临时赶比赛，他能腾出午饭工夫帮忙，遇到拍框有暗裂，再催也得等对方来看过再动手。",
+        "Before the sports hall opens he hangs yesterday’s rackets in order of collection. He will give up lunch to help a regular make it to a match. If he spots a hairline crack, even the most impatient customer has to see it before he starts work.",
+    ),
+    "P136": (
+        "冬天出门前，念真常靠在南窗边，边给蒜苗添水边看路上车辙有多深。平日宁肯早出门省点车钱，大雪后实在等不到公交，又怕耽误别人，才舍得叫车。",
+        "On winter mornings they water the garlic shoots by the south window and study the depth of the tyre tracks below. Usually they leave early to save on fares. A taxi is a last resort when heavy snow keeps the buses away and someone is waiting.",
+    ),
+    "P137": (
+        "下班经过小吃铺，乐知常临时改主意，挑个没吃过的摊子坐下来。跟聊得来的人谈哪家的面好吃，能一直聊到收摊，至于住在哪一层，乐知只笑笑就带过了。",
+        "On the way home they often change dinner plans on a whim and try a new stall. With good company they can debate the best local noodles until closing time. A question about which floor they live on gets a smile and a change of subject.",
+    ),
+    "P138": (
+        "回到宿舍，予安会在旧电脑上把白天遇到的生词配上接线图，留作下次练习用。同学来借笔记，予安向来大方，赶上自己也没弄懂的地方，就约着一起回去问老师。",
+        "Back in the dorm they pair the day’s unfamiliar terms with wiring diagrams on their old computer for the next practical. They lend notes freely to classmates. If a passage still puzzles them, they suggest going back to the instructor together.",
+    ),
+    "P139": (
+        "下午铺子里清静，文昭常拿同一段戏试音，哪儿该听见脚步声都记得。遇上老人想早睡，晚上的台词就留到隔天再练，搭档急着对戏，两人才约在铺里碰头。",
+        "In the quiet of the afternoon they test speakers with a familiar scene, down to the sound of footsteps. When the older relative wants an early night, rehearsal can wait until tomorrow. If a fellow actor urgently needs to run lines, they meet at the shop.",
+    ),
+    "P140": (
+        "她和恋人去图书馆时总爱并排坐着，各忙各的。回去路上，她常挑一段新稿念给恋人听，试试读起来顺不顺口。碰上受访者私下说的话，她就只念自己的旁白。",
+        "She and her partner like to work side by side at the library. On the walk back she often reads a new passage aloud to her partner to hear how it flows. Where an interviewee has shared something in confidence, she reads just her own narration.",
+    ),
+    "P141": (
+        "上午歇手时，他常把做过的模型按难易排开，挑最费工夫的那件留给新人看。讲到自己也拿不准的地方，他宁愿等师傅空下来，再把几个人叫到一处。",
+        "On his morning break he lines up finished models by difficulty and sets aside the most demanding piece to show the newcomers. When a detail gives him pause, he waits until the master technician has a moment and brings everyone together again.",
+    ),
+    "P142": (
+        "赶上半夜轮到她用仪器，她出门前会把早饭放到冰箱最显眼的那层。偶尔晚睡她还能照常赴约，一连几晚熬下来，就跟恋人商量换个日子，留一上午补觉。",
+        "When her turn on the instrument falls at midnight, she leaves breakfast on a prominent shelf in the fridge. She can keep a date after the occasional late night. After several in a row she arranges another day with her partner and sleeps through the morning.",
+    ),
+    "P143": (
+        "在果园歇脚时，她习惯用剪下来的小枝在地上排出今天修过的树数。算学费时只把已经拿到手的工钱算进去，想学的课程倒是早在简章上圈了好几门。",
+        "On breaks in the orchard she lays twigs on the ground to count the trees she has pruned that day. Only wages already in hand go towards her tuition calculations, though she has circled several courses she would love to take in the prospectus.",
+    ),
+    "P144": (
+        "午后窗边亮堂，他常把两张试纸并排摆好，隔一会儿再回来看色差。下班后他和恋人各自回住处，偶尔隔着屏幕聊聊新岗位的消息，一起搬家的事还没定。",
+        "In the afternoon light he lays two paper samples by the window and comes back later to compare the shades. He and his partner go home to separate places after work and sometimes catch up by video about job prospects. Moving in together is still under discussion.",
+    ),
+    "P145": (
+        "晚饭后她常绕着小区的绿篱散步，顺便看看新栽的苗缓过来没有。跟家里人聊花木，身边来来往往都不碍事，话题转到自己的近况，她就往僻静的小路上走。",
+        "After supper she often walks along the hedges near her flat to see how the new planting is settling in. She hardly notices passers-by while talking to family about gardening. When the conversation turns to her own life she takes a quieter path.",
+    ),
+    "P146": (
+        "在外过夜，她总把第二天的车票放在折尺旁边，睡前再看一眼出发时间。临时挪动半天的活儿她能通融，遇上要连住几晚的变动，就得把后头几趟行程一并算进去。",
+        "On overnight trips she keeps the next day’s ticket beside her folding rule and checks the departure time before bed. She can accommodate a change of half a day. A stay of several extra nights means working out the consequences for each journey that follows.",
+    ),
+    "P147": (
+        "从桥边回学校，她爱坐在公交车最后一排，趁印象还深记下暮色里最亮的那一笔。挑画时她常听恋人的第一印象，碰到自己惦记了好几周的画面，还想再去守一次。",
+        "On the bus back to campus she takes a back seat to sketch the brightest patch of dusk while it is fresh in her mind. She values her partner’s first impression when choosing pieces. A scene that has stayed with her for weeks merits another evening on the bridge.",
+    ),
+    "P148": (
+        "每天闭馆前，安澜会在空下来的琴房坐一会儿，把忘在谱架上的东西收好。家长来打听排练的事，演出几点开始可以说得很细，谁跟谁闹了别扭就留在琴房里。",
+        "Before closing they spend a moment in the empty practice room gathering things left on music stands. When parents ask about rehearsals they can give precise details of the concert schedule. Disagreements between the players stay in the room.",
+    ),
+    "P149": (
+        "赶早班的前一晚，星野会把早餐和钥匙预备好，免得天不亮就翻箱倒柜。收工后见到一串未读消息，凡是关系到明天交班的先回，叙旧的话留到睡醒再慢慢聊。",
+        "The night before an early shift they set out breakfast and keys to spare themselves a search in the dark. Faced with a string of messages after work, they answer anything affecting tomorrow’s handover first. Catching up with friends can wait until they have slept.",
+    ),
+    "P150": (
+        "散戏后他常坐在衣箱旁，借着后台最后一盏灯把松动的扣子缝牢。明天就要穿的戏服他肯多花一会儿工夫，碰上演员还没拿定袖长，就把针脚留得好拆些。",
+        "After the show he sits beside the costume trunk sewing loose buttons back on under the last backstage light. He gives tomorrow’s costumes a little extra time. If an actor is still unsure about sleeve length he leaves the stitches easy to unpick.",
+    ),
+    "P151": (
+        "知礼把船期夹在速写簿封底，晚班前常有一段独处的空当。约得远就爱提早动身，到了岸边却肯为一幅没画完的船影多等一班。",
+        "Logan keeps the ferry timetable inside the sketchbook and often has a quiet stretch before the evening shift. For a long trip Logan sets off early, happy to let a ferry go by if the light on the water is just right.",
+    ),
+    "P152": (
+        "平川下楼买菜时顺路绕小区走一圈，那是一天里说话最自在的时候。平常喜欢把开销算到个位数，若合租的人临时周转不开，也肯把账缓上几天。",
+        "Sidney takes the long way home from the market to have a few minutes to talk freely. The household accounts usually balance to the last yuan, though a housemate short of cash can settle up a few days late.",
+    ),
+    "P153": (
+        "清晏把跑团合照和自己的训练日记分开放。清早常是第一个到集合点的人，愿意帮别人压阵，轮到说起自己的比赛打算，却要等报名办妥才开口。",
+        "Taylor keeps team photos separate from a private training journal. Usually the first at the meeting point and happy to bring up the rear, Taylor says little about personal race plans until the entry is confirmed.",
+    ),
+    "P154": (
+        "云开习惯趁釉面晾干，坐在工作台尽头整理当天的事。新釉料总肯先试一小片，涉及别人替自己作主的安排，却宁可等到能当面问清再定。",
+        "While the glaze dries, Hayden sorts through the day’s business at the far end of the bench. A new glaze merits a test tile straight away. Plans that put someone else in charge warrant a conversation first.",
+    ),
+    "P155": (
+        "怀秋收工后坐在院门里对着潮表记事，手湿时连手机都不拿。做决定喜欢给自己一夜工夫，真碰上塘里水位不对，宁肯先叫人来搭把手。",
+        "Sage keeps a tide log just inside the courtyard gate and leaves the phone alone until both hands are dry. Most decisions can wait overnight. An unexpected water level is reason enough to call for help immediately.",
+    ),
+    "P156": (
+        "晚饭后云松常把桌灯调暗，戴上耳机，一次只校一小段。遇上拿不准的地方，他会留个记号，第二天再听一遍，宁可晚交也不凭印象添词。",
+        "After supper Victor dims the desk lamp and works through short stretches on headphones. A doubtful phrase gets a pencil mark and another hearing the following day. He would sooner deliver late than fill a gap from memory.",
+    ),
+    "P157": (
+        "明谦中午常留在实训室，把上午画错的线路再走一遍。他愿意把试错的过程讲给同学听，至于自己的难处，往往等两个人单独收拾台面时才提一句。",
+        "Simon often stays at the training bench over lunch to trace a circuit that went wrong. He shares false starts quite freely with classmates. Personal worries tend to come up when just two people are clearing the bench.",
+    ),
+    "P158": (
+        "令嘉习惯在散场后独自留一会儿，坐到不同位置听风扇的声响。跟熟人商量时爱当场试一试，遇到没来过的观众，她会先留出让人自己摸索的时间。",
+        "Sylvia lingers after screenings to listen to the fans from different seats. With friends she likes trying ideas on the spot. She gives first-time visitors a little time to find their bearings before she offers a hand.",
+    ),
+    "P159": (
+        "守真把接送时间写在厨房挂历上，临时的心事却只记在随身的小本子里。平日肯为家里的安排腾挪，已经答应替别人办的事，宁肯早起也要办妥。",
+        "The kitchen calendar carries school times. Jody keeps private thoughts in a pocket notebook. Family plans can usually shift, but a promise made to a neighbour is worth getting up early to keep.",
+    ),
+    "P160": (
+        "清扬常在晚饭后戴着耳机独自挑片。构图不满意可以立刻再拍，涉及照片的去向却从不催人表态，哪怕错过当晚的社团推送也能等。",
+        "Thea generally sorts photographs alone after dinner with headphones on. She will reshoot a weak composition straight away but gives people time to decide where their pictures may appear, even if the club misses that evening’s post.",
+    ),
+    "P161": (
+        "南星在交班前把没办完的事写成几行短句，回到住处才慢慢听朋友的语音。赶时间时先处理眼下能做的那一步，涉及朋友之间的误会却不愿仓促下结论。",
+        "Wendy writes a few lines on unfinished business before handing over a shift. Voice messages from friends wait until she gets home. She can settle on the next practical step in a hurry but takes her time over a misunderstanding.",
+    ),
+    "P162": (
+        "明德把申请草稿和已交的材料分开存，午休时去机房看一次进度。只要不用预交钱，他乐意先去见见人，碰到要交押金的事就会回去重新算账。",
+        "Wesley keeps drafts separate from submitted paperwork and checks for news in the computer room at lunchtime. He is quite willing to meet someone on spec. A deposit sends him back to his figures.",
+    ),
+    "P163": (
+        "承泽每天落锁前会把当天拆下的零件按车分袋。熟客临时多带来一辆车，他往往肯加一会儿班。要是约好了和恋人出门，他就先打电话商量。",
+        "Before closing up, Sam bags loose parts by bicycle. He will usually stay late when a regular turns up with an extra repair. If he has plans with his partner, he calls first to talk it over.",
+    ),
+    "P164": (
+        "闻溪每到一处新场地，先在空屋里把开场白念一遍。临时换个节目顺序倒无妨，要替别人介绍一段身世，哪怕只改一个称呼也会再找本人商量。",
+        "At a new venue Skyler tries the opening lines in the empty room. A last-minute change of running order is fine. Even a small change in how a guest is introduced calls for another conversation with that person.",
+    ),
+    "P165": (
+        "兰因清早巡视一趟苗圃，见哪排苗蔫了，再忙也要停下来看看根。对交货日期她一向算得宽些，唯独碰到老顾客急着补苗，肯自己跑一趟。",
+        "Vera walks the nursery at daybreak. A drooping row is worth stopping to check at the roots even on busy mornings. She builds slack into delivery dates but will make a special trip for a regular customer short of seedlings.",
+    ),
+    "P166": (
+        "亦舟把每次出门花的时间记在地图背面，晚饭后和室友核对。喜欢先试走一段再推荐给朋友，碰上没走过的路，也乐意直说哪一截心里没底。",
+        "Spencer logs journey times on the back of the map and checks them with a roommate after dinner. Recommendations usually follow a trial run. If part of a route is unfamiliar, Spencer names the exact stretch still in doubt.",
+    ),
+    "P167": (
+        "知夏搬到一处，头两天都沿街步行认路，回家才把新地址存进自己的手机。她能很快跟邻居搭上话，聊到上一个住处时却只提街边喜欢的小吃。",
+        "For the first two days in a new neighbourhood Zoe explores on foot, saving the new address on her phone once home. She soon gets chatting to neighbours but confines stories about the last place to favourite food stalls.",
+    ),
+    "P168": (
+        "时安习惯在散场后靠着台口，用粗铅笔补好当天的场记。熟戏临时少一段还能顺手接上，若是从没合作过的班底，再晚也要等双方把改动对一遍。",
+        "After the audience leaves, Terry leans against the stage to finish the cue sheet in heavy pencil. A cut in a familiar show is easy to absorb. With a visiting company, checking the changes together is worth staying late for.",
+    ),
+    "P169": (
+        "书言午间做完作业，爱把两个去处的路线并排画在草稿纸上。平时买东西会为省车费多走几步，去办一件得开口解释的事，反而愿意绕远找熟悉的人。",
+        "At lunch Reed often sketches two routes side by side on scrap paper. Walking a few extra blocks to save the fare makes sense for errands. For anything that takes some explaining, Reed will travel farther to see a familiar face.",
+    ),
+    "P170": (
+        "照林把几张小纸片夹进练习册，每张只记一件想弄明白的事。图书室里有了整段空闲，喜欢先把最难的那件想透，哪怕其他几张得留到明天。",
+        "Kit keeps slips of paper in a workbook, each with one unresolved thought. A quiet spell in the reading room goes to the hardest one first, even if the other slips have to wait until tomorrow.",
+    ),
+    "P171": (
+        "允中常在周四课后留十分钟，把草图上擦过的尺寸逐一核实。他喜欢别人直截了当地指出错处，但要当着全班讲他改图的过程，他希望提前有个准备。",
+        "Sean often stays ten minutes after Thursday’s class to check dimensions he has rubbed out and redrawn. He likes direct criticism but appreciates some warning if the class is going to discuss how he revised a drawing.",
+    ),
+    "P172": (
+        "晚班回家，和音把手机放在进门的小架子上，换好衣服才看消息。平常听人说话总能耐心等一个停顿，轮到自己心烦时，往往得先独处片刻才愿开口。",
+        "After a late shift Shay leaves the phone on a shelf by the door until after a change of clothes. A patient listener who waits for a natural pause, Shay needs a little solitude before talking through a difficult day.",
+    ),
+    "P173": (
+        "志谦在午市和晚市之间给车充电，趁这会儿对照当天的进账和里程。他一向舍不得白跑一程，路上看见同行推车，却肯停下来搭把手。",
+        "Tyler charges his bike between the lunch and dinner rushes and compares the day’s earnings with the distance covered. He hates a wasted trip but will stop for a fellow rider pushing a stalled bike.",
+    ),
+    "P174": (
+        "素心复习到晚上九点就收书，沿着住处附近的街走一小圈。碰到家里的消息，她习惯走完再回。堂姐有急事时，她会在半路找个安静角落打过去。",
+        "Stella puts her study materials away at nine and takes a short walk. Most family messages wait until she gets back. If her cousin needs her, she finds a quiet corner along the way to call.",
+    ),
+    "P175": (
+        "云舒出门前把要找的课件名写在纸上，经过信号好的路段就停下来办完。独自学习时她肯把一句话听好几遍，和朋友聊天倒不计较隔了多久才接得上。",
+        "Tessa writes down file names before leaving and stops where reception is good to collect the material. Studying alone, she may play one sentence several times. With friends she is quite content to pick up a conversation days later.",
+    ),
+    "P176": (
+        "文康早饭后爱摆一盘昨晚没下完的棋，棋局留在桌上，来客也能接着下。输赢可以一笑了之，若是替伴侣应承一件事，总要等两个人都点了头。",
+        "Over breakfast Leslie sets up the previous evening’s unfinished game and leaves it out for visitors to try. A defeat is easy to laugh off. A promise on a partner’s behalf waits until both have agreed.",
+    ),
+    "P177": (
+        "楚楚每周末关掉消息提醒，摊开账本，把已到账的和还在等的分开算。她舍不得买新的文具，备课碰到一本确实用得上的书，倒会先去旧书摊找。",
+        "At weekends Susanna silences notifications and separates money received from payments still due. She makes stationery last as long as she can but will scour second-hand stalls for a book that could make a difference to a lesson.",
+    ),
+    "P178": (
+        "怀谷收摊先把零钱摊在桌上，等伴侣回来才合账。平常对进货价很敏感，若是跟老摊主拼车就能少搬一趟货，多出些车费倒也甘心。",
+        "Jesse lays out the small change after closing and waits for a partner to tally up. Wholesale prices get close scrutiny, though sharing a ride with another vendor is worth paying extra if it saves a trip.",
+    ),
+    "P179": (
+        "芷晴把带路的时间集中在午饭前后，平日里晚上才慢慢回消息。她能一口气讲清几栋楼的走法，真到别人敲门求助时，却先把话听完再出主意。",
+        "Sophie arranges campus walks around lunch and usually catches up with messages in the evening. She can reel off directions to half a dozen buildings, but when someone comes to her door she hears them out before suggesting anything.",
+    ),
+    "P180": (
+        "舒桐把拳套晾好才坐下来回想当晚的课，爱对着镜子把同一个动作放慢了练。新动作愿意第一个上场试，跟陌生人配合却习惯先站在旁边看一轮。",
+        "Toni airs the gloves after class and works through one move slowly in the mirror. Being first to try a new technique is fun. Before pairing up with someone unfamiliar, Toni watches a round from the side.",
+    ),
+    "P181": (
+        "朔宁每回上完课都把新学的快捷键画在纸上，等车时摊在膝头默练。为弄明白一个难题肯早去一小时，赶在末班车前却从不临时加课。",
+        "Winter sketches new keyboard shortcuts on paper and rehearses them while waiting for the bus. A tricky problem can be worth arriving an hour early for. An extra lesson just before the last bus is a different matter.",
+    ),
+    "P182": (
+        "致诚把简历的不同版本都标上日期，只在自己电脑上改。请人提意见时他爱听具体的删改理由，若是有人要直接替他投递，他总会把这一步留给自己。",
+        "Thomas dates each version of his CV and edits it on his own computer. He welcomes suggestions that come with a reason for each cut. When someone offers to submit it for him, he keeps that last step for himself.",
+    ),
+    "P183": (
+        "如初常在孩子睡下后校稿，把第二天要问老师的事随手记在书签上。工作上斟酌一个字能来回改几遍，给孩子讲一件难事却总从最平常的话说起。",
+        "Lou often edits after the child is asleep, jotting questions for the teacher on a bookmark. One word in a manuscript may take several passes. At home, a difficult conversation begins with the plainest words Lou can find.",
+    ),
+    "P184": (
+        "慕言上课前把要用的分量抄在一张硬卡上，夹进围裙口袋。宿舍热闹时喜欢和人交换做法，轮到动手称量，就只信自己刚刚核过的数字。",
+        "Before class Shiloh copies quantities onto a stiff card that fits in an apron pocket. A lively dorm room is a good place to swap ideas. At the scales, Shiloh trusts figures checked in person earlier that day.",
+    ),
+    "P185": (
+        "和鸣午间爱在书店最里侧的矮凳上读几页，再用自己的手机记下页码。遇见喜欢的句子常想立刻分享，写到私人体会，却宁愿搁一晚再看。",
+        "At lunch Wren reads a few pages on a low stool at the back of the shop and saves page numbers on a personal phone. A lovely sentence goes straight to a friend. Personal reflections sit overnight before a second reading.",
+    ),
+    "P186": (
+        "素秋出门前把手机和两支手电逐一试过，巡检途中会记下沿线哪儿能歇脚。日常小修她习惯自己拿主意，夜里要走一条生路，总会先和同事打声招呼。",
+        "Susan checks her phone and both torches before setting out. On rounds she notes places to stop for a rest. She handles small repairs on her own but tells a colleague before taking an unfamiliar route at night.",
+    ),
+    "P187": (
+        "谨言午饭后喜欢独自去街角买杯饮料，那一小段路才有心思看朋友发来的消息。工作交接写得细，跟朋友倒常常只约个地方，见面再慢慢聊。",
+        "Chris takes a solitary walk to the corner shop after lunch and catches up with friends’ messages on the way. Work handovers are meticulous. With friends a meeting place is usually enough, and the rest can wait until they meet.",
+    ),
+    "P188": (
+        "书棠下课后坐在空教室里，先写好明天最要紧的一页讲义，余下的才慢慢补。她平时不喜欢备课时接电话，这周却把手机搁在手边，铃声开得很响。",
+        "Alone in the empty classroom, Tara drafts the one essential page of tomorrow’s handout before filling in the rest. She usually dislikes calls while preparing lessons. This week the phone stays within reach with the ringer turned up.",
+    ),
+    "P189": (
+        "明澈常把一段声音剪出两版，隔天一早戴上耳机盲听。节目的节奏可以交给搭档拍板，碰到谈话里无意带出的小名，却会停下来逐个问清楚。",
+        "Harper cuts two versions of a passage and listens without looking at the filenames the next morning. A collaborator can settle the pacing. A nickname caught on tape in passing calls for a word with everyone involved.",
+    ),
+    "P190": (
+        "安歌总把午饭往后挪一点，等食堂没那么挤再去找熟人。平日不爱提前应下整晚的约，若碰上同学临时邀她走一段路，她倒常常欣然作陪。",
+        "Joy delays lunch a little until the canteen thins out and she can spot familiar faces. She hesitates to commit a whole evening in advance but is usually delighted to join a classmate for a walk on the spur of the moment.",
+    ),
+    "P191": (
+        "采蓝午休时爱把布样别在纸页上，写下洗前洗后的手感。碰上新料子她舍得花时间反复试，平常穿惯的那一款，倒可以连着做好几件不同颜色的。",
+        "At lunch Violet pins swatches to a page and records how each feels before and after washing. She gives unfamiliar fabric several trials. A cut she already likes might go straight into production in three colours.",
+    ),
+    "P192": (
+        "志行睡前把明早要用的东西收进同一只包，闹钟只开振动。哪怕临时多接一份急活，他也会先问清朋友几点要出门，免得清早还得敲门取东西。",
+        "Zachary packs for the morning before bed and sets a silent vibrating alarm. Even for a rush job he first checks when his host is leaving, keen to avoid knocking at an early hour to retrieve forgotten tools.",
+    ),
+    "P193": (
+        "嘉禾在外地收工后，习惯先在酒店大堂坐一会儿，把明早要回的消息标出来。工作上的称呼每个字都得对，朋友临时改了吃饭的地点，她反倒觉得有趣。",
+        "After a wedding away from home Victoria sits in the hotel lobby flagging messages for the morning. At work every name has to be letter perfect. A friend changing dinner plans at the last minute can be a pleasant surprise.",
+    ),
+    "P194": (
+        "嘉言进镇前把要办的事按街巷排好，习惯先去铺子里看看有没有新到的件。平常多绕一条街也要把事情办完，最后一班车前却给自己留足余量。",
+        "Vincent plans errands street by street before going into town, starting with a look for parcels at the shop. He will make a detour to finish a job but keeps a generous margin before the last ride home.",
+    ),
+    "P195": (
+        "清韵下班后喜欢沿着备选住处附近的路走一趟，看看天黑后还有哪些店开着。她很听得进朋友的意见，最后拿主意时却总要独自再去看一次。",
+        "Tess walks past prospective flats after work to see which shops stay open after dark. She listens closely to her friends’ advice and always goes back once on her own before making up her mind.",
+    ),
+    "P196": (
+        "锦秋早饭后坐在门边，把手机字号调到舒服的大小才看班车时刻。邻居说哪班车更快，她听过就记得，真要约好出门的日子，还得自己再核对一次。",
+        "After breakfast Sylvie sits by the door and adjusts the type on her phone before reading the bus timetable. A neighbour’s tip about a faster service stays with her. She checks the time herself before setting a date.",
+    ),
+    "P197": (
+        "语桐到家先把手机靠在调料罐旁，做饭时腾出手听朋友的留言。远处的老友可以陪她慢慢想办法，遇到当晚就得办妥的事，她会先问店里的同事。",
+        "Yvonne props her phone against a spice jar to listen to friends’ messages while cooking. She talks a problem through with old friends far away, but an errand that must be done tonight starts with a question to a colleague.",
+    ),
+    "P198": (
+        "文柏每天收工坐车时核对次日的工单，把得用原件的事另记一行。临时改装一件配件他能当场想办法，碰到手续变动却要亲自问清才能放心。",
+        "On the ride back from work Walter checks tomorrow’s jobs and makes a separate note of anything requiring original documents. He can improvise a fitting on the spot. A change in paperwork takes a personal enquiry to settle.",
+    ),
+    "P199": (
+        "若水排练结束会独自坐在后排，把群里的改动逐条标到自己的本子上。有人愿意搭把手，她通常很高兴，只是遇上要代她开口的事，两人得先把话对好。",
+        "After rehearsal Serena sits at the back and copies changes from the group chat into her notebook. She welcomes a helping hand. If someone will be speaking for her, she likes to agree on the wording together first.",
+    ),
+    "P200": (
+        "亦晴睡前坐在书桌边，把当天的几笔开支按自己的叫法记下来。遇到头一次办的事会先听室友讲一遍，真到柜台前，她也敢停下来问一句为什么。",
+        "Before bed Zara records the day’s spending at her desk, using categories of her own invention. She likes a roommate to talk her through an unfamiliar errand first. At the counter she is quite prepared to pause and ask why.",
+    ),
+}

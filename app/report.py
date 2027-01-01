@@ -78,7 +78,7 @@ def render(data,chinese=False):
         typ(p.add_run(clean(line)),16 if level else 23,True);return p
     typ(page.header.paragraphs[0].add_run(brand+'     /     '+clean(data.get('kind','研究记录' if chinese else 'RESEARCH RECORD')).upper()),9,True,'346B90')
     f=page.footer.paragraphs[0];f.alignment=WD_ALIGN_PARAGRAPH.RIGHT
-    typ(f.add_run(brand+'    ·    1.8.5       /       '),9,False,'445B76')
+    typ(f.add_run(brand+'    ·    1.8.6       /       '),9,False,'445B76')
     num=OxmlElement('w:fldSimple');num.set(qn('w:instr'),'PAGE');f._p.append(num)
     if chinese:
         # Format the cached field value and ask Word to refresh it on open.

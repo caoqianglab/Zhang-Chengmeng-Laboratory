@@ -832,6 +832,75 @@ class PilotBatchTest(unittest.TestCase):
         self.assertEqual(rec["calls"],2)
         self.assertEqual(rec["reviews"],[])
 
+    def test_same_packet_and_repaired_parent_unlock_blank(self):
+        for bad in (False, True):
+            data = dict(form(items=3), retryRounds=2)
+            data['questions'][1]['text'] = 'Only if Q1 is "A". Describe? Otherwise skip.'
+            data['questions'][2]['text'] = 'Only if Q2 is "A". More?'
+            packets = []
+            def answer(cx, system, **kwargs):
+                p = json.loads(cx['message'])
+                packets.append(p)
+                if len(packets)==1:
+                    return reply(dict(Q1=9 if bad else 1, Q2=None, Q3=None))
+                return reply({q['id']:1 for q in p['current_items']})
+            rec, state = self.run_one(data, answer)
+            self.assertEqual(rec['answers'], dict(Q1='A', Q2='A', Q3='A'))
+            self.assertEqual([(r['item'],r['reason']) for r in rec['reviews']],
+                             [('Q2','open_blank'),('Q3','reopened')])
+            self.assertEqual(packets[-2]['current_items'][0]['text'],'Describe?')
+            self.assertEqual(packets[-1]['current_items'][0]['text'],'More?')
+            self.assertEqual(packets[-2]['referenced_prior_answers'],{'Q1':'A'})
+            self.assertTrue(data['questions'][1]['text'].startswith('Only if'))
+
+    def test_eligible_body_preserves_limits_and_compound_qualifiers(self):
+        qs = form(items=4)['questions']
+        qs[1].update(type='multi', text='仅当 Q1 选择“A”时回答。选择背景？选1至2项。否则跳过。')
+        qs[2]['text']='Only if Q1 is "A", at weekends?'
+        qs[3]['text']='Only if Q1 is "Z". Would you?'
+        bodies = {}
+        pilot.pilot_rules.compile_routes(qs,open_text=bodies)
+        self.assertEqual(bodies,{'Q2':'选择背景？选1至2项。'})
+
+    def test_failed_last_review_does_not_pass(self):
+        data = dict(form(items=2), retryRounds=1)
+        data['questions'][1]['text'] = 'Only if Q1 is "B". Detail?'
+        rec, state = self.run_one(data, complete)
+        self.assertNotIn('answers',rec)
+        self.assertEqual(state['rounds'][-1]['passed'],0)
+        self.assertEqual(rec['checkpoint']['completed'],{'Q1':'A'})
+        self.assertEqual(rec['checkpoint']['reviews'][-1]['original'],'A')
+
+    def test_generation_is_signed_and_independent_of_connection(self):
+        data = dict(form(items=2), generation='focused',
+                    connection={'provider':'deepseek','model':'test','pilotGeneration':'standard'})
+        seen = []
+        def answer(cx,system,**kwargs):
+            seen.append(cx['pilotGeneration'])
+            return complete(cx,system,**kwargs)
+        rec, state = self.run_one(data,answer)
+        reviewed = dict(data,responses=[rec],receipts=[state['receipt']])
+        self.assertEqual(seen,['focused'])
+        self.assertEqual(handle('analyze',reviewed)['audit']['temperatureRequested'],0.35)
+        with self.assertRaises(ValueError):
+            handle('analyze', dict(reviewed, generation='standard'))
+        with self.assertRaises(ValueError):
+            handle('plan', dict(data, generation='unknown'))
+
+    def test_routines_and_current_partner_consistent_in_small_context(self):
+        for lang in ('zh','en'):
+            rows = pilot.pilot_profiles.profiles(lang)
+            self.assertEqual(len({row['routine'] for row in rows}),200)
+            for row in rows:
+                brief=pilot.pilot_profiles.model_profile(row,lang,True)
+                full=pilot.pilot_profiles.model_profile(row,lang)
+                self.assertTrue(brief.items() <= full.items())
+                self.assertIn('routine',brief)
+                self.assertNotRegex(brief['routine'], r'Q[0-9]+')
+                self.assertEqual(brief['partnered'],row['relationship'] in (
+                    '未婚恋爱中','未婚同居','已婚','离异恋爱中','Unmarried, in a relationship',
+                    'Unmarried, living with a partner','Married','Divorced, in a relationship'))
+
     def test_unreported_blank_motives_are_not_inferred(self):
         data = form(items=2)
         def answer(connection,system,*,pilot):

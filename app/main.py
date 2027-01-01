@@ -7,7 +7,7 @@ from urllib.error import HTTPError,URLError
 from urllib import request
 WEB=Path(__file__).resolve().parent/'web'
 TOKEN=secrets.token_urlsafe(32)
-VERSION='1.8.5'
+VERSION='1.8.6'
 LIMIT=48*1024**2
 import gateway
 ENDPOINTS=gateway.ENDPOINTS
@@ -40,6 +40,8 @@ def model(data,system=SYSTEM,*,pilot=False):
     url,local,headers,body,wire,path,key=gateway.prepare(data,system)
     if pilot and data.get('provider')=='deepseek':
         body.update(thinking={'type':'disabled'},response_format={'type':'json_object'},max_tokens=2048)
+        if data.get('pilotGeneration') == 'focused':
+            body['temperature'] = 0.35
     try:
         handlers=[NoRedirect()]
         if local:handlers.append(request.ProxyHandler({}))

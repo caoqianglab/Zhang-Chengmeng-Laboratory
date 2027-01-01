@@ -75,7 +75,7 @@ def request(url, kind="json"):
     if not (url.startswith(BASE) or url.startswith(CROSSREF)):
         raise ValueError("Unsupported literature index.")
     req = ur.Request(url, headers={
-        "User-Agent": "ZCL/1.8.5 (local scholarly literature client)",
+        "User-Agent": "ZCL/1.8.6 (local scholarly literature client)",
         "Accept": "application/json" if kind == "json" else "application/xml"
     })
     try:

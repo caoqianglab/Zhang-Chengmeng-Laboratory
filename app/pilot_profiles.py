@@ -4,9 +4,9 @@ The life sketches are authored scenarios, never response records. See docs/Pilot
 Within each row, paired text fields are Chinese followed by English.
 """
 
-from pilot_portraits import BIOGRAPHIES
+from pilot_portraits import BIOGRAPHIES, ROUTINES
 
-REVISION = "CN-200-v4"
+REVISION = "CN-200-v5"
 
 _IDENTITIES = {
     "w": ("feminine", "跨性别女性", "Trans woman"),
@@ -299,14 +299,13 @@ def profiles(lang="en"):
             "education": study if zh else _EDUCATION[study], "relationship": _RELATIONSHIP[partner][j],
             "background": bio[2+j], "context": bio[4+j], "voice": bio[6+j],
             "familyStory": bio[12+j], "choice": bio[14+j],
+            "routine": ROUTINES[key][j], "partnered": partner in ("R","C","M","E"),
         })
     return panel
 
 
-# Compact notes support small context windows. They are never used as display prose.
-_BRIEFS = {parts[0]: (parts[4], parts[5]) for parts in (row.split('|') for row in _CARDS)}
 _FACTS = ('id','age','identity','region','setting','support','experience',
-          'family','finances','education','relationship')
+          'family','finances','education','relationship','partnered','routine')
 
 
 def model_profile(row, lang, compact=False):
@@ -316,9 +315,9 @@ def model_profile(row, lang, compact=False):
         facts['experience'] = 'unspecified'
     facts['name'] = row['label']
     facts['choice'] = row['choice']
-    if compact:
-        facts['context'] = _BRIEFS[row['id']][int(lang != 'zh')]
-    else:
+    # Keep present routines and current plans even under tight budgets. Old
+    # abbreviated sketches can describe a different stage of the same life.
+    if not compact:
         for k in ('background','context','voice','familyStory'):
             facts[k] = row[k]
     return facts

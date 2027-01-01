@@ -53,7 +53,7 @@ _COUNT_EN = (
 _COUNT = re.compile(_START + "(?:" + _COUNT_CN + "|" + _COUNT_EN + ")" + _END, re.I)
 
 
-def _condition(text, previous):
+def _condition(text, previous, *, spans=None):
     refs = re.findall(_REF, text)
     if not refs:
         return None, None
@@ -102,19 +102,33 @@ def _condition(text, previous):
         return None, "unclear"
     if prefix["cn"] in ("若", "如果") and not re.search(r"否则\s*(?:请)?跳过", text[end.end():]):
         return None, "unclear"
+    if spans is not None:
+        spans.append((prefix.start(), end.end()))
     return (operator, tuple(tests)), None
 
 
-def compile_routes(questions):
+def compile_routes(questions, *, open_text=None):
     """Compile once per form. Keep no question or answer in a process-wide cache."""
     previous, routes = {}, {}
     for q in questions:
-        condition, error = _condition(q["text"], previous)
+        spans = []
+        condition, error = _condition(q["text"], previous, spans=spans)
         if condition or error:
             # Match the audit's treatment of ambiguous choice limits, including
             # their effect on downstream eligibility.
             _, count_error = _limits(q)
             routes[q["id"]] = (condition, error or count_error)
+            # Only a separately punctuated, fully parsed opening condition
+            # may be hidden on an eligible call. Preserve the source and limits.
+            if open_text is not None and spans and not error and not count_error:
+                start, end = spans[0]
+                rest = q['text'][end:]
+                if start == 0 and re.match(r'^(?:。|\.\s+)', rest):
+                    body = re.sub(r'^(?:。|\.\s+)\s*', '', rest)
+                    body = re.sub(r'(^|(?<=[。！？.!?]))\s*(?:否则(?:请)?跳过。?|otherwise[ ,]+skip\.?)\s*$',
+                                  '', body, flags=re.I).strip()
+                    if body:
+                        open_text[q['id']] = body
         previous[q["id"]] = q
     return routes
 

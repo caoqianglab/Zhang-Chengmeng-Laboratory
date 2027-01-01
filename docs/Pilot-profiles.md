@@ -12,9 +12,9 @@ P025 shares a phone for orders and can use an older personal device after dinner
 
 ### Reading a profile
 
-In **CN-200-v4** each person has a Chinese name and an English given name paired with the romanised family name. The [bilingual biographies](../app/pilot_portraits.py) follow the same lives in China. Select a name to read the full account, use the arrow keys to browse the filtered list and tick a checkbox to include a profile. The results view also links each form to its profile.
+In **CN-200-v5** each person has a Chinese name and an English given name paired with the romanised family name. The [bilingual biographies](../app/pilot_portraits.py) follow the same lives in China. Select a name to read the full account, use the arrow keys to browse the filtered list and tick a checkbox to include a profile. The results view also links each form to its profile.
 
-Every model request includes family acceptance of gender identity, financial independence, education, relationship status and a personal example of a decision. Circumstances inform relevant choices. They do not prescribe answers. A family may pay tuition while opposing someone’s self-expression. Family views can be unknown even when friends are supportive. Education includes the current stage of study. Financial independence concerns everyday expenses. The four attributes are fictional design choices with no population weights. At 4K, or when long routing references crowd the context, the service uses a brief account alongside these five details.
+Each of the 200 people has a distinct routine and a recent example of how they weigh alternatives. The same account travels with every block, including repairs. Every model request includes family acceptance of gender identity, financial independence, education, relationship status and a personal example of a decision. Circumstances inform relevant choices. They do not prescribe answers. A family may pay tuition while opposing someone’s self-expression. Family views can be unknown even when friends are supportive. Education includes the current stage of study. Financial independence concerns everyday expenses. The four attributes are fictional design choices with no population weights. At 4K, or when long routing references crowd the context, the service retains the routine and these five details in a shorter account.
 
 The export records the panel revision. In `CN-200-v3`, four sketches distinguish everyday settings more clearly and seven recast response instructions as everyday habits. A name used by a payroll department need not be the name used by customers. Sharing a tablet for homework tells us little about who can unlock a phone. A clinic preference does not determine where someone would complete an online questionnaire. Each sketch leaves other details open.
 
@@ -57,9 +57,9 @@ P025 和家人轮用接单手机，晚饭后能独用一部旧手机。P134 的�
 
 ### 阅读人物档案
 
-**CN-200-v4** 为每位角色设置中文姓名和由英文名、中文姓氏拼音组成的英文姓名。[双语小传](../app/pilot_portraits.py) 描述同一人在中国的生活。点击姓名阅读完整小传，按左右方向键切换筛选范围内的人物，勾选复选框加入抽样。查看单份模拟答卷时也能打开相应小传。
+**CN-200-v5** 为每位角色设置中文姓名和由英文名、中文姓氏拼音组成的英文姓名。[双语小传](../app/pilot_portraits.py) 描述同一人在中国的生活。点击姓名阅读完整小传，按左右方向键切换筛选范围内的人物，勾选复选框加入抽样。查看单份模拟答卷时也能打开相应小传。
 
-每个题段都附上家人对性别认同的接纳情况、经济独立程度、教育经历、婚恋状况和一个日常取舍实例。家人提供学费和接纳身份可能同时发生，也可能彼此分离。朋友支持并不说明家人态度已经明确。教育经历区分在读与已取得的学历，经济独立程度关注生活开销由谁承担。这些虚构设定帮助理解处境，不预设答案，也不作为总体权重。使用 4K 上下文或跳题引用过长时，软件使用精简版经历并保留上述信息。
+200 人各有一段日常生活的叙述，记录作息、习惯和做决定时的取舍。常规作答与补跑均使用同一份档案。每个题段都附上家人对性别认同的接纳情况、经济独立程度、教育经历、婚恋状况和一个日常取舍实例。家人提供学费和接纳身份可能同时发生，也可能彼此分离。朋友支持并不说明家人态度已经明确。教育经历区分在读与已取得的学历，经济独立程度关注生活开销由谁承担。这些虚构设定帮助理解处境，不预设答案，也不作为总体权重。使用 4K 上下文或跳题引用过长时，软件使用精简版经历并保留上述信息。
 
 导出结果会记录角色库版本。`CN-200-v3` 在 4 个角色中进一步区分不同生活场景，并把另外 7 个角色中暗示作答方式的描述改为日常习惯。结算单上的姓名和顾客平日的称呼可能不同。共用平板做功课，不能说明谁能解锁手机。偏好的就诊地点也不能决定在哪里填写线上问卷。其余未说明的信息保留为未知。
 
