@@ -4,7 +4,7 @@
 
 **A research workspace for transgender and gender-diverse health on Windows and Linux**　[简体中文 ↓](#zh-cn)
 
-**[New in 1.9.0 · Methods toolkit](#methods-190)** · 120 calculators with bilingual guidance, editable tables and comparison of alternative analyses.
+**[New in 1.9.0 · Methods toolkit](#methods-190)** · Explore **80 new calculators** in general statistics, epidemiology, meta-analysis and clinical research. [All 120 methods and examples](#catalogue-190) · [Offline handbook](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.9.0/ZCL-1.9.0-Handbook.zip)
 
 **[Survey pilot](#pilot-186)** · Pretest a Word or Excel questionnaire with 200 fictional profiles and 17 sampling methods. Inspect skip patterns and compare [six independent runs](#pilot-checks-186).
 
@@ -26,24 +26,113 @@ Zhang Chengmeng’s Laboratory brings these decisions into the same research rec
 
 ## From an analysis question to a reproducible estimate
 
-A long waiting time for a first appointment, an unobserved outcome at the last contact and a completed referral require different denominators. The **Methods toolkit** now offers 80 additional calculators. Search by task, select a level or choose a field. The six workspace links are counted separately.
+Suppose a clinic follows 25 people who requested a referral. All 25 complete it within 30 days. The observed proportion of incomplete referrals is zero. How precisely does a sample of this size establish the underlying proportion?
 
-| Field | New | Examples of decisions |
-|---|---:|---|
-| General statistics | 20 | Choose a proportion interval, analyse matched visits or check whether measurements support dimension reduction. |
-| [Epidemiology](docs/Toolkit-epidemiology.md) | 20 | Specify person-time, standardise across populations, check weighting and examine sensitivity to selection or misclassification. |
-| [Meta-analysis](docs/Toolkit-meta.md) | 20 | Recover an effect and its uncertainty, account for correlations within studies or vary assumptions about heterogeneity. |
-| Clinical studies | 20 | Distinguish an event from censoring, compare restricted mean survival or examine calibration and net benefit at specified thresholds. |
+The **Methods toolkit** lets a research team hold the outcome, observation window and denominator fixed while changing a statistical assumption. Version 1.9.0 adds **80 calculators** and extends the settings for **18 existing calculators**. Across these 98 tools, **175 controls** let researchers choose methods, specify assumptions and examine how those choices affect an estimate.
 
-**Try a sensitivity analysis.** Open **Single proportion** and load the synthetic example. Calculate the Wilson interval and select **Keep for comparison**. Change the interval method to exact and calculate again. In the first row, zero events among 25 observations give different upper confidence limits even though the observed proportion remains zero. Choose the method on study grounds before drawing conclusions.
+[![A synthetic example with zero events in 25 observations. Two-sided 95% upper limits are 13.32% for Wilson, 13.72% for Clopper–Pearson and 16.58% for continuity-corrected Wilson.](figures/methods-toolkit.png)](docs/methods/statistics.md#stat_binomial)
 
-Every calculator includes a study design, input instructions and guidance for interpretation. Across the 80 additions and 18 existing calculators, 175 controls let researchers specify assumptions, thresholds or alternatives. **Edit cells** creates a table locally. To use columns 3 and 1 from a wider file, enter `3,1` in that order. Save the full result as CSV and export the settings separately. [Download the searchable bilingual handbook](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.9.0/ZCL-1.9.0-Handbook.zip) · Extract both HTML files into the same folder and open **Handbook-en.html** in a browser.
+### Reproduce the interval comparison
 
-[Browse all 120 worked examples](docs/methods/README.md) · [Input and export guide](docs/Methods.md)
+1. **Define the event.** Open **Methods toolkit → Single proportion → Load example**. Read the first row, `0,25`, as zero incomplete referrals among 25 people with known outcomes. The other rows represent separate samples.
+2. **Set the interval.** Leave the confidence level at `0.95`, choose **Wilson score**, calculate and select **Keep for comparison**. The two-sided 95% interval runs from 0% to 13.32%.
+3. **Change one setting.** Recalculate with **Clopper–Pearson**, then with **Continuity-corrected Wilson**. The upper limits are 13.72% and 16.58%. The same observed zero is compatible with appreciable uncertainty. Specify the primary interval in the study plan.
+4. **Keep a record.** Download the full table as **CSV**. **Export settings** saves a separate JSON file with the method, selected options, column order and a fingerprint of the inputs and settings. Keep the input data separately. The comparison is cleared when you leave the calculator.
+
+<a name="catalogue-190"></a>
+
+### Find a method by research task
+
+The catalogue contains **26 basic, 50 intermediate and 44 advanced calculators**. Select **New in 1.9** to see the 80 additions, or search across all 120. Expand a field below and select any calculator to see its input order, assumptions and worked result.
+
+<details>
+<summary><strong>General statistics</strong> · 20 new</summary>
+
+| Research task | Calculators and worked examples |
+|---|---|
+| Distributions and reference values | [Distribution summary](docs/methods/statistics.md#stat_summary) · [Single proportion](docs/methods/statistics.md#stat_binomial) · [One-sample t test](docs/methods/statistics.md#stat_one_t) · [Normality assessment](docs/methods/statistics.md#stat_normal) · [Quantile interval](docs/methods/statistics.md#stat_quantile) |
+| Associations and measurement | [Correlation and concordance](docs/methods/statistics.md#stat_corr) · [Partial correlation](docs/methods/statistics.md#stat_partial) · [Deming measurement regression](docs/methods/statistics.md#stat_deming) |
+| Independent groups | [One-way ANOVA](docs/methods/statistics.md#stat_anova) · [Equality of variances](docs/methods/statistics.md#stat_variance) · [Pairwise mean comparisons](docs/methods/statistics.md#stat_posthoc) · [Kruskal–Wallis test](docs/methods/statistics.md#stat_kw) |
+| Paired and repeated observations | [Wilcoxon signed ranks](docs/methods/statistics.md#stat_signed) · [Friedman repeated ranks](docs/methods/statistics.md#stat_friedman) · [Cochran Q for paired proportions](docs/methods/statistics.md#stat_cochran) · [Repeated-measures ANOVA](docs/methods/statistics.md#stat_repeated) |
+| Categorical data | [Contingency table residuals](docs/methods/statistics.md#stat_contingency) · [Goodness of fit](docs/methods/statistics.md#stat_gof) |
+| Structure of a scale | [Principal component analysis](docs/methods/statistics.md#stat_pca) · [Factorability diagnostics](docs/methods/statistics.md#stat_kmo) |
+
+</details>
+
+<details>
+<summary><strong>Epidemiology</strong> · 20 new</summary>
+
+| Research task | Calculators and worked examples |
+|---|---|
+| Incidence and standardisation | [Person-time incidence](docs/methods/epidemiology.md#epi_rate) · [Exact incidence rate ratio](docs/methods/epidemiology.md#epi_irr) · [Age-standardized incidence](docs/methods/epidemiology.md#epi_dsr) · [Indirect standardization](docs/methods/epidemiology.md#epi_smr) · [Stratified incidence ratio](docs/methods/epidemiology.md#epi_mh_rate) |
+| Attribution and interaction | [Population attributable fraction](docs/methods/epidemiology.md#epi_paf) · [Potential impact fraction](docs/methods/epidemiology.md#epi_pif) · [Joint exposure interaction](docs/methods/epidemiology.md#epi_interaction) |
+| Bias and sensitivity | [E-value sensitivity](docs/methods/epidemiology.md#epi_evalue) · [Binary confounder correction](docs/methods/epidemiology.md#epi_confounder) · [Outcome misclassification](docs/methods/epidemiology.md#epi_misclass) · [Case–control selection bias](docs/methods/epidemiology.md#epi_selection) |
+| Survey sampling | [Stratified survey prevalence](docs/methods/epidemiology.md#epi_strata) · [Replicate-weight analysis](docs/methods/epidemiology.md#epi_brr) · [Two-margin raking](docs/methods/epidemiology.md#epi_rake) |
+| Weighting and balance | [Propensity score weighting](docs/methods/epidemiology.md#epi_ipw) · [Covariate balance](docs/methods/epidemiology.md#epi_balance) |
+| Inequality and population size | [Health concentration index](docs/methods/epidemiology.md#epi_concentration) · [Theil inequality decomposition](docs/methods/epidemiology.md#epi_theil) · [Two-source population size](docs/methods/epidemiology.md#epi_capture) |
+
+</details>
+
+<details>
+<summary><strong>Meta-analysis</strong> · 20 new</summary>
+
+| Research task | Calculators and worked examples |
+|---|---|
+| Prepare study estimates | [Ratio interval to log SE](docs/methods/synthesis.md#meta_ratio_se) · [Combine study arms](docs/methods/synthesis.md#meta_combine_arms) · [Recover change-score SD](docs/methods/synthesis.md#meta_change_sd) |
+| Continuous outcomes | [Hedges’ g](docs/methods/synthesis.md#meta_hedges) · [Ratio of means](docs/methods/synthesis.md#meta_rom) |
+| Binary outcomes and correlations | [Peto odds ratio](docs/methods/synthesis.md#meta_peto) · [Mantel–Haenszel risk ratio](docs/methods/synthesis.md#meta_mh_rr) · [Prevalence synthesis](docs/methods/synthesis.md#meta_prevalence) · [Correlation synthesis](docs/methods/synthesis.md#meta_fisher_z) |
+| Accumulation and heterogeneity | [Cumulative synthesis](docs/methods/synthesis.md#meta_cumulative) · [Subgroup heterogeneity](docs/methods/synthesis.md#meta_subgroups) · [Q-profile interval for τ²](docs/methods/synthesis.md#meta_q_profile) · [Heterogeneity estimator sensitivity](docs/methods/synthesis.md#meta_tau_sensitivity) |
+| Small-study effects | [Egger regression test](docs/methods/synthesis.md#meta_egger) · [Begg–Mazumdar rank test](docs/methods/synthesis.md#meta_begg) · [PET and PEESE extrapolation](docs/methods/synthesis.md#meta_pet_peese) |
+| Synthesis across study designs | [Combine independent p-values](docs/methods/synthesis.md#meta_combine_p) · [Anchored indirect comparison](docs/methods/synthesis.md#meta_bucher) · [Correlated effects within studies](docs/methods/synthesis.md#meta_correlated) · [Bayesian synthesis with known τ](docs/methods/synthesis.md#meta_bayes) |
+
+</details>
+
+<details>
+<summary><strong>Clinical studies</strong> · 20 new</summary>
+
+| Research task | Calculators and worked examples |
+|---|---|
+| Survival and follow-up | [Kaplan–Meier survival](docs/methods/clinical.md#clin_km) · [Reverse Kaplan–Meier follow-up](docs/methods/clinical.md#clin_followup) · [Log-rank test](docs/methods/clinical.md#clin_logrank) · [Restricted mean survival](docs/methods/clinical.md#clin_rmst) · [Competing risks](docs/methods/clinical.md#clin_competing) · [Cox proportional hazards](docs/methods/clinical.md#clin_cox) |
+| Diagnostic accuracy | [Diagnostic accuracy](docs/methods/clinical.md#clin_accuracy) · [Predictive values across settings](docs/methods/clinical.md#clin_transport) · [Diagnostic study size](docs/methods/clinical.md#clin_diag_size) · [Paired ROC comparison](docs/methods/clinical.md#clin_delong) |
+| Prediction and calibration | [Logistic recalibration](docs/methods/clinical.md#clin_calibration) · [Calibration by risk band](docs/methods/clinical.md#clin_reliability) · [Probability scoring](docs/methods/clinical.md#clin_scores) · [Precision–recall analysis](docs/methods/clinical.md#clin_pr) |
+| Decision thresholds | [Decision curve analysis](docs/methods/clinical.md#clin_netbenefit) |
+| Trial design and inference | [Survival trial event target](docs/methods/clinical.md#clin_schoenfeld) · [Binary superiority trial size](docs/methods/clinical.md#clin_binary_size) · [Noninferiority by risk difference](docs/methods/clinical.md#clin_noninferiority) |
+| Robustness of conclusions | [Missing outcome tipping point](docs/methods/clinical.md#clin_tipping) · [Fragility index](docs/methods/clinical.md#clin_fragility) |
+
+</details>
+
+<details>
+<summary><strong>Study design, measurement, equity and inference</strong> · 40 existing</summary>
+
+| Research task | Calculators and worked examples |
+|---|---|
+| Study planning and privacy | [Power & sample size](docs/methods/design.md#power) · [Survey precision](docs/methods/design.md#precision) · [Intersectional privacy](docs/methods/design.md#intersection) |
+| Measurement and agreement | [Scale reliability](docs/methods/design.md#scale) · [Interrater reliability · ICC](docs/methods/design.md#reliability_icc) · [Bland–Altman agreement](docs/methods/design.md#agreement) · [Ordinal agreement](docs/methods/design.md#ordinal) · [Multiple coders](docs/methods/design.md#multi_rater) |
+| Service access and recorded counts | [Service preference & receipt](docs/methods/design.md#care) · [Service pathway](docs/methods/design.md#cascade) · [Reported denominator check](docs/methods/design.md#rounding) |
+| Missing outcomes and nonresponse | [Missing outcome bounds](docs/methods/design.md#missing) · [Nonresponse sensitivity](docs/methods/design.md#selection) · [Multiple imputation pooling](docs/methods/design.md#rubin) |
+| Survey design and population composition | [Survey weights](docs/methods/design.md#weights) · [Clustered survey proportion](docs/methods/design.md#clustered) · [Direct standardization](docs/methods/design.md#standardize) · [Composition of a gap](docs/methods/design.md#composition_gap) |
+| Policy and inequality | [Policy comparison](docs/methods/design.md#policy) · [Ordered trend test](docs/methods/design.md#trend) · [Slope & relative inequality](docs/methods/design.md#equity_index) |
+| Comparisons of proportions | [Two-group effects](docs/methods/design.md#binary) · [Fisher exact test](docs/methods/design.md#fisher) · [Independent group proportions](docs/methods/design.md#omnibus) · [Stratified odds ratio](docs/methods/design.md#mh) · [Paired prevalence change](docs/methods/design.md#paired_rates) · [Paired binary change](docs/methods/design.md#mcnemar) |
+| Means, ranks and multiple testing | [Welch mean difference](docs/methods/design.md#welch) · [Rank sum comparison](docs/methods/design.md#rank_sum) · [Multiplicity control](docs/methods/design.md#adjust) |
+| Equivalence | [Equivalence testing](docs/methods/design.md#equivalence) · [Paired equivalence](docs/methods/design.md#paired_tost) · [Proportion equivalence](docs/methods/design.md#agreement_limits) |
+| Regression and discrimination | [Logistic regression](docs/methods/design.md#logistic) · [Modified Poisson](docs/methods/design.md#modified_poisson) · [ROC discrimination · AUC](docs/methods/design.md#auc) |
+| Evidence review and synthesis | [Screening agreement](docs/methods/design.md#screening) · [Search overlap](docs/methods/design.md#overlap) · [Random-effects meta-regression](docs/methods/design.md#meta_regression) · [Prediction intervals for ratios](docs/methods/design.md#prediction_interval) |
+
+</details>
+
+**Six workspace links** open related tasks directly from the toolkit. **Protocol history** and **Inclusive instruments** support study planning. **Response audit** and **Regression & contrasts** connect survey definitions to estimates. **Evidence synthesis** and **Coding agreement** support quantitative and qualitative review. These links are counted separately from the 120 calculators.
+
+**Use your own data.** Select **Clear inputs** after working with an example. In the 113 calculators that accept tables, choose **Edit cells**, paste rows or load a UTF-8 CSV or TSV file. If the event count is in column 3 and the eligible total in column 1, enter `3,1` to use those columns in that order. The selection retains every observation.
+
+[Browse all 120 worked examples](docs/methods/README.md) · [Input and export guide](docs/Methods.md) · [Download the bilingual handbook](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.9.0/ZCL-1.9.0-Handbook.zip)
+
+Extract both HTML files into the same folder. Open **Handbook-en.html** to search offline by research task, input or method. Switching languages keeps the selected example in view.
+
+[Epidemiology and equity](docs/Toolkit-epidemiology.md) · [Evidence synthesis](docs/Toolkit-meta.md)
 
 <a name="pilot-186"></a>
 
-## What’s new in 1.8.6 · Survey pilot
+## Survey pilot · From a questionnaire to a checked response
 
 A person may have a partner and still prefer to attend an appointment alone. A questionnaire that treats one answer as evidence for the other can send a respondent past a relevant question. The [survey pilot](docs/Survey-pilot.md) lets a research team trace that decision from the profile to the completed form.
 
@@ -158,7 +247,7 @@ Open **Model assistant → Add API key**. Choose a provider and model, configure
 
 <a name="pilot-checks-186"></a>
 
-## Six runs of the same questionnaire
+## Six runs of the same questionnaire · 1.8.6
 
 In six runs with DeepSeek Flash, 200 fictional profiles answered the same 120-item questionnaire concurrently. Three runs used the provider default and three requested a temperature of 0.35. The settings alternated across runs. **Same-profile agreement was 55.14% at the provider default and 78.76% at 0.35.**
 
@@ -166,7 +255,7 @@ In six runs with DeepSeek Flash, 200 fictional profiles answered the same 120-it
 
 Different profiles also chose the same answer more often at 0.35. To distinguish that tendency from consistency within a profile, **Compare runs** compares the same and different profiles on items they answered in both runs. The gap widened from **5.86 to 14.54 percentage points**.
 
-Nine forms needed another pass. All 1,200 forms passed the final routing and choice-count checks. These checks concern simulated responses. Community review and participant studies address how people interpret the questions and how well the instrument measures their experiences. [Methods and counts](validation/survey-pilot/README.md) · [Pairwise results (CSV)](validation/survey-pilot/agreement-1.9.0.csv)
+Nine forms needed another pass. All 1,200 forms passed the final routing and choice-count checks. These checks concern simulated responses. Community review and participant studies address how people interpret the questions and how well the instrument measures their experiences. [Methods and counts](validation/survey-pilot/README.md) · [Pairwise results (CSV)](validation/survey-pilot/agreement-1.8.6.csv)
 
 ## Verification and source
 
@@ -211,7 +300,7 @@ If you use Zhang Chengmeng’s Laboratory in research, we welcome a citation to 
 
 **面向跨性别与多元性别健康研究的工作台，支持 Windows 和 Linux**　[English ↑](#en)
 
-**[1.9.0 版新功能 · 方法工具箱](#methods-190-zh)** · 120 个计算工具，配套双语操作指南、逐格录入和分析结果对照。
+**[1.9.0 版新功能 · 方法工具箱](#methods-190-zh)** · **新增 80 个计算工具**，覆盖基础与多元统计、流行病学、Meta 分析和临床研究。[全部 120 项方法与算例](#catalogue-190-zh) · [离线手册](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.9.0/ZCL-1.9.0-Handbook.zip)
 
 **[问卷预试](#pilot-186-zh)** · 导入 Word 或 Excel 问卷，从 200 位虚构角色中按 17 种方式抽样，核对跳题路径，查看[六轮独立预试结果](#pilot-checks-186-zh)。
 
@@ -233,24 +322,113 @@ If you use Zhang Chengmeng’s Laboratory in research, we welcome a citation to 
 
 ## 从研究问题到可复算的估计值
 
-首次预约的等待时间、末次随访未观察到的结局、已经完成的转诊，各自需要明确不同的分母。**方法工具箱**新增 80 个计算工具。可按研究任务检索，按基础、中级、高级筛选，或进入对应研究领域。六个专题工作区入口单独计数。
+假设一家门诊随访了 25 位提出转诊需求的就诊者，所有人都在 30 天内完成了转诊。样本中未按期完成转诊的比例为零。根据这 25 人的随访结果，我们能把目标人群中未按期完成转诊的比例估计得多精确？
 
-| 领域 | 新增 | 研究者可作出的选择 |
-|---|---:|---|
-| 基础与多元统计 | 20 | 选择比例区间算法，比较多次配对随访，或检查测量指标是否适合降维。 |
-| [流行病学](docs/Toolkit-epidemiology.md) | 20 | 指定人时单位，开展人群标准化与加权诊断，评估选择偏倚或误分类的影响。 |
-| [Meta 分析](docs/Toolkit-meta.md) | 20 | 还原效应及其不确定性，处理研究内相关性，或考察异质性假设的影响。 |
-| 临床研究 | 20 | 区分事件与删失，比较限制平均生存时间，或在指定阈值下检查校准和净获益。 |
+在**方法工具箱**中，研究者可以固定结局定义、观察时间和分母，单独考察统计假设对估计结果的影响。1.9.0 版**新增 80 个计算工具**，并为**原有的 18 个工具**扩展了分析选项。这 98 个工具共增加 **175 个可调参数**，可用于选择方法、设定假设和比较分析结果。
 
-**试做一次敏感性分析。** 打开“单组率与区间估计”，载入模拟示例。用 Wilson 得分法计算并点击“保留作对照”。将区间算法改为精确法，再计算一次。第一行 25 个观测中事件数为零，观察比例保持为零，但两种区间的置信上限不同。形成结论前，请根据研究设计选择估计方法。
+[![模拟算例中，25 人均未发生所定义的事件。双侧 95% 置信区间的上限分别为 Wilson 得分法 13.32%、Clopper–Pearson 精确法 13.72%、连续性校正 Wilson 法 16.58%。](figures/methods-toolkit-zh-CN.png)](docs/methods/statistics-zh.md#stat_binomial)
 
-每项工具都配有适用场景、输入说明和结果解读。80 项新工具和 18 项原有工具共增加 175 个可调参数，涵盖模型假设、分析阈值及备择假设等。“逐格录入”可在本机建立小表。从宽表中依次取第 3 列和第 1 列时，在选列框填入 `3,1`。完整结果可导出为 CSV，分析参数可单独保存。[下载可检索的中英文离线手册](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.9.0/ZCL-1.9.0-Handbook.zip) · 将两份 HTML 文件解压到同一个文件夹，用浏览器打开 **Handbook-zh-CN.html**。
+### 复现三种区间算法的比较
 
-[查阅全部 120 个算例](docs/methods/README-zh.md) · [数据录入与导出](docs/Methods.md)
+1. **明确事件。** 依次打开“方法工具箱 → 单组率与区间估计 → 载入示例”。第一行 `0,25` 表示 25 位已知随访结局的就诊者中，未按期完成转诊的人数为零。其余各行代表独立样本。
+2. **设定区间。** 置信水平保留为 `0.95`，选择“Wilson 得分法”，计算后点击“保留作对照”。双侧 95% 置信区间为 0% 至 13.32%。
+3. **每次调整一个参数。** 依次改选“精确法”（Clopper–Pearson）和“连续性校正 Wilson 法”并重新计算，上限分别为 13.72% 和 16.58%。样本中未观察到事件，目标人群的事件比例仍有相当大的不确定性。请在研究方案中预先确定主要分析采用的区间算法。
+4. **保存分析记录。** 点击“CSV”下载完整结果表。“导出参数”会另存一份 JSON 文件，记录方法、所选参数、列序以及输入与参数的校验指纹。原始数据请另行保管。离开当前工具时，临时保留的对照结果会被清除。
+
+<a name="catalogue-190-zh"></a>
+
+### 按研究任务查找方法
+
+工具箱包含**基础 26 项、中级 50 项、高级 44 项**。勾选“1.9 版新增”即可集中查看本次新增的 80 项，也可在全部 120 项中检索。展开下方任一领域，点击工具名称即可查阅输入顺序、方法假设和计算实例。
+
+<details>
+<summary><strong>基础与多元统计</strong> · 新增 20 项</summary>
+
+| 研究任务 | 计算工具与算例 |
+|---|---|
+| 分布与参照值 | [分布与离散程度](docs/methods/statistics-zh.md#stat_summary) · [单组率与区间估计](docs/methods/statistics-zh.md#stat_binomial) · [单样本 t 检验](docs/methods/statistics-zh.md#stat_one_t) · [正态性检验](docs/methods/statistics-zh.md#stat_normal) · [分位数的次序统计量区间](docs/methods/statistics-zh.md#stat_quantile) |
+| 关联与测量 | [相关性与秩相关](docs/methods/statistics-zh.md#stat_corr) · [偏相关分析](docs/methods/statistics-zh.md#stat_partial) · [Deming 测量误差回归](docs/methods/statistics-zh.md#stat_deming) |
+| 独立组比较 | [单因素方差分析](docs/methods/statistics-zh.md#stat_anova) · [方差齐性检验](docs/methods/statistics-zh.md#stat_variance) · [多组均值的事后比较](docs/methods/statistics-zh.md#stat_posthoc) · [Kruskal–Wallis 多组秩检验](docs/methods/statistics-zh.md#stat_kw) |
+| 配对与重复测量 | [Wilcoxon 配对符号秩检验](docs/methods/statistics-zh.md#stat_signed) · [Friedman 重复测量秩检验](docs/methods/statistics-zh.md#stat_friedman) · [Cochran Q 多组配对率检验](docs/methods/statistics-zh.md#stat_cochran) · [单因素重复测量方差分析](docs/methods/statistics-zh.md#stat_repeated) |
+| 分类资料 | [列联表残差诊断](docs/methods/statistics-zh.md#stat_contingency) · [分类分布拟合优度](docs/methods/statistics-zh.md#stat_gof) |
+| 量表结构 | [主成分分析](docs/methods/statistics-zh.md#stat_pca) · [因子分析适用性诊断](docs/methods/statistics-zh.md#stat_kmo) |
+
+</details>
+
+<details>
+<summary><strong>流行病学</strong> · 新增 20 项</summary>
+
+| 研究任务 | 计算工具与算例 |
+|---|---|
+| 发生率与标化 | [人时发生率](docs/methods/epidemiology-zh.md#epi_rate) · [发生率比精确推断](docs/methods/epidemiology-zh.md#epi_irr) · [年龄标化发生率](docs/methods/epidemiology-zh.md#epi_dsr) · [间接标化比](docs/methods/epidemiology-zh.md#epi_smr) · [分层发生率比](docs/methods/epidemiology-zh.md#epi_mh_rate) |
+| 归因与交互作用 | [人群归因分值](docs/methods/epidemiology-zh.md#epi_paf) · [潜在影响分值](docs/methods/epidemiology-zh.md#epi_pif) · [联合暴露交互作用](docs/methods/epidemiology-zh.md#epi_interaction) |
+| 偏倚与敏感性 | [E 值敏感性分析](docs/methods/epidemiology-zh.md#epi_evalue) · [二元混杂因素校正](docs/methods/epidemiology-zh.md#epi_confounder) · [结局错分校正](docs/methods/epidemiology-zh.md#epi_misclass) · [病例对照研究选择偏倚](docs/methods/epidemiology-zh.md#epi_selection) |
+| 调查抽样与校准 | [分层调查现患率](docs/methods/epidemiology-zh.md#epi_strata) · [重复权重分析](docs/methods/epidemiology-zh.md#epi_brr) · [双边际迭代校准](docs/methods/epidemiology-zh.md#epi_rake) |
+| 加权与平衡 | [倾向评分加权](docs/methods/epidemiology-zh.md#epi_ipw) · [协变量平衡诊断](docs/methods/epidemiology-zh.md#epi_balance) |
+| 健康不平等与总体规模 | [健康集中指数](docs/methods/epidemiology-zh.md#epi_concentration) · [泰尔指数分解](docs/methods/epidemiology-zh.md#epi_theil) · [双来源总体规模估计](docs/methods/epidemiology-zh.md#epi_capture) |
+
+</details>
+
+<details>
+<summary><strong>Meta 分析</strong> · 新增 20 项</summary>
+
+| 研究任务 | 计算工具与算例 |
+|---|---|
+| 整理研究数据 | [从比值区间反推标准误](docs/methods/synthesis-zh.md#meta_ratio_se) · [合并同一研究的多个组](docs/methods/synthesis-zh.md#meta_combine_arms) · [重建变化值标准差](docs/methods/synthesis-zh.md#meta_change_sd) |
+| 连续型结局 | [Hedges g 标准化均差](docs/methods/synthesis-zh.md#meta_hedges) · [均值比](docs/methods/synthesis-zh.md#meta_rom) |
+| 二分类结局与相关性 | [Peto 法合并比值比](docs/methods/synthesis-zh.md#meta_peto) · [Mantel–Haenszel 法合并风险比](docs/methods/synthesis-zh.md#meta_mh_rr) · [患病率与比例的合并分析](docs/methods/synthesis-zh.md#meta_prevalence) · [相关系数合并](docs/methods/synthesis-zh.md#meta_fisher_z) |
+| 累积证据与异质性 | [累积 Meta 分析](docs/methods/synthesis-zh.md#meta_cumulative) · [亚组间异质性检验](docs/methods/synthesis-zh.md#meta_subgroups) · [τ² 的 Q 剖面区间](docs/methods/synthesis-zh.md#meta_q_profile) · [异质性估计方法敏感性分析](docs/methods/synthesis-zh.md#meta_tau_sensitivity) |
+| 小样本研究效应 | [Egger 回归检验](docs/methods/synthesis-zh.md#meta_egger) · [Begg–Mazumdar 秩相关检验](docs/methods/synthesis-zh.md#meta_begg) · [PET 与 PEESE 外推](docs/methods/synthesis-zh.md#meta_pet_peese) |
+| 不同设计下的证据合并 | [合并独立检验的 p 值](docs/methods/synthesis-zh.md#meta_combine_p) · [基于共同对照的间接比较](docs/methods/synthesis-zh.md#meta_bucher) · [研究内相关效应合并](docs/methods/synthesis-zh.md#meta_correlated) · [给定 τ 的贝叶斯合并](docs/methods/synthesis-zh.md#meta_bayes) |
+
+</details>
+
+<details>
+<summary><strong>临床研究</strong> · 新增 20 项</summary>
+
+| 研究任务 | 计算工具与算例 |
+|---|---|
+| 生存与随访 | [Kaplan–Meier 生存估计](docs/methods/clinical-zh.md#clin_km) · [反向 Kaplan–Meier 随访时间](docs/methods/clinical-zh.md#clin_followup) · [对数秩检验](docs/methods/clinical-zh.md#clin_logrank) · [限制平均生存时间差](docs/methods/clinical-zh.md#clin_rmst) · [竞争风险累积发生率](docs/methods/clinical-zh.md#clin_competing) · [Cox 比例风险回归](docs/methods/clinical-zh.md#clin_cox) |
+| 诊断准确性 | [诊断准确性](docs/methods/clinical-zh.md#clin_accuracy) · [不同患病率下的预测值](docs/methods/clinical-zh.md#clin_transport) · [诊断研究样本量](docs/methods/clinical-zh.md#clin_diag_size) · [配对 ROC 曲线比较](docs/methods/clinical-zh.md#clin_delong) |
+| 预测与校准 | [逻辑回归再校准](docs/methods/clinical-zh.md#clin_calibration) · [分段校准分析](docs/methods/clinical-zh.md#clin_reliability) · [概率预测评分](docs/methods/clinical-zh.md#clin_scores) · [精确率与召回率](docs/methods/clinical-zh.md#clin_pr) |
+| 决策阈值 | [决策曲线分析](docs/methods/clinical-zh.md#clin_netbenefit) |
+| 试验设计与推断 | [生存试验目标事件数](docs/methods/clinical-zh.md#clin_schoenfeld) · [二分类结局优效试验样本量](docs/methods/clinical-zh.md#clin_binary_size) · [率差非劣效检验](docs/methods/clinical-zh.md#clin_noninferiority) |
+| 结论稳健性 | [缺失结局临界点](docs/methods/clinical-zh.md#clin_tipping) · [脆弱性指数](docs/methods/clinical-zh.md#clin_fragility) |
+
+</details>
+
+<details>
+<summary><strong>研究设计、测量、公平与统计推断</strong> · 原有 40 项</summary>
+
+| 研究任务 | 计算工具与算例 |
+|---|---|
+| 研究设计与隐私保护 | [统计功效与样本量](docs/methods/design-zh.md#power) · [调查精度](docs/methods/design-zh.md#precision) · [交叉分组隐私](docs/methods/design-zh.md#intersection) |
+| 测量与一致性 | [量表信度](docs/methods/design-zh.md#scale) · [评分者间信度 · ICC](docs/methods/design-zh.md#reliability_icc) · [Bland–Altman 一致性分析](docs/methods/design-zh.md#agreement) · [有序评分一致性](docs/methods/design-zh.md#ordinal) · [多名编码者一致性](docs/methods/design-zh.md#multi_rater) |
+| 服务可及性与人数核对 | [服务意愿与获得情况](docs/methods/design-zh.md#care) · [服务路径](docs/methods/design-zh.md#cascade) · [报告分母核查](docs/methods/design-zh.md#rounding) |
+| 结局缺失与无应答 | [结局缺失时的估计界限](docs/methods/design-zh.md#missing) · [无应答敏感性分析](docs/methods/design-zh.md#selection) · [多重插补结果合并](docs/methods/design-zh.md#rubin) |
+| 调查设计与人群构成 | [调查权重](docs/methods/design-zh.md#weights) · [整群调查比例](docs/methods/design-zh.md#clustered) · [直接标化](docs/methods/design-zh.md#standardize) · [差距构成](docs/methods/design-zh.md#composition_gap) |
+| 政策与健康不平等 | [政策比较](docs/methods/design-zh.md#policy) · [有序趋势检验](docs/methods/design-zh.md#trend) · [斜率不平等指数与相对不平等指数](docs/methods/design-zh.md#equity_index) |
+| 比例比较 | [两组效应](docs/methods/design-zh.md#binary) · [Fisher 精确检验](docs/methods/design-zh.md#fisher) · [独立组比例比较](docs/methods/design-zh.md#omnibus) · [分层比值比](docs/methods/design-zh.md#mh) · [配对患病率变化](docs/methods/design-zh.md#paired_rates) · [配对二分类变化](docs/methods/design-zh.md#mcnemar) |
+| 均值、秩与多重检验 | [Welch 均值差](docs/methods/design-zh.md#welch) · [秩和比较](docs/methods/design-zh.md#rank_sum) · [多重检验校正](docs/methods/design-zh.md#adjust) |
+| 等效性 | [等效性检验](docs/methods/design-zh.md#equivalence) · [配对等效性](docs/methods/design-zh.md#paired_tost) · [比例等效性](docs/methods/design-zh.md#agreement_limits) |
+| 回归与区分度 | [Logistic 回归](docs/methods/design-zh.md#logistic) · [改良 Poisson 回归](docs/methods/design-zh.md#modified_poisson) · [ROC 区分度 · AUC](docs/methods/design-zh.md#auc) |
+| 证据评阅与综合 | [筛选一致性](docs/methods/design-zh.md#screening) · [检索结果重叠](docs/methods/design-zh.md#overlap) · [随机效应元回归](docs/methods/design-zh.md#meta_regression) · [比值预测区间](docs/methods/design-zh.md#prediction_interval) |
+
+</details>
+
+**六个专题工作区入口**可从工具箱直接打开。“方案历史”和“包容性调查工具”用于研究设计。“应答核查”和“回归与对比”帮助研究团队从核对调查口径进入统计建模。“证据综合”和“编码一致性”分别支持定量证据综合与质性资料评阅。六个入口单独列出，未计入 120 个计算工具。
+
+**使用自己的数据。** 练习结束后先点击“清空输入”。在支持表格的 113 个工具中，可选择“逐格录入”、直接粘贴或导入 UTF-8 编码的 CSV 或 TSV 文件。假如事件数在原表第 3 列、符合条件的总人数在第 1 列，在选列框填入 `3,1` 即可按所需顺序取列，保留全部观测行。
+
+[查阅全部 120 个算例](docs/methods/README-zh.md) · [数据录入与导出](docs/Methods.md) · [下载中英文离线手册](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.9.0/ZCL-1.9.0-Handbook.zip)
+
+将两份 HTML 文件解压到同一文件夹，打开 **Handbook-zh-CN.html**，即可按研究任务、输入字段或方法名称离线检索。切换语言后仍会停留在同一算例。
+
+[流行病学与健康公平](docs/Toolkit-epidemiology.md) · [Meta 分析方法](docs/Toolkit-meta.md)
 
 <a name="pilot-186-zh"></a>
 
-## 1.8.6 版新功能 · 问卷预试
+## 问卷预试 · 从设计问卷到核对答卷
 
 有伴侣的人也可能更愿意独自就诊。如果问卷把“是否有伴侣”当成“是否希望伴侣陪同”的答案，就可能跳过本应询问的问题。研究团队可以通过[问卷预试](docs/Survey-pilot.md#中文使用指南)，从人物小传一路追溯到最终答卷，查看每道后续题为什么出现或被跳过。
 
@@ -365,7 +543,7 @@ sha256sum -c "$folder.tar.gz.sha256" &&
 
 <a name="pilot-checks-186-zh"></a>
 
-## 同一份问卷的六轮实测
+## 同一份问卷的六轮实测 · 1.8.6
 
 使用 DeepSeek Flash 对同一份 120 题问卷开展六轮预试，每轮由 200 位虚构角色并发作答。两种设置交替使用，服务商默认设置和温度 0.35 各三轮。**在可比较的作答中，同一角色跨轮选择相同答案的比例分别为 55.14% 和 78.76%。**
 
@@ -373,7 +551,7 @@ sha256sum -c "$folder.tar.gz.sha256" &&
 
 温度为 0.35 时，不同角色也更常给出相同的答案。为区分这种共同倾向和每位角色自身的稳定性，**跨轮比较** 会逐题找出两轮均有效作答的角色，再分别计算同一角色和不同角色的同答率。两者的差值从 **5.86 个百分点扩大到 14.54 个百分点**。
 
-有 9 份答卷需要补跑，最终 1,200 份答卷均通过跳题与选项数量校验。这些结果反映模拟作答的表现。研究者还需通过社群审阅与真人参与的研究，了解参与者如何理解问题，以及问卷能否准确反映他们的经历。[实测方法与计数](validation/survey-pilot/README.md#zh-cn) · [各轮配对结果（CSV）](validation/survey-pilot/agreement-1.9.0.csv)
+有 9 份答卷需要补跑，最终 1,200 份答卷均通过跳题与选项数量校验。这些结果反映模拟作答的表现。研究者还需通过社群审阅与真人参与的研究，了解参与者如何理解问题，以及问卷能否准确反映他们的经历。[实测方法与计数](validation/survey-pilot/README.md#zh-cn) · [各轮配对结果（CSV）](validation/survey-pilot/agreement-1.8.6.csv)
 
 ## 验证与源代码
 
