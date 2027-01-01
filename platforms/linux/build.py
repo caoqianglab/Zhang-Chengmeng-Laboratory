@@ -73,7 +73,7 @@ def stage(root, scratch):
     for name in ("default-header.xml", "default-footer.xml"):
         if not (docx / "parts" / ".." / "templates" / name).is_file():
             raise RuntimeError("Missing document resources in the frozen application.")
-    # Allow-list the same 53 public examples, figures, notices and references as Windows.
+    # Allow-list the same public examples, figures, notices and references as Windows.
     manifest = (HERE / "public-files.sha256").read_text(encoding="utf-8")
     for line in manifest.splitlines():
         digest, name = line.split("  ", 1)

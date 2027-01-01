@@ -1,0 +1,17 @@
+/* Methods use the same contrast and typography as study pages. */
+.tk-filters{gap:12px;flex-wrap:wrap}.tk-filters input[type=text],#mSearch{flex:1 1 245px;min-width:0}.tk-filters select{width:auto;max-width:100%}.tk-filters #mCount{margin-left:auto}
+#mTabs{gap:7px}#mTabs button{padding:7px 11px}#mTabs [data-mtab^="1"]:not([data-mtab="1"]):not(.primary){border-color:#8cc1df;color:var(--navy);background:#f1f9ff}
+.m-tile .tk-level{position:absolute;top:24px;left:70px;color:var(--blue);font-weight:550;font-size:12.5px}.m-tile .tk-l3{color:var(--pink)}.m-tile .tk-l4{color:var(--muted)}
+.tk-guide,.tk-fields{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr))}
+.tk-guide>div{padding:17px 19px;border-radius:12px;border:1px solid #d5eaf8;background:#f2faff}
+.tk-guide>div+div{border-color:#f0dfe7;background:#fff7fa}
+.tk-guide h4{color:var(--blue);margin:0 0 8px}.tk-guide>div+div h4,.tk-source{color:#803858}
+.tk-intro.stack,.tk-options.stack{gap:12px}.tk-source{padding:10px 14px;background:var(--rose);border-radius:8px}.tk-intro p{margin-top:0}
+.tk-columns{display:flex;flex-wrap:wrap;gap:7px}.tk-columns span{border:1px solid var(--line);padding:4px 10px;border-radius:6px;color:var(--navy);font-size:13px}.tk-columns b{color:var(--blue);padding-right:4px}
+.tk-fields{align-items:start;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr))}
+.tk-fields .field{min-width:0}.tk-fields select{white-space:normal;height:auto;min-height:42px}
+.tk-options{padding:18px;border-radius:13px;border:1px solid #caddf1;background:#f6fafe}.tk-options button{background:white}
+.tk-dialog .table-wrap{max-height:52vh}.tk-dialog td{padding:4px}.tk-dialog td input{min-width:95px;padding:7px}.tk-dialog [role=alert]{color:#90304b}
+#mReference .card{border-left:4px solid #bc688a;background:#fffbfd}#mForm>.three:empty{display:none}
+#mForm textarea{font-variant-numeric:tabular-nums}#mOut,#mReference,.tk-dialog,.tk-dialog>*{min-width:0}
+@media(max-width:560px){.tk-intro .between,.tk-options .between,#mOut .between,#mReference .between{flex-wrap:wrap}.tk-filters #mCount{margin-left:0}.tk-options{padding:12px}.tk-guide{gap:10px}}

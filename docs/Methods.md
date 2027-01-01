@@ -2,9 +2,25 @@
 
 Choose the estimand, unit, threshold and acceptable uncertainty with research partners before examining results. Use approved, de-identified observations. All tools operate locally. Requests send inputs to the process running on the same computer. Output is temporary unless downloaded or pinned. Review disclosure risk before sharing even an aggregate. Reports and spreadsheet exports are unencrypted.
 
+## Working with the catalogue · 使用方法工具箱
+
+1. Identify the unit represented by one row. Open the calculator and read **When to use it** and **Reading the estimates**. The numbered labels use the example width. The input instructions specify when additional columns are possible.
+2. Choose **Load example** to inspect a synthetic table or use **Edit cells** to enter your own. **Clear inputs** restores the initial settings and removes the example marker. The grid edits up to 250 rows, 64 columns and 1,200 cells. For larger datasets paste text or load a UTF-8 file.
+3. In **Select or reorder columns**, enter one-based positions such as `3,1`. A blank field uses all columns. The same order applies to every row. An invalid order stops computation. Check missingness before projection. Tables are limited to 50,000 rows and each method imposes its own conditions.
+4. Read the units on every setting. A fraction of 0.95 is equivalent to 95 on a percent scale. **Restore defaults** affects the additional settings. **Keep for comparison** temporarily preserves one result until you leave this calculator. Change a single prespecified assumption and calculate again.
+5. **Export settings** saves a JSON record of the method, additional settings, projection and a fingerprint for the input and options. Keep a secure copy of the original input separately. The settings file does not reconstruct observations. Add findings and export tables independently.
+
+1. 先明确每行代表一个人、一个组还是一项研究，阅读“适用场景与研究设计”和“结果解读与注意事项”。编号标签对应示例列数，允许增加列的情况见输入框上方说明。
+2. “载入示例”用于练习。“清空输入”还原初始设置并移除示例标记。可以在“逐格录入”中填写最多 250 行、64 列、合计 1200 格。大表请直接粘贴或导入 UTF-8 文件。
+3. 选列从 1 起计，填 `3,1` 会对每行依次取原表第三列和第一列。留空则使用全部列。选列前请检查缺失值。表格最多 5 万行，各分析还要求满足具体的数据条件。
+4. 注意参数单位，小数 0.95 对应百分数 95。“恢复默认参数”还原附加分析选项。“保留作对照”暂存一次计算，离开该工具时清除。每次调整一个事先规定的假设并重算，可检查结论的稳定性。
+5. “导出参数”将方法、附加参数、选列顺序及数据与参数指纹存为 JSON。复算时还需单独妥善保存输入数据。研究发现和完整表格分别保存。
+
+[Population measures and survey design](Toolkit-epidemiology.md) · [Evidence synthesis](Toolkit-meta.md)
+
 ## Related methods
 
-The searchable toolkit has 40 calculators and six links to dedicated workspaces. Input tables use commas or tabs, one line per observation with no header. Use a decimal point for numbers. See the accompanying short examples for [direct standardization, pooling multiply imputed estimates and exact McNemar tests](Composition.md), [weighted Cohen’s κ and nominal Krippendorff’s α](Concordance.md) and [study selection agreement and search overlap](Diagnostics.md). The [response audit](Response-audit.md) addresses overlapping answer categories. The [quantitative guide](Quantitative.md) covers the regression, synthesis and plotting workspaces.
+The searchable toolkit has 120 calculators and six links to dedicated workspaces. Input tables use commas or tabs, one line per observation with no header. Use a decimal point for numbers. See the accompanying short examples for [direct standardization, pooling multiply imputed estimates and exact McNemar tests](Composition.md), [weighted Cohen’s κ and nominal Krippendorff’s α](Concordance.md) and [study selection agreement and search overlap](Diagnostics.md). The [response audit](Response-audit.md) addresses overlapping answer categories. The [quantitative guide](Quantitative.md) covers the regression, synthesis and plotting workspaces.
 
 For a UTF-8 file up to 3 MB, select **Skip the first line as a header** before choosing **Load CSV or TSV** if a header is present. Review the loaded text, variable order and row count. A failed load retains the previous input. New results replace the preview. **Add finding** retains up to 40 result rows. Use the direct CSV export for the complete table.
 

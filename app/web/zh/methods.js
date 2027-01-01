@@ -51,22 +51,27 @@ const tools=[
  ['synthesis',3,'chart-no-axes-column','证据综合','森林图、异质性及逐项剔除分析。'],
  ['voices',2,'messages-square','编码一致性','双人编码、分歧和主题比较。'],
  ['design',1,'clipboard-pen-line','包容性调查工具','编写由参与者自行定义的选项并导出编码手册。']]
+const kit=P.toolkit;kit.extend(group,tools)
 let next=''
 P.method=k=>{next=k;P.go('tools')}
 P.register('tools',(root,s)=>{
  let filt=0,query=''
+ const mode={level:0,fresh:false}
  function catalog(){
  root.innerHTML=`<div class="stack"><div class="between"><input id="mSearch" aria-label="查找方法" style="max-width:365px" placeholder="搜索方法、检验或研究任务" value="${e(query)}"><span id="mCount" aria-live="polite" class="small muted"></span></div><div class="row" id="mTabs">${group.map((g,j)=>`<button data-mtab="${j}" class="${j===filt?'primary':''}" aria-pressed="${j===filt}">${g}</button>`).join('')}</div>
  <div class="three m-grid">${tools.filter(t=>!filt||filt===t[1]).map(([key,j,ico,label,desc])=>`<button class="m-tile" data-tool="${key}"><span class="m-icon ${j%2?'':'m-rose'}">${i(ico)}</span><strong>${label}</strong><span class="muted">${desc}</span><span class="m-next">${i('arrow-up-right')}</span></button>`).join('')}</div><p id="mNone" hidden>没有匹配的工具。请清空搜索框或选择“全部工具”。</p></div>`
  const search=root.querySelector('#mSearch')
+ kit.filters(root,mode,filter)
  function filter(){
   const aliases={meta_regression:'meta analysis meta regression moderator reml heterogeneity',prediction_interval:'meta analysis prediction interval pi',paired_tost:'paired tost pre post equivalence',reliability_icc:'icc intraclass correlation',auc:'roc auc delong',clustered:'survey design effect clusters',paired_rates:'paired binary change risk difference',trend:'cochran armitage',equity_index:'sii rii ridit inequality',agreement_limits:'two groups newcombe noninferiority',mh:'cmh stratified odds ratio',modified_poisson:'glm regression risk ratio robust',rank_sum:'wilcoxon ranks',selection:'tipping point',omnibus:'chi square pearson cramers',care:'counselling unmet needs wanted obtained gender affirming treatment',cascade:'retention attrition',rounding:'audit precision',binary:'risk ratio odds ratio newcombe',equivalence:'tost',adjust:'fdr bonferroni holm benjamini hochberg',scale:'cronbach alpha',data:'hc3 linear ols paired change',synthesis:'meta-analysis random effects paule mandel hartung knapp',policy:'did difference in differences',weights:'kish',multi_rater:'alpha reliability',screening:'cohen kappa',ordinal:'kappa',overlap:'jaccard',voices:'cohen kappa qualitative',agreement:'bland altman',standardize:'standardisation composition',intersection:'disclosure small groups',missing:'attrition sensitivity'}
   let count=0
   for(let tile of root.querySelectorAll('[data-tool]')){
    let corpus=(tile.innerText+' '+(aliases[tile.dataset.tool]||'')).toLowerCase()
    if(tile.style.display==='none')corpus=(tile.textContent+' '+(aliases[tile.dataset.tool]||'')).toLowerCase()
+   corpus+=' '+kit.terms(tile.dataset.tool)
    corpus+=' '+(englishKeywords[tile.dataset.tool]||'').toLowerCase()
    let ok=query.trim().toLowerCase().split(/\s+/).every(v=>corpus.includes(v))
+   ok=ok&&kit.accept(tile.dataset.tool,mode)
    tile.style.display=ok?'':'none';if(ok)count++
   }
   root.querySelector('#mCount').textContent=count+(count===1?' 个工具':' 个工具')
@@ -103,27 +108,31 @@ P.register('tools',(root,s)=>{
     if(current!==rev||!root.isConnected)return
     if(header)body=body.replace(/^[^\r\n]*(?:\r\n?|\n|$)/,'')
     if(!body.trim()||body.includes('\uFFFD')||body.includes('\x00'))throw Error()
-    text.value=body;text.dispatchEvent(new Event('input',{bubbles:true}))
+    controls.study();text.value=body;text.dispatchEvent(new Event('input',{bubbles:true}))
     note.textContent='已在当前页面加载。请核对首行数据和列顺序。'
    }catch{if(current===rev)note.textContent='请选择非空的 UTF-8 表格。'+retained}finally{if(current===rev)reading=false}
   }
   form.addEventListener('input',ev=>{if(ev.target===text||ev.target.id==='mHeader')note.textContent=''})
  }
+ const controls=kit.mount(form,k)
  form.onsubmit=async ev=>{
  ev.preventDefault()
  if(reading)return
  let n=++rev;out.classList.remove('m-error');out.textContent='正在计算…'
  try{
  const params=Object.fromEntries(new FormData(form)),run=new Date().toISOString()
+ controls.collect(params)
  const link=form.mapped&&form.mapped.values===params.text?form.mapped:null
  const encoded=new TextEncoder().encode(JSON.stringify([k,params]))
  const inputSHA256=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',encoded)),v=>v.toString(16).padStart(2,'0')).join('')
  let r=await P.api('methods/'+k,params)
  if(n!==rev||s!==P.state()||!out.isConnected)return
+ controls.label(r)
  let table=r.table,summary=[r.title,r.method,table.slice(0,41).map(a=>a.join(' | ')).join('\n'),table.length>41?'显示前 40 行。可另行导出完整表格。':'',r.note].filter(Boolean).join('\n\n')
  out.innerHTML=`<article class="card stack"><div class="between"><h3>${e(r.title)}</h3><div class="row"><button id="mCsv">${i('download')} CSV</button><button id="mPin">${i('notebook-pen')}添加研究发现</button></div></div><p>${e(r.method)}</p><div class="table-wrap" style="max-height:400px"><table>${table.slice(0,401).map((a,j)=>'<tr>'+a.map(x=>j?'<td>'+e(x)+'</td>':'<th>'+e(x)+'</th>').join('')+'</tr>').join('')}</table></div>${table.length>401?'<p>此处预览 400 行，CSV 包含全部行。</p>':''}<p class="callout">${e(r.note)}</p><span class="small muted">分享前请核查较小计数。点击“添加研究发现”后，结果才会写入研究项目。</span></article>`
  out.querySelector('#mCsv').onclick=()=>P.download('ZCL-'+key+'.csv','\uFEFF'+P.csv(table),'text/csv')
  out.querySelector('#mPin').onclick=()=>P.pin({title:r.title,body:summary,rows:table.slice(0,41),analysis:{method:k,run,inputSHA256},source:link?.source||'统计方法工具箱',refs:link?.refs})
+ controls.compare(out,inputSHA256,r,params)
  out.scrollIntoView({block:'nearest'})
  }catch(err){if(n===rev&&s===P.state()&&out.isConnected){out.className='m-error';out.textContent=err.message}}
  }

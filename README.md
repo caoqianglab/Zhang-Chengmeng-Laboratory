@@ -4,21 +4,40 @@
 
 **A research workspace for transgender and gender-diverse health on Windows and Linux**　[简体中文 ↓](#zh-cn)
 
-**[New in 1.8.6 · Survey pilot](#pilot-186)** · Pretest a Word or Excel questionnaire with 200 fictional profiles and 17 sampling methods. Inspect skip patterns and compare [six independent runs](#pilot-checks-186).
+**[New in 1.9.0 · Methods toolkit](#methods-190)** · 120 calculators with bilingual guidance, editable tables and comparison of alternative analyses.
+
+**[Survey pilot](#pilot-186)** · Pretest a Word or Excel questionnaire with 200 fictional profiles and 17 sampling methods. Inspect skip patterns and compare [six independent runs](#pilot-checks-186).
 
 | System | English edition | Simplified Chinese edition |
 | --- | --- | --- |
-| Windows · Intel or AMD 64-bit | [**English**](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.8.6/ZCL-1.8.6-Windows-x64.zip) · [SHA-256](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.8.6/ZCL-1.8.6-Windows-x64.zip.sha256) | [**简体中文**](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.8.6/ZCL-1.8.6-Windows-x64-zh-CN.zip) · [SHA-256](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.8.6/ZCL-1.8.6-Windows-x64-zh-CN.zip.sha256) |
-| Linux · Intel or AMD 64-bit | [**English**](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.8.6/ZCL-1.8.6-Linux-x86_64.tar.gz) · [SHA-256](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.8.6/ZCL-1.8.6-Linux-x86_64.tar.gz.sha256) | [**简体中文**](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.8.6/ZCL-1.8.6-Linux-x86_64-zh-CN.tar.gz) · [SHA-256](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.8.6/ZCL-1.8.6-Linux-x86_64-zh-CN.tar.gz.sha256) |
-| Linux · ARM 64-bit | [**English**](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.8.6/ZCL-1.8.6-Linux-aarch64.tar.gz) · [SHA-256](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.8.6/ZCL-1.8.6-Linux-aarch64.tar.gz.sha256) | [**简体中文**](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.8.6/ZCL-1.8.6-Linux-aarch64-zh-CN.tar.gz) · [SHA-256](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.8.6/ZCL-1.8.6-Linux-aarch64-zh-CN.tar.gz.sha256) |
+| Windows · Intel or AMD 64-bit | [**English**](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.9.0/ZCL-1.9.0-Windows-x64.zip) · [SHA-256](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.9.0/ZCL-1.9.0-Windows-x64.zip.sha256) | [**简体中文**](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.9.0/ZCL-1.9.0-Windows-x64-zh-CN.zip) · [SHA-256](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.9.0/ZCL-1.9.0-Windows-x64-zh-CN.zip.sha256) |
+| Linux · Intel or AMD 64-bit | [**English**](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.9.0/ZCL-1.9.0-Linux-x86_64.tar.gz) · [SHA-256](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.9.0/ZCL-1.9.0-Linux-x86_64.tar.gz.sha256) | [**简体中文**](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.9.0/ZCL-1.9.0-Linux-x86_64-zh-CN.tar.gz) · [SHA-256](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.9.0/ZCL-1.9.0-Linux-x86_64-zh-CN.tar.gz.sha256) |
+| Linux · ARM 64-bit | [**English**](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.9.0/ZCL-1.9.0-Linux-aarch64.tar.gz) · [SHA-256](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.9.0/ZCL-1.9.0-Linux-aarch64.tar.gz.sha256) | [**简体中文**](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.9.0/ZCL-1.9.0-Linux-aarch64-zh-CN.tar.gz) · [SHA-256](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.9.0/ZCL-1.9.0-Linux-aarch64-zh-CN.tar.gz.sha256) |
 
-[Start on Linux](#start-on-linux) · [Worked study](validation/canada/README.md) · [Methods](docs/Methods.md) · [Source and verification](#verification-and-source) · [All downloads](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/tag/v1.8.6)
+[Start on Linux](#start-on-linux) · [Worked study](validation/canada/README.md) · [Methods](docs/Methods.md) · [Source and verification](#verification-and-source) · [All downloads](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/tag/v1.9.0)
 
 ![Participatory research workflow from joint study planning through evidence review, analysis and the return of findings to communities.](figures/workflow.png)
 
 Who had an opportunity to receive care? Who wanted it? Who answered the question? Each choice of denominator changes what a study can say about access. The distinction becomes particularly important when respondents may describe themselves in several ways, when survey tables combine counts with weighted estimates, or when a service was received without having been requested.
 
 Zhang Chengmeng’s Laboratory brings these decisions into the same research record as the estimates they produce. A team can agree on a question with community partners, retrieve the published evidence, check the cells underlying an estimate, examine alternative interpretations and prepare separate reports for researchers and community readers. The statistical and qualitative workspaces run locally. **No account, model subscription or Python installation is required to use either portable edition.**
+
+<a name="methods-190"></a>
+
+## From an analysis question to a reproducible estimate
+
+A long waiting time for a first appointment, an unobserved outcome at the last contact and a completed referral require different denominators. The **Methods toolkit** now offers 80 additional calculators. Search by task, select a level or choose a field. The six workspace links are counted separately.
+
+| Field | New | Examples of decisions |
+|---|---:|---|
+| General statistics | 20 | Choose a proportion interval, analyse matched visits or check whether measurements support dimension reduction. |
+| [Epidemiology](docs/Toolkit-epidemiology.md) | 20 | Specify person-time, standardise across populations, check weighting and examine sensitivity to selection or misclassification. |
+| [Meta-analysis](docs/Toolkit-meta.md) | 20 | Recover an effect and its uncertainty, account for correlations within studies or vary assumptions about heterogeneity. |
+| Clinical studies | 20 | Distinguish an event from censoring, compare restricted mean survival or examine calibration and net benefit at specified thresholds. |
+
+**Try a sensitivity analysis.** Open **Single proportion** and load the synthetic example. Calculate the Wilson interval and select **Keep for comparison**. Change the interval method to exact and calculate again. In the first row, zero events among 25 observations give different upper confidence limits even though the observed proportion remains zero. Choose the method on study grounds before drawing conclusions.
+
+Every calculator includes a study design, input instructions and guidance for interpretation. Across the 80 additions and 18 existing calculators, 175 controls let researchers specify assumptions, thresholds or alternatives. **Edit cells** creates a table locally. To use columns 3 and 1 from a wider file, enter `3,1` in that order. Save the full result as CSV and export the settings separately. [Detailed instructions](docs/Methods.md)
 
 <a name="pilot-186"></a>
 
@@ -45,7 +64,7 @@ A person may have a partner and still prefer to attend an appointment alone. A q
 Run `uname -m` to identify your architecture. Download the matching archive and its SHA-256 file from the same cell above. For the [Simplified Chinese edition](tools/locale/README.zh-CN.md), append `-zh-CN` to the folder name in the first line. Open a terminal in your download directory and run
 
 ```sh
-folder="ZCL-1.8.6-Linux-$(uname -m)"
+folder="ZCL-1.9.0-Linux-$(uname -m)"
 sha256sum -c "$folder.tar.gz.sha256" &&
   tar -xzf "$folder.tar.gz" &&
   cd "$folder" &&
@@ -118,7 +137,7 @@ In **Study design**, partners can document priorities, decision rights and plans
 
 ## Analytical methods
 
-The catalog contains **40 calculators** and six links to dedicated workspaces. The guides specify input order, assumptions and worked examples. Select **Load CSV or TSV** for a table, choosing **Skip the first line as a header** when appropriate. The [synthetic exercises](examples/README.md) cover paired measures, service access, meta-analysis and coding.
+The catalog contains **120 calculators** and six links to dedicated workspaces. The guides specify input order, assumptions and worked examples. Select **Load CSV or TSV** for a table, choosing **Skip the first line as a header** when appropriate. The [synthetic exercises](examples/README.md) cover paired measures, service access, meta-analysis and coding.
 
 | Research task | Methods and documentation |
 |---|---|
@@ -145,17 +164,17 @@ In six runs with DeepSeek Flash, 200 fictional profiles answered the same 120-it
 
 Different profiles also chose the same answer more often at 0.35. To distinguish that tendency from consistency within a profile, **Compare runs** compares the same and different profiles on items they answered in both runs. The gap widened from **5.86 to 14.54 percentage points**.
 
-Nine forms needed another pass. All 1,200 forms passed the final routing and choice-count checks. These checks concern simulated responses. Community review and participant studies address how people interpret the questions and how well the instrument measures their experiences. [Methods and counts](validation/survey-pilot/README.md) · [Pairwise results (CSV)](validation/survey-pilot/agreement-1.8.6.csv)
+Nine forms needed another pass. All 1,200 forms passed the final routing and choice-count checks. These checks concern simulated responses. Community review and participant studies address how people interpret the questions and how well the instrument measures their experiences. [Methods and counts](validation/survey-pilot/README.md) · [Pairwise results (CSV)](validation/survey-pilot/agreement-1.9.0.csv)
 
 ## Verification and source
 
-The 1.8.6 source passes **404 Python tests**. [Release checks](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/actions/runs/53170466715) cover Windows x64 and both Linux architectures. Survey tests exercise all 17 sampling methods, agreement diagnostics, interrupted responses and two file formats. A 120-item test checks long-range routing, selective recovery and unanswered optional items. The [browser test](tests/pilot.cjs) runs both languages against a local model fixture at a concurrency setting of 200, with a simulated HTTP 503 and automatic recovery. Browser checks cover paired reports, project reopening, community outputs and changes to linked evidence. In the Canadian example, independent calculations check **304 table cells and 138 numerical values**. [Verification and replication instructions](validation/linux/README.md)
+The 1.9.0 source passes **520 Python tests**. [Release checks](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/actions/runs/53170466715) cover Windows x64 and both Linux architectures. Survey tests exercise all 17 sampling methods, agreement diagnostics, interrupted responses and two file formats. A 120-item test checks long-range routing, selective recovery and unanswered optional items. The [browser test](tests/pilot.cjs) runs both languages against a local model fixture at a concurrency setting of 200, with a simulated HTTP 503 and automatic recovery. Browser checks cover paired reports, project reopening, community outputs and changes to linked evidence. In the Canadian example, independent calculations check **304 table cells and 138 numerical values**. [Verification and replication instructions](validation/linux/README.md)
 
 A [cross-platform test of version 1.6.1](validation/linux/README.md#what-travels-with-a-project) exercised two hosted models with synthetic study data in the Windows x64, Linux x86_64 and Linux aarch64 applications. All 24 requests met the expected checks for selected context, follow-up, clearing and reuse of an edited denominator.
 
-The [Linux source archive](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.8.6/ZCL-1.8.6-Source.zip) includes the shared research engine and browser interface, the native launcher and the [build instructions](platforms/linux/README.md#from-a-source-checkout). For an isolated source installation with Python 3.11, run `sh platforms/linux/start-source.sh` in the extracted directory. The [Linux verification record](validation/linux/README.md) covers both architectures and project exchange with Windows.
+The [Linux source archive](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.9.0/ZCL-1.9.0-Source.zip) includes the shared research engine and browser interface, the native launcher and the [build instructions](platforms/linux/README.md#from-a-source-checkout). For an isolated source installation with Python 3.11, run `sh platforms/linux/start-source.sh` in the extracted directory. The [Linux verification record](validation/linux/README.md) covers both architectures and project exchange with Windows.
 
-To run from the [Windows source archive](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.8.6/ZCL-1.8.6-Source.zip), use Python 3.11 on Windows and open PowerShell in the extracted directory.
+To run from the [Windows source archive](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.9.0/ZCL-1.9.0-Source.zip), use Python 3.11 on Windows and open PowerShell in the extracted directory.
 
 ```powershell
 python -m venv build/venv
@@ -180,7 +199,7 @@ Zhang Chengmeng’s Laboratory is distributed under the [MIT License](LICENSE). 
 
 If you use Zhang Chengmeng’s Laboratory in research, we welcome a citation to the version you used. Citation is voluntary. [Citation metadata](CITATION.cff) is available for reference managers.
 
-> caoqianglab. (2027). *Zhang Chengmeng’s Laboratory* (Version 1.8.6) [Computer software]. GitHub. https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/tag/v1.8.6
+> caoqianglab. (2027). *Zhang Chengmeng’s Laboratory* (Version 1.9.0) [Computer software]. GitHub. https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/tag/v1.9.0
 
 ---
 
@@ -190,21 +209,40 @@ If you use Zhang Chengmeng’s Laboratory in research, we welcome a citation to 
 
 **面向跨性别与多元性别健康研究的工作台，支持 Windows 和 Linux**　[English ↑](#en)
 
-**[1.8.6 版新功能 · 问卷预试](#pilot-186-zh)** · 导入 Word 或 Excel 问卷，从 200 位虚构角色中按 17 种方式抽样，核对跳题路径，查看[六轮独立预试结果](#pilot-checks-186-zh)。
+**[1.9.0 版新功能 · 方法工具箱](#methods-190-zh)** · 120 个计算工具，配套双语操作指南、逐格录入和分析结果对照。
+
+**[问卷预试](#pilot-186-zh)** · 导入 Word 或 Excel 问卷，从 200 位虚构角色中按 17 种方式抽样，核对跳题路径，查看[六轮独立预试结果](#pilot-checks-186-zh)。
 
 | 操作系统 | 英文版 | 简体中文版 |
 | --- | --- | --- |
-| Windows · Intel 或 AMD 64 位 | [**英文版**](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.8.6/ZCL-1.8.6-Windows-x64.zip) · [SHA-256](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.8.6/ZCL-1.8.6-Windows-x64.zip.sha256) | [**简体中文版**](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.8.6/ZCL-1.8.6-Windows-x64-zh-CN.zip) · [SHA-256](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.8.6/ZCL-1.8.6-Windows-x64-zh-CN.zip.sha256) |
-| Linux · Intel 或 AMD 64 位 | [**英文版**](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.8.6/ZCL-1.8.6-Linux-x86_64.tar.gz) · [SHA-256](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.8.6/ZCL-1.8.6-Linux-x86_64.tar.gz.sha256) | [**简体中文版**](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.8.6/ZCL-1.8.6-Linux-x86_64-zh-CN.tar.gz) · [SHA-256](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.8.6/ZCL-1.8.6-Linux-x86_64-zh-CN.tar.gz.sha256) |
-| Linux · ARM 64 位 | [**英文版**](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.8.6/ZCL-1.8.6-Linux-aarch64.tar.gz) · [SHA-256](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.8.6/ZCL-1.8.6-Linux-aarch64.tar.gz.sha256) | [**简体中文版**](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.8.6/ZCL-1.8.6-Linux-aarch64-zh-CN.tar.gz) · [SHA-256](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.8.6/ZCL-1.8.6-Linux-aarch64-zh-CN.tar.gz.sha256) |
+| Windows · Intel 或 AMD 64 位 | [**英文版**](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.9.0/ZCL-1.9.0-Windows-x64.zip) · [SHA-256](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.9.0/ZCL-1.9.0-Windows-x64.zip.sha256) | [**简体中文版**](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.9.0/ZCL-1.9.0-Windows-x64-zh-CN.zip) · [SHA-256](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.9.0/ZCL-1.9.0-Windows-x64-zh-CN.zip.sha256) |
+| Linux · Intel 或 AMD 64 位 | [**英文版**](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.9.0/ZCL-1.9.0-Linux-x86_64.tar.gz) · [SHA-256](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.9.0/ZCL-1.9.0-Linux-x86_64.tar.gz.sha256) | [**简体中文版**](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.9.0/ZCL-1.9.0-Linux-x86_64-zh-CN.tar.gz) · [SHA-256](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.9.0/ZCL-1.9.0-Linux-x86_64-zh-CN.tar.gz.sha256) |
+| Linux · ARM 64 位 | [**英文版**](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.9.0/ZCL-1.9.0-Linux-aarch64.tar.gz) · [SHA-256](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.9.0/ZCL-1.9.0-Linux-aarch64.tar.gz.sha256) | [**简体中文版**](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.9.0/ZCL-1.9.0-Linux-aarch64-zh-CN.tar.gz) · [SHA-256](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.9.0/ZCL-1.9.0-Linux-aarch64-zh-CN.tar.gz.sha256) |
 
-[在 Linux 上启动](#在-linux-上启动) · [分析实例](validation/canada/README.md) · [分析方法](docs/Methods.md) · [验证与源代码](#验证与源代码) · [全部下载](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/tag/v1.8.6)
+[在 Linux 上启动](#在-linux-上启动) · [分析实例](validation/canada/README.md) · [分析方法](docs/Methods.md) · [验证与源代码](#验证与源代码) · [全部下载](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/tag/v1.9.0)
 
 ![参与式研究流程。从与社群伙伴共同规划研究，到评阅证据、分析数据，再到向社群反馈研究结果。](figures/workflow-zh-CN.png)
 
 谁有机会获得医疗服务？谁希望获得这些服务？又有谁回答了问卷中的这道题？分母选得不同，研究能说明的医疗服务可及性问题也随之改变。当受访者可以从多个角度描述自己的身份、调查表同时列出实际人数与加权估计值，或有人虽未提出需求却已获得服务时，区分这些人群尤其重要。
 
 张橙萌的实验室将每一项分析决策与由此得出的估计值保存在同一份研究记录中。研究团队可以与社群伙伴共同确定研究问题，检索已发表的证据，逐格核对估计值所依据的原始表格，考察其他可能的解释，并分别为研究者和社群读者编写报告。统计分析和质性研究都在本机完成。**使用任一语言的便携版均无需注册账号、订阅模型或安装 Python。**
+
+<a name="methods-190-zh"></a>
+
+## 从研究问题到可复算的估计值
+
+首次预约的等待时间、末次随访未观察到的结局、已经完成的转诊，各自需要明确不同的分母。**方法工具箱**新增 80 个计算工具。可按研究任务检索，按基础、中级、高级筛选，或进入对应研究领域。六个专题工作区入口单独计数。
+
+| 领域 | 新增 | 研究者可作出的选择 |
+|---|---:|---|
+| 基础与多元统计 | 20 | 选择比例区间算法，比较多次配对随访，或检查测量指标是否适合降维。 |
+| [流行病学](docs/Toolkit-epidemiology.md) | 20 | 指定人时单位，开展人群标准化与加权诊断，评估选择偏倚或误分类的影响。 |
+| [Meta 分析](docs/Toolkit-meta.md) | 20 | 还原效应及其不确定性，处理研究内相关性，或考察异质性假设的影响。 |
+| 临床研究 | 20 | 区分事件与删失，比较限制平均生存时间，或在指定阈值下检查校准和净获益。 |
+
+**试做一次敏感性分析。** 打开“单组率与区间估计”，载入模拟示例。用 Wilson 得分法计算并点击“保留作对照”。将区间算法改为精确法，再计算一次。第一行 25 个观测中事件数为零，观察比例保持为零，但两种区间的置信上限不同。形成结论前，请根据研究设计选择估计方法。
+
+每项工具都配有适用场景、输入说明和结果解读。80 项新工具和 18 项原有工具共增加 175 个可调参数，涵盖模型假设、分析阈值及备择假设等。“逐格录入”可在本机建立小表。从宽表中依次取第 3 列和第 1 列时，在选列框填入 `3,1`。完整结果可导出为 CSV，分析参数可单独保存。[详细操作说明](docs/Methods.md)
 
 <a name="pilot-186-zh"></a>
 
@@ -231,7 +269,7 @@ If you use Zhang Chengmeng’s Laboratory in research, we welcome a citation to 
 运行 `uname -m` 查看处理器架构。在上方下载表中，找到对应的架构和语言版本，下载同一单元格内的压缩包和 SHA-256 校验文件。使用[简体中文版](tools/locale/README.zh-CN.md)时，请在下方第一行的目录名末尾、右引号之前加上 `-zh-CN`。在下载目录打开终端，依次执行以下命令。
 
 ```sh
-folder="ZCL-1.8.6-Linux-$(uname -m)"
+folder="ZCL-1.9.0-Linux-$(uname -m)"
 sha256sum -c "$folder.tar.gz.sha256" &&
   tar -xzf "$folder.tar.gz" &&
   cd "$folder" &&
@@ -304,7 +342,7 @@ sha256sum -c "$folder.tar.gz.sha256" &&
 
 ## 分析方法
 
-方法工具箱收录了 **40 个计算工具**，另有六个入口通往相应的专题工作区。各指南列明了数据输入顺序、方法假设和计算实例。如需导入表格，可选择 **加载 CSV 或 TSV**。若首行为列名，请在加载前勾选 **将首行视为表头并跳过**。[模拟数据练习](examples/README.md)涵盖配对测量、服务可及性、荟萃分析和质性编码。
+方法工具箱收录了 **120 个计算工具**，另有六个入口通往相应的专题工作区。各指南列明了数据输入顺序、方法假设和计算实例。如需导入表格，可选择 **加载 CSV 或 TSV**。若首行为列名，请在加载前勾选 **将首行视为表头并跳过**。[模拟数据练习](examples/README.md)涵盖配对测量、服务可及性、荟萃分析和质性编码。
 
 | 研究任务 | 方法与文档 |
 |---|---|
@@ -331,17 +369,17 @@ sha256sum -c "$folder.tar.gz.sha256" &&
 
 温度为 0.35 时，不同角色也更常给出相同的答案。为区分这种共同倾向和每位角色自身的稳定性，**跨轮比较** 会逐题找出两轮均有效作答的角色，再分别计算同一角色和不同角色的同答率。两者的差值从 **5.86 个百分点扩大到 14.54 个百分点**。
 
-有 9 份答卷需要补跑，最终 1,200 份答卷均通过跳题与选项数量校验。这些结果反映模拟作答的表现。研究者还需通过社群审阅与真人参与的研究，了解参与者如何理解问题，以及问卷能否准确反映他们的经历。[实测方法与计数](validation/survey-pilot/README.md#zh-cn) · [各轮配对结果（CSV）](validation/survey-pilot/agreement-1.8.6.csv)
+有 9 份答卷需要补跑，最终 1,200 份答卷均通过跳题与选项数量校验。这些结果反映模拟作答的表现。研究者还需通过社群审阅与真人参与的研究，了解参与者如何理解问题，以及问卷能否准确反映他们的经历。[实测方法与计数](validation/survey-pilot/README.md#zh-cn) · [各轮配对结果（CSV）](validation/survey-pilot/agreement-1.9.0.csv)
 
 ## 验证与源代码
 
-1.8.6 版源代码通过了 **404 项 Python 测试**。[发布检查](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/actions/runs/53170466715)覆盖 Windows x64 和两种 Linux 架构。问卷测试覆盖 17 种抽样方式、相似作答诊断、中断处理及两种文件格式。120 题回归测试核查远距离跳题、定向恢复与可选题留空。[浏览器测试](tests/pilot.cjs)使用本机模型替身，对两个语言版本分别验证 200 个角色并发及 HTTP 503 故障后的自动补跑。浏览器测试涵盖配对应答、重新打开项目、生成面向社群的材料及关联证据的变更。加拿大调查实例还通过独立计算核对了 **304 个表格单元格和 138 个数值**。[验证记录与复现说明](validation/linux/README.md)
+1.9.0 版源代码通过了 **520 项 Python 测试**。[发布检查](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/actions/runs/53170466715)覆盖 Windows x64 和两种 Linux 架构。问卷测试覆盖 17 种抽样方式、相似作答诊断、中断处理及两种文件格式。120 题回归测试核查远距离跳题、定向恢复与可选题留空。[浏览器测试](tests/pilot.cjs)使用本机模型替身，对两个语言版本分别验证 200 个角色并发及 HTTP 503 故障后的自动补跑。浏览器测试涵盖配对应答、重新打开项目、生成面向社群的材料及关联证据的变更。加拿大调查实例还通过独立计算核对了 **304 个表格单元格和 138 个数值**。[验证记录与复现说明](validation/linux/README.md)
 
 [1.6.1 版跨平台测试](validation/linux/README.md#what-travels-with-a-project)在 Windows x64、Linux x86_64 和 Linux aarch64 上使用模拟研究数据测试了两个托管模型。全部 24 次请求均通过了相应检查，涵盖选定上下文、连续追问、清除对话，以及修改分母后再次使用该定义。
 
-[Linux 源码包](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.8.6/ZCL-1.8.6-Source.zip)包含共用的研究计算程序与浏览器界面、原生启动器及[构建说明](platforms/linux/README.md#from-a-source-checkout)。若要使用 Python 3.11 在独立环境中安装源码版，请在解压目录内运行 `sh platforms/linux/start-source.sh`。[Linux 验证记录](validation/linux/README.md)涵盖两种处理器架构以及与 Windows 之间的项目互通。
+[Linux 源码包](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.9.0/ZCL-1.9.0-Source.zip)包含共用的研究计算程序与浏览器界面、原生启动器及[构建说明](platforms/linux/README.md#from-a-source-checkout)。若要使用 Python 3.11 在独立环境中安装源码版，请在解压目录内运行 `sh platforms/linux/start-source.sh`。[Linux 验证记录](validation/linux/README.md)涵盖两种处理器架构以及与 Windows 之间的项目互通。
 
-如需从 [Windows 源码包](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.8.6/ZCL-1.8.6-Source.zip)运行程序，请在 Windows 上使用 Python 3.11，并在解压目录打开 PowerShell，依次执行以下命令。
+如需从 [Windows 源码包](https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/download/v1.9.0/ZCL-1.9.0-Source.zip)运行程序，请在 Windows 上使用 Python 3.11，并在解压目录打开 PowerShell，依次执行以下命令。
 
 ```powershell
 python -m venv build/venv
@@ -366,7 +404,7 @@ Windows 源码中包含 [Windows 构建脚本](https://github.com/caoqianglab/Zh
 
 若您在研究中使用了张橙萌的实验室，欢迎引用实际使用的版本。引用完全自愿。文献管理软件可读取[引用元数据](CITATION.cff)。
 
-> caoqianglab. (2027). *Zhang Chengmeng’s Laboratory* (Version 1.8.6) [Computer software]. GitHub. https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/tag/v1.8.6
+> caoqianglab. (2027). *Zhang Chengmeng’s Laboratory* (Version 1.9.0) [Computer software]. GitHub. https://github.com/caoqianglab/Zhang-Chengmeng-Laboratory/releases/tag/v1.9.0
 
 ---
 

@@ -3,7 +3,7 @@ name: Linux release checks
 on:
   workflow_dispatch:
   push:
-    branches: [platform-verification, zcl-pilot-186]
+    branches: [platform-verification, zcl-methods-190]
     paths:
       - ".github/workflows/linux.yml"
       - "platforms/linux/**"
@@ -50,6 +50,7 @@ jobs:
       - name: Test the shared engine and public worked example
         run: |
           python -B tools/locale/build.py --check
+          python -B tools/export_toolkit.py --check
           PYTHONPATH="$PWD/app" python -B -m unittest discover -s tests -v
           mkdir -p "$RUNNER_TEMP/verification/tests"
           cp tests/verify_canada.py "$RUNNER_TEMP/verification/tests/"

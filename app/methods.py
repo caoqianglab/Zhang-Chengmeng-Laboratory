@@ -30,7 +30,7 @@ def _decimal(value):
         raise ValueError('Rescale magnitudes smaller than 10⁻³⁰⁰ before analysis.')
     return n if n else Decimal(0)
 
-def matrix(raw,cols=None,numeric=True,minimum=1,integer_cols=()):
+def matrix(raw,cols=None,numeric=True,minimum=1,integer_cols=(),protect_integers=False):
     if not isinstance(raw,str) or len(raw)>3000000:raise ValueError('Paste up to 3 MB of data.')
     raw=raw.removeprefix('\ufeff')
     # Detect delimiters outside quoted fields. A tab inside a quoted label must
@@ -57,9 +57,24 @@ def matrix(raw,cols=None,numeric=True,minimum=1,integer_cols=()):
         for cell in row:
             # A long, ordinary decimal can underflow as well as e-notation.
             if len(cell)>128 or 'e-' in cell.lower():_decimal(cell)
+    if protect_integers:
+        for row, values in zip(r,x):
+            for cell,value in zip(row,values):
+                if value.is_integer() and (len(cell)>13 or 'e' in cell.lower()) and _decimal(cell)!=Decimal(int(value)):
+                    raise ValueError('An entry rounds to an integer at machine precision. Check numeric precision.')
     return x
-def handle(action,d):
+def handle(action,d,zh=False):
     if not isinstance(d,dict):raise ValueError('Provide all required fields.')
+    if 'columns' in d:
+        import toolkit
+        reduced, order = toolkit.project(d, zh)
+        answer=handle(action,reduced,zh)
+        answer['columnOrder']=order
+        return answer
+    if (action.startswith(('stat_', 'epi_', 'clin_', 'meta_')) and action!='meta_regression') or 'options' in d:
+        import toolkit
+        answer=toolkit.handle(action,d,zh)
+        if answer is not None:return answer
     def val(k,l=0,h=1,integer=False):
         x=_decimal(d.get(k))
         if not Decimal(str(l))<=x<=Decimal(str(h)) or (integer and x!=x.to_integral_value()):raise ValueError(f'{k.replace("_"," ").capitalize()} must be '+('an integer ' if integer else '')+f'between {l} and {h}.')

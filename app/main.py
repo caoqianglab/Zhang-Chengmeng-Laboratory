@@ -7,7 +7,7 @@ from urllib.error import HTTPError,URLError
 from urllib import request
 WEB=Path(__file__).resolve().parent/'web'
 TOKEN=secrets.token_urlsafe(32)
-VERSION='1.8.6'
+VERSION='1.9.0'
 LIMIT=48*1024**2
 import gateway
 ENDPOINTS=gateway.ENDPOINTS
@@ -66,7 +66,7 @@ def model(data,system=SYSTEM,*,pilot=False):
     except HTTPException:raise ValueError('The model connection was interrupted. Check the connection and try again.') from None
     except (TimeoutError,URLError,OSError):raise ValueError('Model unavailable. Check the connection, running local server and model name.') from None
     except (ValueError,TypeError,KeyError,IndexError,AttributeError,RecursionError,OverflowError):raise ValueError('No usable response. Check the selected format, response path and model ID.') from None
-def route(path,data):
+def route(path,data,zh=False):
     if path=='model':return model(data)
     category,_,action=path.partition('/')
     if category=='library':
@@ -77,7 +77,7 @@ def route(path,data):
         return quant.handle(action,data)
     if category=='methods':
         import methods
-        return methods.handle(action,data)
+        return methods.handle(action,data,zh)
     if path=='demand':
         import demand
         return demand.handle(data)
@@ -166,11 +166,11 @@ class Handler(BaseHTTPRequestHandler):
                     self.server.shutdown()
                 return
             else:
-                result=route(path,data)
+                result=route(path,data,zh)
                 if zh and path.startswith('library/'):
                     import zh_messages
                     result=zh_messages.library(result)
-                elif zh and (path.startswith(('methods/','quant/')) or path in ('demand','paired')):
+                elif zh and (path.startswith(('methods/','quant/')) or path in ('demand','paired')) and not (isinstance(result,dict) and result.pop('_localized',False)):
                     import zh_results
                     result=zh_results.localize(path,result)
             if isinstance(result,bytes):return self.output(200,result,'application/zip' if path=='pilot/export' else 'application/vnd.openxmlformats-officedocument.wordprocessingml.document')
