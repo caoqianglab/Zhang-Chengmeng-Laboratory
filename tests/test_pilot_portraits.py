@@ -42,6 +42,18 @@ class PortraitTests(unittest.TestCase):
                 self.assertEqual(set(draw(en,a)),{p['id'] for p in en if p[key]==a})
                 self.assertEqual(draw(en,a),draw(zh,b))
 
+    def test_seeded_draws_do_not_depend_on_the_language_of_a_biography(self):
+        for key in ('family','finances','education','relationship'):
+            for method in ('equal','proportional','neyman','quota','cluster','twoStage','pps','weightedWR'):
+                pairs = []
+                for lang in ('en','zh'):
+                    rows = profiles(lang)
+                    config = dict(seed=61,method=method,field=key,n=48,clusters=2,per=3)
+                    if method in ('neyman','quota','pps','weightedWR'):
+                        config['params'] = {p[key]:1 for p in rows}
+                    pairs.append(sample(rows,config)['draws'])
+                self.assertEqual(*pairs,(key,method))
+
     def test_every_packet_retains_facts_at_low_and_normal_budgets(self):
         block=[{'id':'Q13','type':'single','text':'Only if Q1 is "A". Select.',
                 'positions':[1,2],'options':['A','B'],'return':'int'}]

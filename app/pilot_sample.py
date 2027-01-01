@@ -44,7 +44,9 @@ def sample(rows, d, zh=False):
     groups = defaultdict(list)
     for k in keys:
         groups[strata(frame[k], field)].append(k)
-    levels = sorted(groups)
+    # Translated labels must never change RNG consumption. For the new biographical
+    # fields order strata by their first eligible permanent ID in either edition.
+    levels = sorted(groups) if field in _ORIGINAL else sorted(groups, key=lambda g: min(groups[g]))
     params = d.get('params', {})
     check(isinstance(params, dict))
     ids = d.get('ids', [])
